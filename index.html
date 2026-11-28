@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DuyAh VNX • Banana Hub Key & License Portal</title>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #090514;
+            --bg-card: rgba(20, 12, 42, 0.78);
+            --bg-input: rgba(11, 6, 26, 0.88);
+            --border-glow: rgba(249, 83, 198, 0.32);
+            --text-main: #fff8ff;
+            --text-sub: #b8a6d9;
+            --sunset-orange: #ff6a3d;
+            --sunset-gold: #ffbe0b;
+            --cyber-magenta: #f953c6;
+            --cyber-cyan: #00f2fe;
+            --neon-mint: #00f5a0;
+            --danger: #ff3b6b;
+            --grad-primary: linear-gradient(135deg, #ff6a3d 0%, #f953c6 50%, #00f2fe 100%);
+            --grad-gold: linear-gradient(135deg, #ffbe0b 0%, #ff6a3d 100%);
+            --grad-mint: linear-gradient(135deg, #00f5a0 0%, #00d9f5 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ====== SYNTHWAVE AURORA & GRID BACKGROUND ====== */
+        .bg-aurora {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 106, 61, 0.22), transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(0, 242, 254, 0.20), transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(249, 83, 198, 0.24), transparent 50%);
+            animation: auroraShift 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraShift {
+            0% { transform: scale(1) translateY(0px); }
+            100% { transform: scale(1.08) translateY(-14px); }
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(249, 83, 198, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.07) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* ====== TOP NAVBAR ====== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: var(--bg-card);
+            backdrop-filter: blur(22px);
+            border: 1px solid var(--border-glow);
+            border-radius: 22px;
+            padding: 14px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            padding: 2px;
+            background: var(--grad-primary);
+            box-shadow: 0 0 24px rgba(249, 83, 198, 0.45);
+            flex-shrink: 0;
+        }
+
+        .brand-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .brand-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--cyber-cyan);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--grad-primary);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 22px rgba(249, 83, 198, 0.4);
+        }
+
+        .nav-btn.admin-pill {
+            border-color: var(--sunset-gold);
+            color: var(--sunset-gold);
+        }
+
+        .nav-btn.admin-pill.logged {
+            background: var(--grad-gold);
+            color: #140900;
+            border-color: transparent;
+        }
+
+        /* ====== GLASS CARDS ====== */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(22px);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 26px;
+            margin-bottom: 22px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--grad-primary);
+        }
+
+        .section-heading {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+            line-height: 1.55;
+        }
+
+        /* ====== STEP PILLS & TASK WALL ====== */
+        .step-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .step-chip {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-sub);
+        }
+
+        .step-chip.active {
+            border-color: var(--cyber-cyan);
+            color: var(--cyber-cyan);
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.25);
+        }
+
+        .step-chip.done {
+            border-color: var(--neon-mint);
+            color: var(--neon-mint);
+            background: rgba(0, 245, 160, 0.1);
+        }
+
+        .meta-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .meta-box {
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        .meta-box span {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .meta-box strong {
+            display: block;
+            font-size: 0.98rem;
+            margin-top: 3px;
+            color: var(--sunset-gold);
+        }
+
+        .task-grid {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .task-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 13px 16px;
+            transition: 0.25s;
+        }
+
+        .task-card.checking { border-color: var(--cyber-cyan); }
+        .task-card.done { border-color: var(--neon-mint); background: rgba(0, 245, 160, 0.06); }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .task-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .task-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .task-sub {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+        }
+
+        /* ====== TIMER & KEY REWARD ====== */
+        .timer-panel {
+            display: none;
+            text-align: center;
+            background: var(--bg-input);
+            border: 1px solid var(--cyber-cyan);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .timer-ring {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            margin: 10px auto;
+            border: 3px solid var(--cyber-magenta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--neon-mint);
+            box-shadow: 0 0 28px rgba(249, 83, 198, 0.35);
+        }
+
+        .reward-panel {
+            display: none;
+            text-align: center;
+            background: rgba(0, 245, 160, 0.07);
+            border: 1px solid var(--neon-mint);
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 14px;
+        }
+
+        .key-display-box {
+            background: #070312;
+            border: 2px dashed var(--neon-mint);
+            border-radius: 14px;
+            padding: 15px;
+            margin: 12px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--neon-mint);
+            letter-spacing: 0.8px;
+            word-break: break-all;
+        }
+
+        /* ====== BUTTONS & INPUTS ====== */
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            color: #fff;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-grad { background: var(--grad-primary); box-shadow: 0 8px 25px rgba(249, 83, 198, 0.35); }
+        .btn-mint { background: var(--grad-mint); color: #05130e; box-shadow: 0 8px 25px rgba(0, 245, 160, 0.3); }
+        .btn-gold { background: var(--grad-gold); color: #190c00; }
+        .btn-danger { background: var(--danger); }
+        .btn-ghost { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
+        .btn-sm { padding: 7px 13px; font-size: 0.76rem; border-radius: 10px; }
+
+        .input-field, .select-field {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 13px 16px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-field:focus, .select-field:focus {
+            border-color: var(--cyber-cyan);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.2);
+        }
+
+        /* ====== ADMIN STATS & TABLE ====== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-tile {
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-tile span {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .stat-tile strong {
+            display: block;
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin-top: 4px;
+            background: var(--grad-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .admin-subtabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg-input);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+            font-size: 0.84rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 13px 14px;
+            color: var(--text-sub);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover td { background: rgba(249, 83, 198, 0.06); }
+
+        .mono-key {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--sunset-gold);
+            font-size: 0.82rem;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-unused { background: rgba(255, 190, 11, 0.18); color: var(--sunset-gold); }
+        .badge-used { background: rgba(0, 245, 160, 0.18); color: var(--neon-mint); }
+        .badge-banned { background: rgba(255, 59, 107, 0.22); color: #ff6b8b; }
+        .badge-expired { background: rgba(160, 150, 190, 0.2); color: #b8a6d9; }
+
+        .device-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 13px 16px;
+            margin-bottom: 8px;
+        }
+
+        /* ====== MODAL & TOAST ====== */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(5, 2, 14, 0.85);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #140b29;
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 26px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            background: #1b1038;
+            border: 1px solid var(--cyber-cyan);
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.error { border-color: var(--danger); color: #ff8aa8; }
+        .toast.success { border-color: var(--neon-mint); color: var(--neon-mint); }
+
+        @media (max-width: 720px) {
+            .meta-strip { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .navbar { justify-content: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-aurora"></div>
+    <div class="bg-grid"></div>
+
+    <div class="wrapper">
+        <!-- ====== TOP NAVIGATION ====== -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-avatar">
+                    <img src="https://i.ibb.co/vvqb2ZNJ/images-1.jpg" alt="DuyAh VNX">
+                </div>
+                <div>
+                    <div class="brand-title">DuyAh VNX</div>
+                    <div class="brand-sub">Banana Hub • Cyber Key Portal</div>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="nav-btn active" id="tabBtnGetKey" onclick="switchPublicTab('getkey')">
+                    <i class="fas fa-bolt"></i> Get Key
+                </button>
+                <button class="nav-btn" id="tabBtnCheckKey" onclick="switchPublicTab('checkkey')">
+                    <i class="fas fa-search"></i> Check Key
+                </button>
+                <button class="nav-btn admin-pill" id="tabBtnAdmin" onclick="handleAdminTabClick()">
+                    <i class="fas fa-shield-alt"></i> <span id="adminNavLabel">Admin</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ====================================================================
+             VIEW 1: GET KEY (NHIỀU NHIỆM VỤ TIKTOK/MXH + ĐỢI 60S)
+        ===================================================================== -->
+        <main id="viewGetKey">
+            <div class="glass-card">
+                <h1 class="section-heading">🔑 Nhận License Key Miễn Phí</h1>
+                <p class="section-desc">
+                    Hoàn thành toàn bộ nhiệm vụ bên dưới và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để hệ thống tự động cấp key kích hoạt script.
+                </p>
+
+                <div class="step-bar">
+                    <span class="step-chip active" id="chipStep1">1. Nhiệm Vụ (<span id="taskCounterText">0/0</span>)</span>
+                    <span class="step-chip" id="chipStep2">2. Đợi Xác Minh (<span id="chipWaitText">60s</span>)</span>
+                    <span class="step-chip" id="chipStep3">3. Nhận Key</span>
+                </div>
+
+                <div class="meta-strip">
+                    <div class="meta-box">
+                        <span>Định Dạng Key</span>
+                        <strong style="font-family:'JetBrains Mono',monospace; font-size:0.82rem;">BANANA-RONALDO-DUYAHVNX-XXXXXX</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Thời Hạn Sử Dụng</span>
+                        <strong id="metaFreeDuration">1 Ngày</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span>Giới Hạn Thiết Bị</span>
+                        <strong id="metaFreeDevices">1 Máy</strong>
+                    </div>
+                </div>
+
+                <!-- Danh sách nhiệm vụ -->
+                <div class="task-grid" id="publicTaskList"></div>
+
+                <!-- Khung đếm ngược 60s -->
+                <div class="timer-panel" id="timerPanel">
+                    <div style="font-size:0.88rem; font-weight:700; color:var(--cyber-cyan);">
+                        ⏳ Đã hoàn thành nhiệm vụ! Đang xác minh phiên...
+                    </div>
+                    <div class="timer-ring" id="countdownDisplay">60</div>
+                    <div style="font-size:0.78rem; color:var(--text-sub);">
+                        Vui lòng không đóng tab này cho đến khi bộ đếm về <b>0s</b>.
+                    </div>
+                </div>
+
+                <button class="btn btn-mint" id="claimKeyBtn" style="width:100%; padding:15px; font-size:0.95rem;" disabled onclick="claimTaskKey()">
+                    <i class="fas fa-lock"></i> HOÀN THÀNH NHIỆM VỤ ĐỂ MỞ KHÓA KEY
+                </button>
+
+                <!-- Kết quả key sau khi nhận -->
+                <div class="reward-panel" id="rewardPanel">
+                    <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint);">
+                        🎉 Xác Minh Thành Công! Key Của Bạn Đã Sẵn Sàng:
+                    </div>
+                    <div class="key-display-box" id="generatedKeyText">BANANA-RONALDO-DUYAHVNX-000000</div>
+                    <div style="font-size:0.78rem; color:var(--text-sub); margin-bottom:12px;" id="generatedKeyMeta">
+                        Hạn dùng: 1 Ngày • Thiết bị: 1 Máy
+                    </div>
+                    <button class="btn btn-grad" style="width:100%; padding:14px;" onclick="copyGeneratedKey()">
+                        <i class="fas fa-copy"></i> SAO CHÉP KEY DÁN VÀO SCRIPT
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ====================================================================
+             VIEW 2: CHECK KEY CÔNG KHAI
+        ===================================================================== -->
+        <section id="viewCheckKey" style="display:none;">
+            <div class="glass-card">
+                <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
+                <p class="section-desc">
+                    Dán License Key của bạn vào ô bên dưới để kiểm tra thời hạn còn lại và trạng thái hoạt động.
+                </p>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="text" class="input-field" id="checkKeyInput" style="flex:1; min-width:220px;" placeholder="BANANA-RONALDO-DUYAHVNX-123456" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
+                    <button class="btn btn-grad" style="padding:13px 26px;" onclick="runPublicCheckKey()">
+                        <i class="fas fa-search"></i> Kiểm Tra
+                    </button>
+                </div>
+
+                <div id="checkKeyResultBox" style="margin-top:18px; display:none;"></div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             VIEW 3: ADMIN WORKSPACE (CHỈ HIỆN KHI ĐĂNG NHẬP)
+        ===================================================================== -->
+        <section id="viewAdmin" style="display:none;">
+            <div class="glass-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+                    <div>
+                        <h2 class="section-heading" style="margin-bottom:2px;">👑 Bảng Điều Khiển Admin</h2>
+                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý key, thiết bị Roblox và danh sách nhiệm vụ nhận key</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="adminLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Đăng Xuất Admin
+                    </button>
+                </div>
+
+                <!-- 4 Thống kê cốt lõi -->
+                <div class="stats-row">
+                    <div class="stat-tile"><span>Tổng Key</span><strong id="statTotal">0</strong></div>
+                    <div class="stat-tile"><span>Đã Dùng</span><strong id="statUsed">0</strong></div>
+                    <div class="stat-tile"><span>Chưa Dùng</span><strong id="statUnused">0</strong></div>
+                    <div class="stat-tile"><span>Bị Ban / Hết Hạn</span><strong id="statBad">0</strong></div>
+                </div>
+
+                <!-- 3 Tab con gọn nhẹ -->
+                <div class="admin-subtabs">
+                    <button class="btn btn-grad btn-sm" id="subBtnKeys" onclick="switchAdminSubTab('keys')">
+                        <i class="fas fa-key"></i> Quản Lý Key
+                    </button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnDevices" onclick="switchAdminSubTab('devices')">
+                        <i class="fas fa-laptop"></i> Thiết Bị (<span id="statDeviceCount">0</span>)
+                    </button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')">
+                        <i class="fas fa-sliders-h"></i> Cấu Hình Nhiệm Vụ
+                    </button>
+                </div>
+
+                <!-- SUB-TAB A: QUẢN LÝ KEY -->
+                <div id="adminSubKeys">
+                    <div style="display:grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap:10px; margin-bottom:16px;" class="create-bar">
+                        <input type="text" class="input-field" id="adminCustomKey" placeholder="Để trống tự tạo BANANA-RONALDO-DUYAHVNX-XXXXXX">
+                        <select class="select-field" id="adminKeyDuration">
+                            <option value="2_hours">2 Giờ</option>
+                            <option value="1_day">1 Ngày</option>
+                            <option value="3_days">3 Ngày</option>
+                            <option value="7_days">7 Ngày</option>
+                            <option value="30_days">1 Tháng</option>
+                            <option value="lifetime" selected>Vĩnh Viễn</option>
+                        </select>
+                        <select class="select-field" id="adminKeyDevices">
+                            <option value="1">1 Máy</option>
+                            <option value="2">2 Máy</option>
+                            <option value="3">3 Máy</option>
+                            <option value="unlimited" selected>Không Giới Hạn</option>
+                        </select>
+                        <button class="btn btn-mint" onclick="adminCreateKey()">
+                            <i class="fas fa-plus"></i> Tạo Key
+                        </button>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                        <input type="text" class="input-field" id="adminSearchKey" style="max-width:300px; padding:9px 14px;" placeholder="🔍 Tìm mã key..." oninput="renderAdminKeysTable()">
+                        <button class="btn btn-danger btn-sm" onclick="adminDeleteAllKeys()">
+                            <i class="fas fa-trash"></i> Xóa Tất Cả Key
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>License Key</th>
+                                    <th>Thời Hạn</th>
+                                    <th>Còn Lại</th>
+                                    <th>Máy</th>
+                                    <th>Trạng Thái</th>
+                                    <th>Nguồn</th>
+                                    <th>Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminKeysBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB B: THIẾT BỊ ROBLOX -->
+                <div id="adminSubDevices" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-size:0.85rem; color:var(--text-sub);">Danh sách thiết bị đã kích hoạt key trong Roblox:</span>
+                        <button class="btn btn-danger btn-sm" onclick="adminClearAllDevices()">
+                            <i class="fas fa-trash"></i> Xóa Tất Cả Thiết Bị
+                        </button>
+                    </div>
+                    <div id="adminDevicesList"></div>
+                </div>
+
+                <!-- SUB-TAB C: CẤU HÌNH NHIỆM VỤ & THỜI GIAN ĐỢI -->
+                <div id="adminSubTasks" style="display:none;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.86rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:10px;">
+                            ➕ Thêm Link Nhiệm Vụ Mới
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1.2fr 1.4fr 140px auto; gap:8px;">
+                            <input type="text" class="input-field" id="newTaskTitleInput" placeholder="Tên (VD: Follow TikTok DuyAh VNX)">
+                            <input type="text" class="input-field" id="newTaskUrlInput" placeholder="Link (https://www.tiktok.com/@...)">
+                            <select class="select-field" id="newTaskIconInput">
+                                <option value="tiktok">🎵 TikTok</option>
+                                <option value="heart">❤️ Thả Tim</option>
+                                <option value="comment">💬 Comment</option>
+                                <option value="youtube">▶️ YouTube</option>
+                                <option value="users">👥 Zalo/Nhóm</option>
+                            </select>
+                            <button class="btn btn-grad" onclick="addTaskToConfig()">Thêm</button>
+                        </div>
+                    </div>
+
+                    <div id="adminTaskEditorContainer" style="margin-bottom:16px;"></div>
+
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:16px;">
+                        <div>
+                            <label style="font-size:0.74rem; color:var(--text-sub); display:block; margin-bottom:5px;">⏳ Thời Hạn Key Miễn Phí</label>
+                            <select class="select-field" id="cfgFreeDuration">
+                                <option value="2_hours">2 Giờ</option>
+                                <option value="1_day" selected>1 Ngày</option>
+                                <option value="2_days">2 Ngày</option>
+                                <option value="3_days">3 Ngày</option>
+                                <option value="7_days">7 Ngày</option>
+                                <option value="30_days">1 Tháng</option>
+                                <option value="lifetime">Vĩnh Viễn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:0.74rem; color:var(--text-sub); display:block; margin-bottom:5px;">💻 Số Máy Tối Đa</label>
+                            <select class="select-field" id="cfgFreeDevices">
+                                <option value="1" selected>1 Máy</option>
+                                <option value="2">2 Máy</option>
+                                <option value="3">3 Máy</option>
+                                <option value="unlimited">Không Giới Hạn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:0.74rem; color:var(--text-sub); display:block; margin-bottom:5px;">⏱️ Số Giây Đợi Xác Minh</label>
+                            <input type="number" class="input-field" id="cfgWaitSeconds" value="60" min="5" max="300">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveTaskConfigToFirebase()">
+                        <i class="fas fa-save"></i> LƯU CẤU HÌNH NHIỆM VỤ LÊN WEB
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ====== MODAL ĐĂNG NHẬP ADMIN ====== -->
+    <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this) closeAdminModal()">
+        <div class="modal-box">
+            <h3 class="section-heading" style="text-align:center;">🔐 Đăng Nhập Quản Trị</h3>
+            <p style="text-align:center; color:var(--text-sub); font-size:0.82rem; margin-bottom:16px;">
+                Nhập mật khẩu Admin để quản lý key và link nhiệm vụ
+            </p>
+            <input type="password" class="input-field" id="adminPassInput" placeholder="Nhập mật khẩu Admin..." style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') submitAdminLogin()">
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-grad" style="flex:1;" onclick="submitAdminLogin()">Đăng Nhập</button>
+                <button class="btn btn-ghost" style="flex:1;" onclick="closeAdminModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastBox"><i class="fas fa-bell"></i> <span id="toastText"></span></div>
+
+    <script>
+        // ====== FIREBASE INIT ======
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOcavYOsOGgRnmfPKeojppLoP6hPYe6pI",
+            authDomain: "shopcuttay.firebaseapp.com",
+            databaseURL: "https://shopcuttay-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "shopcuttay",
+            storageBucket: "shopcuttay.firebasestorage.app",
+            messagingSenderId: "275809822981",
+            appId: "1:275809822981:web:02e33ad2515eed78b32f6c"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        const ADMIN_PASSWORD = "DuyAhVNX";
+
+        const DEFAULT_TASKS = [
+            { title: "Follow kênh TikTok DuyAh VNX", url: "https://www.tiktok.com/@duyahvnx", icon: "tiktok" },
+            { title: "Thả tim & Comment video mới nhất", url: "https://www.tiktok.com/@duyahvnx", icon: "heart" },
+            { title: "Chia sẻ liên kết video TikTok", url: "https://www.tiktok.com/@duyahvnx", icon: "comment" },
+            { title: "Đăng ký kênh YouTube DuyAh VNX", url: "https://www.youtube.com", icon: "youtube" },
+            { title: "Tham gia nhóm Zalo cộng đồng", url: "https://aduy224111-byte.github.io/shopcuttay/", icon: "users" }
+        ];
+
+        let taskConfig = {
+            tasks: DEFAULT_TASKS,
+            freeDuration: "1_day",
+            freeDevices: "1",
+            waitSeconds: 60
+        };
+
+        let taskProgress = {};
+        let timerInterval = null;
+        let timerStarted = false;
+        let latestRewardKey = "";
+
+        let isAdminLogged = false;
+        let allKeys = [];
+        let allDevices = [];
+        let draftTasks = [];
+
+        // ====== HELPERS ======
+        function showToast(msg, type = "") {
+            const el = document.getElementById("toastBox");
+            el.className = "toast" + (type ? " " + type : "");
+            document.getElementById("toastText").textContent = msg;
+            el.style.display = "flex";
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.style.display = "none", 3200);
+        }
+
+        function generateKeyCode() {
+            const sixDigits = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
+            return `BANANA-RONALDO-DUYAHVNX-${sixDigits}`;
+        }
+
+        function getDurationLabel(d) {
+            const map = {
+                "2_hours": "2 Giờ",
+                "1_day": "1 Ngày",
+                "2_days": "2 Ngày",
+                "3_days": "3 Ngày",
+                "7_days": "7 Ngày",
+                "30_days": "1 Tháng",
+                "lifetime": "Vĩnh Viễn"
+            };
+            return map[d] || d || "1 Ngày";
+        }
+
+        function getDurationDays(d) {
+            const map = {
+                "2_hours": 2 / 24,
+                "1_day": 1,
+                "2_days": 2,
+                "3_days": 3,
+                "7_days": 7,
+                "30_days": 30,
+                "lifetime": Infinity
+            };
+            return map[d] || 1;
+        }
+
+        function getRemainingText(exp) {
+            if (!exp) return "♾️ Vĩnh viễn";
+            const diff = new Date(exp) - new Date();
+            if (diff <= 0) return "⏰ Hết hạn";
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            if (d > 0) return `${d}d ${h}h`;
+            if (h > 0) return `${h}h ${m}m`;
+            return `${m}m`;
+        }
+
+        function getKeyStatusObj(k) {
+            if (k.status === "banned") return { text: "BỊ BAN", cls: "badge-banned" };
+            if (k.expires_at && new Date(k.expires_at) < new Date()) return { text: "HẾT HẠN", cls: "badge-expired" };
+            if (k.status === "used") return { text: "ĐÃ DÙNG", cls: "badge-used" };
+            return { text: "CHƯA DÙNG", cls: "badge-unused" };
+        }
+
+        function getIconMarkup(icon) {
+            const icons = {
+                tiktok: '<i class="fab fa-tiktok" style="color:#f953c6;"></i>',
+                heart: '<i class="fas fa-heart" style="color:#ff5e62;"></i>',
+                comment: '<i class="fas fa-comment-dots" style="color:#00f2fe;"></i>',
+                youtube: '<i class="fab fa-youtube" style="color:#ff3b6b;"></i>',
+                users: '<i class="fas fa-users" style="color:#00f5a0;"></i>'
+            };
+            return icons[icon] || '<i class="fas fa-link" style="color:#ffbe0b;"></i>';
+        }
+
+        function copyTextSafe(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg, "success")).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg, "success");
+            } catch (e) {
+                showToast("❌ Không thể tự sao chép!", "error");
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ====== NAVIGATION ======
+        function switchPublicTab(tab) {
+            document.getElementById("viewGetKey").style.display = tab === "getkey" ? "block" : "none";
+            document.getElementById("viewCheckKey").style.display = tab === "checkkey" ? "block" : "none";
+            document.getElementById("viewAdmin").style.display = tab === "admin" ? "block" : "none";
+
+            document.getElementById("tabBtnGetKey").classList.toggle("active", tab === "getkey");
+            document.getElementById("tabBtnCheckKey").classList.toggle("active", tab === "checkkey");
+        }
+
+        function handleAdminTabClick() {
+            if (isAdminLogged) {
+                switchPublicTab("admin");
+            } else {
+                document.getElementById("adminLoginModal").style.display = "flex";
+                document.getElementById("adminPassInput").focus();
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminLoginModal").style.display = "none";
+        }
+
+        function submitAdminLogin() {
+            const pass = document.getElementById("adminPassInput").value.trim();
+            if (pass !== ADMIN_PASSWORD) {
+                showToast("❌ Mật khẩu Admin không đúng!", "error");
+                return;
+            }
+            isAdminLogged = true;
+            localStorage.setItem("duyah_admin_auth", "1");
+            document.getElementById("adminPassInput").value = "";
+            closeAdminModal();
+            activateAdminSession();
+            showToast("✅ Đăng nhập Admin thành công!", "success");
+        }
+
+        function activateAdminSession() {
+            const navBtn = document.getElementById("tabBtnAdmin");
+            navBtn.classList.add("logged");
+            document.getElementById("adminNavLabel").textContent = "Quản Trị";
+            switchPublicTab("admin");
+            listenAdminData();
+        }
+
+        function adminLogout() {
+            isAdminLogged = false;
+            localStorage.removeItem("duyah_admin_auth");
+            const navBtn = document.getElementById("tabBtnAdmin");
+            navBtn.classList.remove("logged");
+            document.getElementById("adminNavLabel").textContent = "Admin";
+            switchPublicTab("getkey");
+            showToast("🔒 Đã đăng xuất Admin");
+        }
+
+        // ====== SYNC TASK CONFIG FROM FIREBASE ======
+        db.ref("settings/getkey").on("value", snap => {
+            const data = snap.val();
+            if (data && typeof data === "object") {
+                taskConfig = {
+                    tasks: (Array.isArray(data.tasks) && data.tasks.length > 0) ? data.tasks : DEFAULT_TASKS,
+                    freeDuration: data.freeDuration || "1_day",
+                    freeDevices: data.freeDevices || "1",
+                    waitSeconds: parseInt(data.waitSeconds) || 60
+                };
+            }
+            document.getElementById("descWaitSec").textContent = taskConfig.waitSeconds + " giây";
+            document.getElementById("chipWaitText").textContent = taskConfig.waitSeconds + "s";
+            document.getElementById("metaFreeDuration").textContent = getDurationLabel(taskConfig.freeDuration);
+            document.getElementById("metaFreeDevices").textContent = taskConfig.freeDevices === "unlimited" ? "Không Giới Hạn" : (taskConfig.freeDevices + " Máy");
+
+            if (!timerStarted && Object.keys(taskProgress).length === 0) {
+                renderPublicTaskWall();
+            }
+        });
+
+        // ====== PUBLIC GET KEY (TASK WALL + 60S TIMER) ======
+        function renderPublicTaskWall() {
+            const container = document.getElementById("publicTaskList");
+            const tasks = taskConfig.tasks || DEFAULT_TASKS;
+            let doneCount = 0;
+
+            container.innerHTML = tasks.map((t, idx) => {
+                const state = taskProgress[idx] || "pending";
+                if (state === "done") doneCount++;
+
+                let rightAction = "";
+                if (state === "done") {
+                    rightAction = `<span class="badge badge-used" style="padding:7px 12px;">✅ Hoàn thành</span>`;
+                } else if (state === "checking") {
+                    rightAction = `<span class="badge" style="background:rgba(0,242,254,0.18);color:var(--cyber-cyan);padding:7px 12px;"><i class="fas fa-spinner fa-spin"></i> Đang duyệt...</span>`;
+                } else {
+                    rightAction = `<button class="btn btn-grad btn-sm" onclick="startSingleTask(${idx})"><i class="fas fa-external-link-alt"></i> Làm ngay</button>`;
+                }
+
+                return `
+                    <div class="task-card ${state}">
+                        <div class="task-left">
+                            <div class="task-icon">${getIconMarkup(t.icon)}</div>
+                            <div>
+                                <div class="task-title">${t.title}</div>
+                                <div class="task-sub">Nhiệm vụ #${idx + 1} • Bắt buộc</div>
+                            </div>
+                        </div>
+                        ${rightAction}
+                    </div>`;
+            }).join("");
+
+            document.getElementById("taskCounterText").textContent = `${doneCount}/${tasks.length}`;
+
+            if (doneCount === tasks.length && tasks.length > 0 && !timerStarted) {
+                beginCountdownVerification();
+            }
+        }
+
+        function startSingleTask(idx) {
+            const tasks = taskConfig.tasks || DEFAULT_TASKS;
+            const item = tasks[idx];
+            if (!item || taskProgress[idx] === "done" || taskProgress[idx] === "checking") return;
+
+            window.open(item.url, "_blank");
+            taskProgress[idx] = "checking";
+            renderPublicTaskWall();
+            showToast(`⏳ Đang kiểm tra nhiệm vụ #${idx + 1}... Hãy thao tác trên tab vừa mở!`, "success");
+
+            setTimeout(() => {
+                taskProgress[idx] = "done";
+                renderPublicTaskWall();
+            }, 6000);
+        }
+
+        function beginCountdownVerification() {
+            timerStarted = true;
+            let left = parseInt(taskConfig.waitSeconds) || 60;
+
+            document.getElementById("chipStep1").className = "step-chip done";
+            document.getElementById("chipStep2").className = "step-chip active";
+            document.getElementById("timerPanel").style.display = "block";
+
+            const displayEl = document.getElementById("countdownDisplay");
+            const claimBtn = document.getElementById("claimKeyBtn");
+            displayEl.textContent = left;
+
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                if (document.hidden) return; // Chỉ đếm khi đang mở tab
+                left--;
+                displayEl.textContent = Math.max(0, left);
+
+                if (left <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    displayEl.innerHTML = '<i class="fas fa-check"></i>';
+                    claimBtn.disabled = false;
+                    claimBtn.innerHTML = '<i class="fas fa-key"></i> NHẬN KEY NGAY BÂY GIỜ';
+                    showToast("✅ Đã đủ thời gian chờ! Bấm NHẬN KEY NGAY.", "success");
+                } else {
+                    claimBtn.innerHTML = `<i class="fas fa-hourglass-half"></i> VUI LÒNG ĐỢI (${left}s)...`;
+                }
+            }, 1000);
+        }
+
+        function claimTaskKey() {
+            const tasks = taskConfig.tasks || DEFAULT_TASKS;
+            if (!tasks.every((_, i) => taskProgress[i] === "done")) {
+                showToast("❌ Vui lòng hoàn thành đủ tất cả nhiệm vụ!", "error");
+                return;
+            }
+
+            const claimBtn = document.getElementById("claimKeyBtn");
+            claimBtn.disabled = true;
+            claimBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ĐANG CẤP KEY...';
+
+            const newKey = generateKeyCode();
+            const now = new Date();
+            const dur = taskConfig.freeDuration || "1_day";
+            const devs = taskConfig.freeDevices || "1";
+            const days = getDurationDays(dur);
+            const expires_at = (dur !== "lifetime" && days !== Infinity)
+                ? new Date(now.getTime() + days * 86400000).toISOString()
+                : null;
+
+            db.ref("keys").push({
+                license_key: newKey,
+                status: "unused",
+                duration: dur,
+                devices: devs,
+                created_at: now.toISOString(),
+                expires_at: expires_at,
+                created_by: "TaskWeb"
+            }).then(() => {
+                latestRewardKey = newKey;
+                taskProgress = {};
+                timerStarted = false;
+
+                document.getElementById("timerPanel").style.display = "none";
+                claimBtn.style.display = "none";
+                document.getElementById("rewardPanel").style.display = "block";
+
+                document.getElementById("chipStep1").className = "step-chip done";
+                document.getElementById("chipStep2").className = "step-chip done";
+                document.getElementById("chipStep3").className = "step-chip active";
+
+                document.getElementById("generatedKeyText").textContent = newKey;
+                document.getElementById("generatedKeyMeta").textContent =
+                    `Hạn dùng: ${getDurationLabel(dur)} • Giới hạn: ${devs === "unlimited" ? "Không giới hạn" : devs + " Máy"}`;
+
+                showToast("🎉 Cấp key thành công!", "success");
+            }).catch(err => {
+                claimBtn.disabled = false;
+                claimBtn.innerHTML = '<i class="fas fa-key"></i> THỬ LẠI NHẬN KEY';
+                showToast("❌ Lỗi cấp key: " + err.message, "error");
+            });
+        }
+
+        function copyGeneratedKey() {
+            if (latestRewardKey) {
+                copyTextSafe(latestRewardKey, "✅ Đã copy key: " + latestRewardKey);
+            }
+        }
+
+        // ====== PUBLIC CHECK KEY ======
+        function runPublicCheckKey() {
+            const raw = document.getElementById("checkKeyInput").value.trim().toUpperCase();
+            const box = document.getElementById("checkKeyResultBox");
+            box.style.display = "block";
+
+            if (!raw) {
+                box.innerHTML = `<div style="color:#ff6b8b; font-weight:700;">❌ Vui lòng nhập mã key cần kiểm tra!</div>`;
+                return;
+            }
+
+            box.innerHTML = `<div style="color:var(--cyber-cyan);"><i class="fas fa-spinner fa-spin"></i> Đang tra cứu dữ liệu...</div>`;
+
+            db.ref("keys").orderByChild("license_key").equalTo(raw).once("value").then(snap => {
+                let found = null;
+                snap.forEach(c => found = c.val());
+
+                if (!found) {
+                    box.innerHTML = `<div style="padding:16px; border-radius:14px; border:1px solid var(--danger); background:rgba(255,59,107,0.1); color:#ff8aa8; font-weight:700;">❌ Key không tồn tại hoặc đã bị xóa khỏi hệ thống!</div>`;
+                    return;
+                }
+
+                const st = getKeyStatusObj(found);
+                box.innerHTML = `
+                    <div style="padding:18px; border-radius:16px; border:1px solid var(--cyber-cyan); background:var(--bg-input);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                            <span class="mono-key" style="font-size:0.95rem;">${found.license_key}</span>
+                            <span class="badge ${st.cls}">${st.text}</span>
+                        </div>
+                        <div class="meta-strip" style="margin-bottom:0;">
+                            <div class="meta-box"><span>Gói Thời Hạn</span><strong>${getDurationLabel(found.duration)}</strong></div>
+                            <div class="meta-box"><span>Còn Lại</span><strong style="color:var(--neon-mint);">${getRemainingText(found.expires_at)}</strong></div>
+                            <div class="meta-box"><span>Thiết Bị</span><strong style="color:var(--cyber-cyan);">${found.devices === "unlimited" ? "Không giới hạn" : found.devices + " Máy"}</strong></div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        // ====== ADMIN DATA & CONTROLS ======
+        function switchAdminSubTab(sub) {
+            document.getElementById("adminSubKeys").style.display = sub === "keys" ? "block" : "none";
+            document.getElementById("adminSubDevices").style.display = sub === "devices" ? "block" : "none";
+            document.getElementById("adminSubTasks").style.display = sub === "tasks" ? "block" : "none";
+
+            document.getElementById("subBtnKeys").className = sub === "keys" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+            document.getElementById("subBtnDevices").className = sub === "devices" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+            document.getElementById("subBtnTasks").className = sub === "tasks" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+
+            if (sub === "tasks") {
+                draftTasks = JSON.parse(JSON.stringify(taskConfig.tasks || DEFAULT_TASKS));
+                document.getElementById("cfgFreeDuration").value = taskConfig.freeDuration || "1_day";
+                document.getElementById("cfgFreeDevices").value = taskConfig.freeDevices || "1";
+                document.getElementById("cfgWaitSeconds").value = taskConfig.waitSeconds || 60;
+                renderAdminTaskEditor();
+            }
+        }
+
+        function listenAdminData() {
+            db.ref("keys").on("value", snap => {
+                allKeys = [];
+                snap.forEach(c => {
+                    const v = c.val();
+                    v.id = c.key;
+                    allKeys.push(v);
+                });
+                allKeys.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+                document.getElementById("statTotal").textContent = allKeys.length;
+                document.getElementById("statUsed").textContent = allKeys.filter(k => k.status === "used").length;
+                document.getElementById("statUnused").textContent = allKeys.filter(k => k.status === "unused").length;
+                document.getElementById("statBad").textContent = allKeys.filter(k => k.status === "banned" || (k.expires_at && new Date(k.expires_at) < new Date())).length;
+
+                renderAdminKeysTable();
+            });
+
+            db.ref("devices").on("value", snap => {
+                allDevices = [];
+                snap.forEach(c => {
+                    const v = c.val();
+                    v.id = c.key;
+                    allDevices.push(v);
+                });
+                document.getElementById("statDeviceCount").textContent = allDevices.length;
+                renderAdminDevicesList();
+            });
+        }
+
+        function renderAdminKeysTable() {
+            const tbody = document.getElementById("adminKeysBody");
+            const keyword = (document.getElementById("adminSearchKey").value || "").trim().toLowerCase();
+            const list = keyword ? allKeys.filter(k => (k.license_key || "").toLowerCase().includes(keyword)) : allKeys;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-sub);padding:24px;">Không có dữ liệu key</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map((k, idx) => {
+                const st = getKeyStatusObj(k);
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><span class="mono-key">${k.license_key}</span></td>
+                        <td>${getDurationLabel(k.duration)}</td>
+                        <td>${getRemainingText(k.expires_at)}</td>
+                        <td>${k.devices === "unlimited" ? "♾️" : (k.devices || "1")}</td>
+                        <td><span class="badge ${st.cls}">${st.text}</span></td>
+                        <td>${k.created_by || "Admin"}</td>
+                        <td style="white-space:nowrap;">
+                            <button class="btn btn-ghost btn-sm" onclick="copyTextSafe('${k.license_key}', '✅ Đã copy key!')"><i class="fas fa-copy"></i></button>
+                            <button class="btn btn-gold btn-sm" onclick="adminAddOneDay('${k.id}')">+1d</button>
+                            ${k.status !== "banned"
+                                ? `<button class="btn btn-danger btn-sm" onclick="adminToggleBan('${k.id}', 'banned')">Ban</button>`
+                                : `<button class="btn btn-mint btn-sm" onclick="adminToggleBan('${k.id}', 'unused')">Unban</button>`}
+                            <button class="btn btn-danger btn-sm" onclick="adminDeleteKey('${k.id}')"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>`;
+            }).join("");
+        }
+
+        function adminCreateKey() {
+            if (!isAdminLogged) return;
+            const custom = document.getElementById("adminCustomKey").value.trim().toUpperCase();
+            const duration = document.getElementById("adminKeyDuration").value;
+            const devices = document.getElementById("adminKeyDevices").value;
+            const key = custom || generateKeyCode();
+            const now = new Date();
+            const days = getDurationDays(duration);
+            const expires_at = (duration !== "lifetime" && days !== Infinity)
+                ? new Date(now.getTime() + days * 86400000).toISOString()
+                : null;
+
+            db.ref("keys").push({
+                license_key: key,
+                status: "unused",
+                duration,
+                devices,
+                created_at: now.toISOString(),
+                expires_at,
+                created_by: "Admin"
+            }).then(() => {
+                document.getElementById("adminCustomKey").value = "";
+                copyTextSafe(key, "✅ Đã tạo & copy key: " + key);
+            });
+        }
+
+        function adminAddOneDay(id) {
+            const item = allKeys.find(k => k.id === id);
+            if (!item || item.duration === "lifetime") return showToast("⚠️ Key vĩnh viễn không cần gia hạn!");
+            const now = new Date();
+            let base = item.expires_at ? new Date(item.expires_at) : now;
+            if (base < now) base = now;
+            db.ref("keys/" + id).update({ expires_at: new Date(base.getTime() + 86400000).toISOString() })
+                .then(() => showToast("✅ Đã cộng thêm 1 ngày!", "success"));
+        }
+
+        function adminToggleBan(id, nextStatus) {
+            db.ref("keys/" + id).update({ status: nextStatus })
+                .then(() => showToast(nextStatus === "banned" ? "⛔ Đã khóa key!" : "✅ Đã mở khóa key!", "success"));
+        }
+
+        function adminDeleteKey(id) {
+            if (!confirm("Xóa vĩnh viễn key này?")) return;
+            db.ref("keys/" + id).remove().then(() => showToast("🗑️ Đã xóa key", "success"));
+        }
+
+        function adminDeleteAllKeys() {
+            if (!confirm("Xóa TOÀN BỘ key trên hệ thống?")) return;
+            db.ref("keys").remove().then(() => showToast("🗑️ Đã xóa toàn bộ key"));
+        }
+
+        // ====== ADMIN DEVICES ======
+        function renderAdminDevicesList() {
+            const box = document.getElementById("adminDevicesList");
+            if (allDevices.length === 0) {
+                box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:24px;">Chưa có thiết bị nào kết nối.</div>`;
+                return;
+            }
+            box.innerHTML = allDevices.map(d => `
+                <div class="device-row">
+                    <div>
+                        <div style="font-weight:700; font-size:0.9rem;">
+                            ${d.type === "mobile" ? "📱" : "💻"} ${d.name || "Thiết bị"}
+                            <span style="color:var(--cyber-cyan); font-size:0.76rem; margin-left:6px;">(${d.device_id || d.id})</span>
+                        </div>
+                        <div style="font-size:0.75rem; color:var(--text-sub); margin-top:3px;">
+                            👤 ${d.user || "Unknown"} • 📍 IP: ${d.ip || "N/A"} • 📺 ${d.screen || "N/A"}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="adminRemoveDevice('${d.id}')">
+                        <i class="fas fa-sign-out-alt"></i> Xóa Thiết Bị
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function adminRemoveDevice(id) {
+            db.ref("devices/" + id).remove().then(() => showToast("✅ Đã xóa thiết bị", "success"));
+        }
+
+        function adminClearAllDevices() {
+            if (!confirm("Xóa tất cả thiết bị đã lưu?")) return;
+            db.ref("devices").remove().then(() => showToast("✅ Đã xóa toàn bộ thiết bị", "success"));
+        }
+
+        // ====== ADMIN TASK CONFIG EDITOR ======
+        function renderAdminTaskEditor() {
+            const box = document.getElementById("adminTaskEditorContainer");
+            if (draftTasks.length === 0) {
+                box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:16px;">Chưa có nhiệm vụ nào.</div>`;
+                return;
+            }
+            box.innerHTML = draftTasks.map((t, idx) => `
+                <div class="device-row" style="margin-bottom:8px;">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+                        ${getIconMarkup(t.icon)}
+                        <div style="min-width:0;">
+                            <div style="font-weight:700; font-size:0.85rem;">${t.title}</div>
+                            <div style="font-size:0.72rem; color:var(--cyber-cyan); word-break:break-all;">${t.url}</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="removeDraftTask(${idx})">Xóa</button>
+                </div>
+            `).join("");
+        }
+
+        function addTaskToConfig() {
+            const title = document.getElementById("newTaskTitleInput").value.trim();
+            let url = document.getElementById("newTaskUrlInput").value.trim();
+            const icon = document.getElementById("newTaskIconInput").value;
+            if (!title || !url) {
+                showToast("❌ Nhập đủ tên và link nhiệm vụ!", "error");
+                return;
+            }
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            draftTasks.push({ title, url, icon });
+            document.getElementById("newTaskTitleInput").value = "";
+            document.getElementById("newTaskUrlInput").value = "";
+            renderAdminTaskEditor();
+            showToast("✅ Đã thêm vào danh sách (nhớ bấm Lưu Cấu Hình)!", "success");
+        }
+
+        function removeDraftTask(idx) {
+            draftTasks.splice(idx, 1);
+            renderAdminTaskEditor();
+        }
+
+        function saveTaskConfigToFirebase() {
+            if (!isAdminLogged) return;
+            if (draftTasks.length === 0) {
+                showToast("❌ Cần ít nhất 1 nhiệm vụ!", "error");
+                return;
+            }
+            const payload = {
+                tasks: draftTasks,
+                freeDuration: document.getElementById("cfgFreeDuration").value,
+                freeDevices: document.getElementById("cfgFreeDevices").value,
+                waitSeconds: Math.max(5, Math.min(300, parseInt(document.getElementById("cfgWaitSeconds").value) || 60))
+            };
+            db.ref("settings/getkey").set(payload).then(() => {
+                showToast("✅ Đã lưu cấu hình nhiệm vụ lên web!", "success");
+            });
+        }
+
+        // ====== INIT ON LOAD ======
+        window.addEventListener("load", () => {
+            renderPublicTaskWall();
+            if (localStorage.getItem("duyah_admin_auth") === "1") {
+                isAdminLogged = true;
+                const navBtn = document.getElementById("tabBtnAdmin");
+                navBtn.classList.add("logged");
+                document.getElementById("adminNavLabel").textContent = "Quản Trị";
+                listenAdminData();
+            }
+        });
+    </script>
+</body>
+</html>

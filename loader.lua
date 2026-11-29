@@ -1,5 +1,5 @@
 -- ============================================================================
--- DUYAH VNX • MONOCHROME (BLACK & WHITE) + SCOPED AVATAR & ENGLISH OVERRIDE
+-- DUYAH VNX • MONOCHROME (BLACK & WHITE) + SCOPED AVATAR + LOADING BAR
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -336,7 +336,7 @@ local okBoot, bootErr = pcall(function()
 
 		local function patchHubDescendant(obj)
 			local parentGui = obj:FindFirstAncestorWhichIsA("ScreenGui")
-			if not parentGui or parentGui.Name == "FirebaseKeySystemGui" then
+			if not parentGui or parentGui.Name == "FirebaseKeySystemGui" or parentGui.Name == "DuyAhLoadingBarGui" then
 				return
 			end
 
@@ -431,7 +431,7 @@ local okBoot, bootErr = pcall(function()
 		local y, m, d, hh, mm, ss = isoStr:match("^(%d+)%-(%d+)%-(%d+)T(%d+):(%d+):(%d+)")
 		if not y then return nil end
 
-		local ok, ts = pcall(function()
+		local ok, utcTs = pcall(function()
 			return os.time({
 				year = tonumber(y),
 				month = tonumber(m),
@@ -441,7 +441,14 @@ local okBoot, bootErr = pcall(function()
 				sec = tonumber(ss)
 			})
 		end)
-		return ok and ts or nil
+		if not ok or not utcTs then return nil end
+
+		if string.find(isoStr, "Z", 1, true) then
+			local now = os.time()
+			local tzOffset = os.difftime(now, os.time(os.date("!*t", now)))
+			return utcTs + tzOffset
+		end
+		return utcTs
 	end
 
 	local function getOrCreateDeviceId()
@@ -619,7 +626,7 @@ local okBoot, bootErr = pcall(function()
 		local usedByOthers = 0
 
 		for devId, devData in pairs(devicesTable) do
-			if type(devData) == "table" and trimKey(devData.license_key) == keyStr then
+			if type(devData) == "table" and string.upper(trimKey(devData.license_key)) == keyStr then
 				if tostring(devId) ~= currentDevId and tostring(devData.device_id or "") ~= currentDevId then
 					usedByOthers = usedByOthers + 1
 				end
@@ -670,7 +677,7 @@ local okBoot, bootErr = pcall(function()
 			return false, "This key has been BANNED."
 		end
 
-		if matchedData.expires_at ~= nil and matchedData.expires_at ~= "" then
+		if matchedData.expires_at ~= nil and tostring(matchedData.expires_at) ~= "" then
 			local expTs = parseIsoToTimestamp(tostring(matchedData.expires_at))
 			if expTs and os.time() >= expTs then
 				return false, "This key has expired."
@@ -714,11 +721,91 @@ local okBoot, bootErr = pcall(function()
 		end)
 	end
 
-	local function openDuyAhHub(logoAssetUri)
+	local function showLoadingBarAfterKey(uiParent)
+		for _, c in ipairs(getExecutorContainers()) do
+			local oldBar = c:FindFirstChild("DuyAhLoadingBarGui")
+			if oldBar then oldBar:Destroy() end
+		end
+
+		local barGui = Instance.new("ScreenGui")
+		barGui.Name = "DuyAhLoadingBarGui"
+		barGui.ResetOnSpawn = false
+		barGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		barGui.DisplayOrder = 100
+		barGui.Parent = uiParent
+
+		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		local w = isMobile and 280 or 340
+		local h = 92
+
+		local box = Instance.new("Frame")
+		box.Name = "LoadingBox"
+		box.Size = UDim2.new(0, w, 0, h)
+		box.Position = UDim2.new(0.5, -math.floor(w / 2), 0.12, 0)
+		box.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+		box.BackgroundTransparency = 0.05
+		box.BorderSizePixel = 0
+		box.Parent = barGui
+		Instance.new("UICorner", box).CornerRadius = UDim.new(0, 12)
+
+		local st = Instance.new("UIStroke")
+		st.Thickness = 1.5
+		st.Color = Color3.fromRGB(235, 235, 235)
+		st.Parent = box
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Size = UDim2.new(1, -24, 0, 22)
+		lbl.Position = UDim2.new(0, 12, 0, 12)
+		lbl.BackgroundTransparency = 1
+		lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+		applySafeFont(lbl, "BuilderSans", Enum.Font.SourceSansBold)
+		lbl.TextSize = 13
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.Text = "Loading " .. Config.BrandName .. "... 0%"
+		lbl.Parent = box
+
+		local track = Instance.new("Frame")
+		track.Size = UDim2.new(1, -24, 0, 10)
+		track.Position = UDim2.new(0, 12, 0, 46)
+		track.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
+		track.BorderSizePixel = 0
+		track.Parent = box
+		Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
+
+		local fill = Instance.new("Frame")
+		fill.Size = UDim2.new(0, 0, 1, 0)
+		fill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		fill.BorderSizePixel = 0
+		fill.Parent = track
+		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+
+		local function setPct(pct, note)
+			pct = math.clamp(math.floor(pct), 0, 100)
+			lbl.Text = (note or ("Loading " .. Config.BrandName)) .. " (" .. tostring(pct) .. "%)"
+			TweenService:Create(fill, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Size = UDim2.new(pct / 100, 0, 1, 0)
+			}):Play()
+		end
+
+		local function finishAndClose()
+			setPct(100, "Ready!")
+			task.wait(0.35)
+			if barGui and barGui.Parent then
+				barGui:Destroy()
+			end
+		end
+
+		return { SetPct = setPct, Close = finishAndClose }
+	end
+
+	local function openDuyAhHub(uiParent, logoAssetUri)
 		if _ENV.DuyAhHubLoaded then return end
 		_ENV.DuyAhHubLoaded = true
 
 		task.spawn(function()
+			local bar = showLoadingBarAfterKey(uiParent)
+			bar.SetPct(25, "Applying English & theme")
+
 			_ENV.Language = "English"
 			_ENV.Lang = "English"
 			_ENV.language = "English"
@@ -727,16 +814,20 @@ local okBoot, bootErr = pcall(function()
 				_G.Lang = "English"
 			end
 
+			bar.SetPct(55, "Downloading Hub")
 			local okGet, source = safeHttpGetNoCache(Config.TargetHubUrl)
 			if not okGet then
 				_ENV.DuyAhHubLoaded = false
+				bar.Close()
 				warn("[" .. Config.BrandName .. "] Failed to fetch script:", source)
 				return
 			end
 
+			bar.SetPct(80, "Compiling Hub")
 			local fn, syntaxErr = loadstring(source)
 			if type(fn) ~= "function" then
 				_ENV.DuyAhHubLoaded = false
+				bar.Close()
 				warn("[" .. Config.BrandName .. "] Syntax error:", syntaxErr)
 				return
 			end
@@ -744,10 +835,16 @@ local okBoot, bootErr = pcall(function()
 			local preGuis = snapshotExecutorGuis()
 			applyBrandAndMonochromeTheme(logoAssetUri, preGuis)
 
-			local okRun, runErr = pcall(fn)
-			if not okRun then
-				warn("[" .. Config.BrandName .. "] Runtime warning:", runErr)
-			end
+			bar.SetPct(94, "Launching")
+			task.spawn(function()
+				local okRun, runErr = pcall(fn)
+				if not okRun then
+					warn("[" .. Config.BrandName .. "] Runtime warning:", runErr)
+				end
+			end)
+
+			task.wait(0.5)
+			bar.Close()
 		end)
 	end
 
@@ -1066,7 +1163,7 @@ local okBoot, bootErr = pcall(function()
 			task.wait(0.2)
 
 			screenGui:Destroy()
-			openDuyAhHub(logoAssetUri)
+			openDuyAhHub(uiParent, logoAssetUri)
 		end)
 	end
 

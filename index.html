@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DuyAh VNX • Banana Hub Key, Auto Bypass & APK Portal</title>
+    <title>DuyAh VNX • Banana Hub Key & APK Portal</title>
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
@@ -49,7 +49,6 @@
             position: relative;
         }
 
-        /* ====== CYBER AURORA & GRID BACKGROUND ====== */
         .bg-aurora {
             position: fixed;
             inset: 0;
@@ -79,7 +78,6 @@
             mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
         }
 
-        /* ====== MARQUEE ANNOUNCEMENT BAR ====== */
         .marquee-bar {
             position: relative;
             z-index: 5;
@@ -138,7 +136,6 @@
             padding: 18px 16px 70px;
         }
 
-        /* ====== NAVBAR ====== */
         .navbar {
             display: flex;
             justify-content: space-between;
@@ -254,16 +251,6 @@
             font-weight: 800;
         }
 
-        .nav-badge-hot {
-            background: var(--neon-mint);
-            color: #04140d;
-            padding: 1px 6px;
-            border-radius: 999px;
-            font-size: 0.64rem;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-
         .nav-btn.admin-pill {
             border-color: rgba(255, 190, 11, 0.5);
             color: var(--sunset-gold);
@@ -293,7 +280,6 @@
             transform: scale(1.06);
         }
 
-        /* ====== AMBIENT PARTICLES & PREMIUM POLISH ====== */
         #fxParticlesCanvas {
             position: fixed;
             inset: 0;
@@ -303,12 +289,28 @@
         }
 
         .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--border-glow);
+            border-radius: 26px;
+            padding: 26px;
+            margin-bottom: 22px;
             box-shadow: 0 22px 60px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .glass-card:hover {
             border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--grad-primary);
         }
 
         .hero-status-bar {
@@ -344,40 +346,91 @@
         .hero-stat-lbl { font-size: 0.68rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
         .hero-stat-val { font-size: 0.86rem; font-weight: 800; color: #fff; margin-top: 1px; }
 
-        .builder-box {
-            background: var(--bg-input);
-            border: 1px solid rgba(249, 83, 198, 0.28);
-            border-radius: 18px;
-            padding: 15px 16px;
+        /* 2 Script Selection Cards with Image Preview */
+        .script-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
             margin-bottom: 18px;
         }
 
-        @media (max-width: 900px) {
-            .hero-status-bar { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 520px) {
-            .hero-status-bar { grid-template-columns: 1fr; }
-        }
-
-        /* ====== GLASS CARDS ====== */
-        .glass-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(24px);
-            border: 1px solid var(--border-glow);
-            border-radius: 26px;
-            padding: 26px;
-            margin-bottom: 22px;
-            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            position: relative;
+        .script-select-card {
+            background: var(--bg-input);
+            border: 1.5px solid rgba(255, 255, 255, 0.11);
+            border-radius: 20px;
             overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: var(--grad-primary);
+        .script-select-card:hover {
+            border-color: var(--cyber-cyan);
+            transform: translateY(-3px);
+        }
+
+        .script-select-card.selected {
+            border-color: var(--neon-mint);
+            box-shadow: 0 0 24px rgba(0, 245, 160, 0.18);
+            background: rgba(0, 245, 160, 0.05);
+        }
+
+        .script-card-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #06030e;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .script-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .script-card-content {
+            padding: 14px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .script-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .script-card-name {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .script-card-desc {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            line-height: 1.45;
+        }
+
+        .script-card-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--cyber-cyan);
+            background: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 10px;
+            padding: 7px 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .section-heading {
@@ -510,106 +563,6 @@
         .task-title { font-size: 0.9rem; font-weight: 700; color: var(--text-main); }
         .task-sub { font-size: 0.72rem; color: var(--text-sub); }
 
-        /* ====== AUTO BYPASS DELTA X PANEL ====== */
-        .bypass-input-wrap {
-            background: var(--bg-input);
-            border: 1px solid rgba(0, 242, 254, 0.35);
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: inset 0 0 25px rgba(0, 242, 254, 0.05);
-        }
-
-        .bypass-url-bar {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .bypass-bot-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), rgba(249, 83, 198, 0.12));
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 12px 16px;
-            margin-bottom: 16px;
-        }
-
-        .bot-status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(0, 245, 160, 0.14);
-            border: 1px solid rgba(0, 245, 160, 0.4);
-            color: var(--neon-mint);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 800;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--neon-mint);
-            animation: pulseRing 1.5s infinite;
-        }
-
-        @keyframes pulseRing {
-            0% { box-shadow: 0 0 0 0 rgba(0, 245, 160, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(0, 245, 160, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 245, 160, 0); }
-        }
-
-        .bypass-progress-box {
-            display: none;
-            background: var(--bg-input);
-            border: 1px solid var(--cyber-cyan);
-            border-radius: 20px;
-            padding: 22px;
-            text-align: center;
-            margin-bottom: 18px;
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 14px 0 8px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--grad-primary);
-            border-radius: 999px;
-            transition: width 0.4s linear;
-        }
-
-        .bypass-result-card {
-            display: none;
-            background: rgba(0, 245, 160, 0.07);
-            border: 1px solid var(--neon-mint);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 18px;
-            animation: popIn 0.3s ease;
-        }
-
-        .bypass-result-card.failed {
-            background: rgba(255, 59, 107, 0.08);
-            border-color: var(--danger);
-        }
-
-        /* ====== APK STORE GRID & CARDS ====== */
         .apk-toolbar {
             display: flex;
             justify-content: space-between;
@@ -796,7 +749,6 @@
             border-top: 1px solid rgba(255, 255, 255, 0.07);
         }
 
-        /* ====== VIDEO EMBED CONTAINER ====== */
         .video-embed-box {
             width: 100%;
             aspect-ratio: 16 / 9;
@@ -826,7 +778,6 @@
             margin: 12px 0;
         }
 
-        /* ====== TIMER & KEY REWARD ====== */
         .timer-panel {
             display: none;
             text-align: center;
@@ -870,14 +821,13 @@
             padding: 15px;
             margin: 12px 0;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.08rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--neon-mint);
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
             word-break: break-all;
         }
 
-        /* ====== BUTTONS & INPUTS ====== */
         .btn {
             border: none;
             border-radius: 14px;
@@ -928,7 +878,6 @@
             box-shadow: 0 0 18px rgba(0, 242, 254, 0.2);
         }
 
-        /* ====== CUSTOM TOGGLE SWITCH ====== */
         .switch-row {
             display: flex;
             align-items: center;
@@ -980,7 +929,6 @@
             transform: translateX(22px);
         }
 
-        /* ====== ADMIN STATS & TABLE ====== */
         .stats-row {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -1066,7 +1014,6 @@
             gap: 18px;
         }
 
-        /* ====== MODALS ====== */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -1131,7 +1078,6 @@
         .bill-label { color: var(--text-sub); font-weight: 600; }
         .bill-val { color: var(--text-main); font-weight: 700; text-align: right; }
 
-        /* ====== UPGRADED NEON TOAST NOTIFICATION ====== */
         .toast {
             position: fixed;
             top: 22px;
@@ -1223,11 +1169,12 @@
             .apk-grid { grid-template-columns: repeat(2, 1fr); }
             .admin-apk-layout { grid-template-columns: 1fr; }
             .stats-row { grid-template-columns: repeat(3, 1fr); }
+            .hero-status-bar { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 680px) {
             .apk-grid { grid-template-columns: 1fr; }
-            .meta-strip, .cfg-grid-2, .cfg-grid-3 { grid-template-columns: 1fr; }
+            .meta-strip, .cfg-grid-2, .cfg-grid-3, .hero-status-bar { grid-template-columns: 1fr; }
             .stats-row { grid-template-columns: repeat(2, 1fr); }
             .navbar { justify-content: center; text-align: center; }
             .nav-tabs { justify-content: center; }
@@ -1241,18 +1188,16 @@
     <div class="bg-grid"></div>
     <canvas id="fxParticlesCanvas"></canvas>
 
-    <!-- ====== MARQUEE ANNOUNCEMENT BAR ====== -->
     <div class="marquee-bar">
         <span class="marquee-tag"><i class="fas fa-bullhorn"></i> Thông Báo</span>
         <div class="marquee-track">
             <span class="marquee-content" id="marqueeDisplay">
-                ⚡ DuyAh VNX • Banana Hub: Hệ thống Get Key tự động 24/7, Bot Auto Bypass Key Delta X trực tiếp trên Web (15s) & Kho File APK Mod mới nhất!
+                ⚡ DuyAh VNX • Banana Hub: Hệ thống Get Key DUYAH-VNX-XXXXX dùng được cho cả Script Auto Farm & Script Kaitun + Kho File APK Mod mới nhất!
             </span>
         </div>
     </div>
 
     <div class="wrapper">
-        <!-- ====== TOP NAVIGATION ====== -->
         <header class="navbar">
             <div class="brand" onclick="switchPublicTab('getkey')">
                 <div class="brand-avatar">
@@ -1261,19 +1206,16 @@
                 </div>
                 <div>
                     <div class="brand-title">DuyAh VNX</div>
-                    <div class="brand-sub">Banana Hub • Key, Auto Bypass & APK</div>
+                    <div class="brand-sub">Banana Hub • Key Script & APK</div>
                 </div>
             </div>
 
             <nav class="nav-tabs">
                 <button class="nav-btn active" id="tabBtnGetKey" onclick="switchPublicTab('getkey')">
-                    <i class="fas fa-key"></i> 1. Lấy Key
+                    <i class="fas fa-key"></i> 1. Lấy Key & Script
                 </button>
                 <button class="nav-btn" id="tabBtnApkStore" onclick="switchPublicTab('apkstore')">
                     <i class="fab fa-android"></i> 2. Kho File APK <span class="nav-badge-count" id="navApkCount">0</span>
-                </button>
-                <button class="nav-btn" id="tabBtnBypassDelta" onclick="switchPublicTab('bypassdelta')">
-                    <i class="fas fa-robot"></i> Auto Bypass Delta <span class="nav-badge-hot">15s</span>
                 </button>
                 <button class="nav-btn" id="tabBtnCheckKey" onclick="switchPublicTab('checkkey')">
                     <i class="fas fa-search"></i> Check Key
@@ -1287,14 +1229,12 @@
             </nav>
         </header>
 
-        <!-- ====================================================================
-             VIEW 1: MỤC 1 - LẤY KEY BANANA HUB
-        ===================================================================== -->
+        <!-- VIEW 1: LẤY KEY CHO 2 MỤC SCRIPT (AUTO FARM / KAITUN) -->
         <main id="viewGetKey">
             <div class="glass-card">
-                <h1 class="section-heading">🔑 Mục 1: Nhận License Key Banana Hub</h1>
+                <h1 class="section-heading">🔑 Mục 1: Lấy Key & Script (Auto Farm / Kaitun)</h1>
                 <p class="section-desc">
-                    Hoàn thành toàn bộ nhiệm vụ bên dưới và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để hệ thống cấp key tự động.
+                    Chọn mục <b>Script Auto Farm</b> hoặc <b>Script Kaitun</b> bên dưới, hoàn thành nhiệm vụ và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để nhận mã <b style="color:var(--neon-mint); font-family:'JetBrains Mono',monospace;">DUYAH-VNX-XXXXX</b> (chạy được cho cả 2 script).
                 </p>
 
                 <div class="hero-status-bar">
@@ -1313,10 +1253,10 @@
                         </div>
                     </div>
                     <div class="hero-stat-pill">
-                        <div class="hero-stat-icon" style="color:var(--sunset-gold);"><i class="fas fa-bolt"></i></div>
+                        <div class="hero-stat-icon" style="color:var(--sunset-gold);"><i class="fas fa-key"></i></div>
                         <div>
-                            <div class="hero-stat-lbl">Bypass Delta X</div>
-                            <div class="hero-stat-val" id="heroBypassSecText">Tốc độ 15s</div>
+                            <div class="hero-stat-lbl">Mã Key Dùng Chung</div>
+                            <div class="hero-stat-val" style="font-family:'JetBrains Mono',monospace;">DUYAH-VNX-XXXXX</div>
                         </div>
                     </div>
                     <div class="hero-stat-pill">
@@ -1328,26 +1268,13 @@
                     </div>
                 </div>
 
-                <div class="builder-box">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                        <span style="font-size:0.78rem; font-weight:800; color:var(--sunset-gold);">
-                            <i class="fas fa-sliders"></i> Trình Tạo Nhanh Script Kèm Key (Tùy Chọn)
-                        </span>
-                        <span style="font-size:0.7rem; color:var(--text-sub);">Dán key vào ô bên dưới để tự tạo lệnh chạy kèm Key</span>
-                    </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <input type="text" class="input-field" id="quickInjectKeyInput" style="flex:1; min-width:200px; padding:9px 12px; font-family:'JetBrains Mono',monospace; font-size:0.78rem;" placeholder="Dán mã BANANA-RONALDO-DUYAHVNX-... (không bắt buộc)" oninput="updateCustomInjectPreview()">
-                        <button class="btn btn-cyan btn-sm" onclick="copyCustomInjectCommand()">
-                            <i class="fas fa-copy"></i> Copy Lệnh Kèm Key
-                        </button>
-                    </div>
-                    <div id="customInjectPreview" style="margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-sub); word-break:break-all;"></div>
-                </div>
+                <!-- 2 Mục Lấy Script: Script Auto Farm hoặc Script Kaitun (kèm link ảnh) -->
+                <div class="script-picker-grid" id="scriptSelectionCards"></div>
 
                 <div class="script-quick-box">
-                    <span class="script-code-text" id="publicLoaderText">loadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()</span>
-                    <button class="btn btn-ghost btn-sm" onclick="copyLoadstringScript()">
-                        <i class="fas fa-code"></i> Copy Script
+                    <span class="script-code-text" id="publicLoaderText">loadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua", true))()</span>
+                    <button class="btn btn-cyan btn-sm" onclick="copySelectedScriptRunner()">
+                        <i class="fas fa-code"></i> Copy Script Đang Chọn
                     </button>
                 </div>
 
@@ -1359,8 +1286,8 @@
 
                 <div class="meta-strip">
                     <div class="meta-box">
-                        <span>Định Dạng Key</span>
-                        <strong style="font-family:'JetBrains Mono',monospace; font-size:0.8rem;">BANANA-RONALDO-DUYAHVNX-XXXXXX</strong>
+                        <span>Định Dạng Key (Dùng Cho 2 Script)</span>
+                        <strong style="font-family:'JetBrains Mono',monospace; font-size:0.95rem; color:var(--neon-mint);">DUYAH-VNX-XXXXX</strong>
                     </div>
                     <div class="meta-box">
                         <span>Thời Hạn Sử Dụng</span>
@@ -1388,14 +1315,13 @@
                     <i class="fas fa-lock"></i> HOÀN THÀNH NHIỆM VỤ ĐỂ MỞ KHÓA KEY
                 </button>
 
-                <!-- Kết quả key + Bill sau khi nhận -->
                 <div class="reward-panel" id="rewardPanel">
                     <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint);">
-                        🎉 Xác Minh Thành Công! Key Của Bạn Đã Sẵn Sàng:
+                        🎉 Xác Minh Thành Công! Key Dùng Được Cho Cả Script Auto Farm & Kaitun:
                     </div>
-                    <div class="key-display-box" id="generatedKeyText">BANANA-RONALDO-DUYAHVNX-000000</div>
+                    <div class="key-display-box" id="generatedKeyText">DUYAH-VNX-00000</div>
                     <div style="font-size:0.78rem; color:var(--text-sub); margin-bottom:14px;" id="generatedKeyMeta">
-                        Hạn dùng: 1 Ngày • Thiết bị: 1 Máy
+                        Hạn dùng: 1 Ngày • Thiết bị: 1 Máy • Dùng chung Auto Farm & Kaitun
                     </div>
                     <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
                         <button class="btn btn-grad btn-sm" style="padding:13px;" onclick="copyGeneratedKey()">
@@ -1404,7 +1330,7 @@
                         <button class="btn btn-gold btn-sm" style="padding:13px;" onclick="copyLatestBill()">
                             <i class="fas fa-receipt"></i> COPY BILL
                         </button>
-                        <button class="btn btn-ghost btn-sm" style="padding:13px;" onclick="copyLoadstringScript()">
+                        <button class="btn btn-ghost btn-sm" style="padding:13px;" onclick="copySelectedScriptRunner()">
                             <i class="fas fa-terminal"></i> COPY SCRIPT
                         </button>
                     </div>
@@ -1412,9 +1338,7 @@
             </div>
         </main>
 
-        <!-- ====================================================================
-             VIEW 2: MỤC 2 - KHO FILE APK & MOD (REALTIME FIREBASE)
-        ===================================================================== -->
+        <!-- VIEW 2: KHO FILE APK & MOD -->
         <section id="viewApkStore" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
@@ -1429,7 +1353,6 @@
                     </div>
                 </div>
 
-                <!-- Category Filter -->
                 <div class="apk-toolbar">
                     <div class="apk-cats" id="publicApkCatBar">
                         <button class="cat-chip active" data-cat="ALL" onclick="setPublicApkCategory('ALL')">🔥 Tất Cả</button>
@@ -1442,95 +1365,20 @@
                     </div>
                 </div>
 
-                <!-- APK Grid -->
                 <div class="apk-grid" id="publicApkGrid"></div>
             </div>
         </section>
 
-        <!-- ====================================================================
-             VIEW 3: AUTO BYPASS KEY DELTA X (TRỰC TIẾP TRÊN WEB - 15 GIÂY)
-        ===================================================================== -->
-        <section id="viewBypassDelta" style="display:none;">
-            <div class="glass-card">
-                <h2 class="section-heading">🤖 Auto Bypass Key Delta X (Không Cần Vào Discord)</h2>
-                <p class="section-desc">
-                    Mở Roblox -> bấm <b>Receive Key</b> trên Delta X -> dán đường link vào ô dưới đây, bấm <b>Xác Nhận & Bypass</b> và đợi <b id="bypassDescSec" style="color:var(--neon-mint);">15 giây</b> để Bot tự động giải mã nhả Key!
-                </p>
-
-                <!-- Bot Status Banner -->
-                <div class="bypass-bot-banner">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                        <div style="width:42px; height:42px; border-radius:13px; background:rgba(0,242,254,0.14); border:1px solid var(--cyber-cyan); display:flex; align-items:center; justify-content:center; font-size:1.25rem; color:var(--cyber-cyan);">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight:800; font-size:0.92rem; color:#fff;">DuyAh VNX • Delta Auto-Solver Bot</div>
-                            <div style="font-size:0.74rem; color:var(--text-sub);">Hỗ trợ: Platoboost, PlatoRelay, Delta X, LootLabs, Linkvertise...</div>
-                        </div>
-                    </div>
-                    <div class="bot-status-pill">
-                        <span class="pulse-dot"></span> WORKER ONLINE • SẴN SÀNG NHẢ KEY
-                    </div>
-                </div>
-
-                <!-- Input Link Box -->
-                <div class="bypass-input-wrap">
-                    <label class="cfg-label" style="color:var(--cyber-cyan); font-size:0.8rem; margin-bottom:8px;">
-                        <i class="fas fa-link"></i> Dán Link Get Key Từ Delta X Vào Đây:
-                    </label>
-                    <div class="bypass-url-bar">
-                        <input type="text" class="input-field" id="deltaLinkInput" style="flex:1; min-width:240px; font-family:'JetBrains Mono',monospace; font-size:0.84rem;" placeholder="https://auth.platorelay.com/a?d=... hoặc https://gateway.platoboost.com/..." onkeydown="if(event.key==='Enter') startDeltaAutoBypass()">
-                        <button class="btn btn-ghost btn-sm" style="padding:12px 14px;" onclick="pasteDeltaLinkFromClipboard()" title="Dán nhanh từ bộ nhớ tạm">
-                            <i class="fas fa-paste"></i> Dán Link
-                        </button>
-                        <button class="btn btn-grad" id="startBypassBtn" style="padding:12px 24px;" onclick="startDeltaAutoBypass()">
-                            <i class="fas fa-bolt"></i> XÁC NHẬN & BYPASS (<span id="bypassBtnSec">15s</span>)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 15s Countdown & Bot Processing Panel -->
-                <div class="bypass-progress-box" id="bypassProgressBox">
-                    <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);" id="bypassStatusHeadline">
-                        🤖 Bot đang kết nối máy chủ giải mã & vượt link...
-                    </div>
-                    <div class="timer-ring" id="bypassCountdownRing">15</div>
-                    <div style="font-size:0.78rem; color:var(--text-sub);" id="bypassSubStatusText">
-                        Đang gửi yêu cầu tới Cloudflare Worker... Vui lòng giữ nguyên trang trong 15 giây!
-                    </div>
-                    <div class="progress-track">
-                        <div class="progress-fill" id="bypassProgressBar"></div>
-                    </div>
-                </div>
-
-                <!-- Result Output Card -->
-                <div class="bypass-result-card" id="bypassResultCard"></div>
-
-                <!-- Local Bypass Key History -->
-                <div style="margin-top:20px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold);">
-                            <i class="fas fa-history"></i> Lịch Sử Key Delta Đã Lấy Trên Máy Này
-                        </div>
-                        <button class="btn btn-ghost btn-sm" onclick="clearDeltaHistory()">Xóa Lịch Sử</button>
-                    </div>
-                    <div id="deltaHistoryList"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================================
-             VIEW 4: CHECK KEY BANANA HUB CÔNG KHAI
-        ===================================================================== -->
+        <!-- VIEW 3: CHECK KEY CÔNG KHAI -->
         <section id="viewCheckKey" style="display:none;">
             <div class="glass-card">
-                <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key Banana Hub</h2>
+                <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
                 <p class="section-desc">
-                    Dán License Key của bạn vào ô bên dưới để kiểm tra thời hạn còn lại và xuất Bill thông tin.
+                    Dán mã <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</span> của bạn vào ô bên dưới để kiểm tra thời hạn còn lại và xuất Bill thông tin.
                 </p>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <input type="text" class="input-field" id="checkKeyInput" style="flex:1; min-width:220px;" placeholder="BANANA-RONALDO-DUYAHVNX-123456" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
+                    <input type="text" class="input-field mono" id="checkKeyInput" style="flex:1; min-width:220px;" placeholder="DUYAH-VNX-A8K3M" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
                     <button class="btn btn-grad" style="padding:13px 26px;" onclick="runPublicCheckKey()">
                         <i class="fas fa-search"></i> Kiểm Tra
                     </button>
@@ -1540,15 +1388,13 @@
             </div>
         </section>
 
-        <!-- ====================================================================
-             VIEW 5: ADMIN WORKSPACE
-        ===================================================================== -->
+        <!-- VIEW 4: ADMIN WORKSPACE -->
         <section id="viewAdmin" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
                     <div>
                         <h2 class="section-heading" style="margin-bottom:2px;">👑 Bảng Điều Khiển Admin</h2>
-                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key, Đăng File APK + Video YTB/TikTok, API Bot Bypass Delta X & Discord Webhook</div>
+                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key DUYAH-VNX-XXXXX, Sửa Link & Ảnh 2 Script (Auto Farm / Kaitun), Kho APK & Webhook</div>
                     </div>
                     <button class="btn btn-danger btn-sm" onclick="adminLogout()">
                         <i class="fas fa-sign-out-alt"></i> Đăng Xuất Admin
@@ -1567,6 +1413,9 @@
                     <button class="btn btn-grad btn-sm" id="subBtnKeys" onclick="switchAdminSubTab('keys')">
                         <i class="fas fa-key"></i> Quản Lý Key
                     </button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnScripts" onclick="switchAdminSubTab('scripts')">
+                        <i class="fas fa-code"></i> Script & Link Ảnh
+                    </button>
                     <button class="btn btn-ghost btn-sm" id="subBtnApks" onclick="switchAdminSubTab('apks')">
                         <i class="fab fa-android"></i> Quản Lý Kho APK (<span id="subTabApkCount">0</span>)
                     </button>
@@ -1574,14 +1423,14 @@
                         <i class="fas fa-laptop"></i> Thiết Bị (<span id="statDeviceCount">0</span>)
                     </button>
                     <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')">
-                        <i class="fas fa-sliders-h"></i> Cấu Hình Bot & Webhook
+                        <i class="fas fa-sliders-h"></i> Nhiệm Vụ & Webhook
                     </button>
                 </div>
 
                 <!-- SUB-TAB A: QUẢN LÝ KEY -->
                 <div id="adminSubKeys">
                     <div style="display:grid; grid-template-columns: 1.3fr 0.9fr 0.9fr 1fr auto; gap:8px; margin-bottom:16px;">
-                        <input type="text" class="input-field" id="adminCustomKey" placeholder="Để trống tự tạo BANANA-RONALDO-DUYAHVNX-XXXXXX">
+                        <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX">
                         <select class="select-field" id="adminKeyDuration">
                             <option value="2_hours">2 Giờ</option>
                             <option value="1_day">1 Ngày</option>
@@ -1651,10 +1500,62 @@
                     </div>
                 </div>
 
+                <!-- SUB-TAB SCRIPT & LINK ẢNH (2 MỤC AUTO FARM & KAITUN) -->
+                <div id="adminSubScripts" style="display:none;">
+                    <div class="cfg-grid-2">
+                        <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.28); border-radius:18px; padding:16px;">
+                            <div style="font-size:0.92rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:10px;">
+                                ⚔️ Mục 1: Script Auto Farm
+                            </div>
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">Tên Hiển Thị:</label>
+                                <input type="text" class="input-field" id="cfgFarmTitle" value="Script Auto Farm">
+                            </div>
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">Link Raw Script Auto Farm:</label>
+                                <input type="text" class="input-field mono" id="cfgFarmUrl" placeholder="https://raw.githubusercontent.com/...">
+                            </div>
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">🖼️ Link Ảnh Hiển Thị Script Auto Farm:</label>
+                                <input type="text" class="input-field" id="cfgFarmImage" placeholder="https://i.ibb.co/...">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Mô Tả Ngắn:</label>
+                                <input type="text" class="input-field" id="cfgFarmDesc" placeholder="Tự động farm cấp, boss, nhiệm vụ mượt mà">
+                            </div>
+                        </div>
+
+                        <div style="background:var(--bg-input); border:1px solid rgba(0,245,160,0.28); border-radius:18px; padding:16px;">
+                            <div style="font-size:0.92rem; font-weight:800; color:var(--neon-mint); margin-bottom:10px;">
+                                🤖 Mục 2: Script Kaitun
+                            </div>
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">Tên Hiển Thị:</label>
+                                <input type="text" class="input-field" id="cfgKaitunTitle" value="Script Kaitun">
+                            </div>
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">Link Raw Script Kaitun:</label>
+                                <input type="text" class="input-field mono" id="cfgKaitunUrl" placeholder="https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua">
+                            </div>
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">🖼️ Link Ảnh Hiển Thị Script Kaitun:</label>
+                                <input type="text" class="input-field" id="cfgKaitunImage" placeholder="https://i.ibb.co/...">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Mô Tả Ngắn:</label>
+                                <input type="text" class="input-field" id="cfgKaitunDesc" placeholder="Tự động treo Kaitun, nhận Key 1 lần tự load lần sau">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveScriptCatalogToFirebase()">
+                        <i class="fas fa-save"></i> LƯU LINK & ẢNH 2 SCRIPT LÊN WEB
+                    </button>
+                </div>
+
                 <!-- SUB-TAB B: QUẢN LÝ KHO FILE APK & VIDEO -->
                 <div id="adminSubApks" style="display:none;">
                     <div class="admin-apk-layout">
-                        <!-- Form Đăng / Sửa APK -->
                         <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.25); border-radius:18px; padding:18px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                                 <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);" id="apkFormHeading">
@@ -1699,13 +1600,11 @@
                                 <input type="text" class="input-field" id="apkDirectUrlInput" placeholder="https://www.mediafire.com/file/...">
                             </div>
 
-                            <!-- Video YouTube / TikTok -->
                             <div style="margin-bottom:12px;">
                                 <label class="cfg-label">🎬 Link Video YouTube hoặc TikTok Hướng Dẫn / Review (Không bắt buộc)</label>
                                 <input type="text" class="input-field" id="apkVideoUrlInput" placeholder="Dán link YouTube (watch/shorts/youtu.be) hoặc TikTok vào đây...">
                             </div>
 
-                            <!-- Tùy chọn Vượt Link -->
                             <div style="background:rgba(255,190,11,0.06); border:1px solid rgba(255,190,11,0.28); border-radius:14px; padding:12px; margin-bottom:12px;">
                                 <div class="switch-row" style="background:transparent; border:none; padding:0;">
                                     <div>
@@ -1741,7 +1640,7 @@
 
                             <div style="margin-bottom:14px;">
                                 <label class="cfg-label">Mô Tả Chi Tiết / Tính Năng Nổi Bật</label>
-                                <textarea class="textarea-field" id="apkDescInput" placeholder="- Hỗ trợ Android 9 - 15&#10;- Không văng game, chống ban tối đa&#10;- Dán key Banana Hub hoặc dùng tab Auto Bypass Delta để lấy key..."></textarea>
+                                <textarea class="textarea-field" id="apkDescInput" placeholder="- Hỗ trợ Android 9 - 15&#10;- Không văng game, chống ban tối đa&#10;- Dán key DUYAH-VNX-XXXXX để dùng cho cả Auto Farm & Kaitun..."></textarea>
                             </div>
 
                             <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveApkToFirebase()">
@@ -1749,7 +1648,6 @@
                             </button>
                         </div>
 
-                        <!-- Danh sách APK đã đăng -->
                         <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:18px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                                 <div style="font-size:0.95rem; font-weight:800; color:var(--sunset-gold);">
@@ -1773,29 +1671,9 @@
                     <div id="adminDevicesList"></div>
                 </div>
 
-                <!-- SUB-TAB D: CẤU HÌNH BOT BYPASS DELTA + NHIỆM VỤ + DISCORD WEBHOOK -->
+                <!-- SUB-TAB D: NHIỆM VỤ & DISCORD WEBHOOK -->
                 <div id="adminSubTasks" style="display:none;">
-                    <!-- Cấu hình API Bot Bypass Delta X -->
-                    <div style="background:var(--bg-input); border:1px solid rgba(0,245,160,0.3); border-radius:16px; padding:16px; margin-bottom:16px;">
-                        <div style="font-size:0.9rem; font-weight:800; color:var(--neon-mint); margin-bottom:10px;">
-                            🤖 Cấu Hình Bot Auto Bypass Key Delta X (Cloudflare Worker)
-                        </div>
-                        <div class="cfg-grid-2">
-                            <div>
-                                <label class="cfg-label">Danh sách API Endpoint Bypass (Mỗi dòng 1 link API, dùng {url} ở vị trí link):</label>
-                                <textarea class="textarea-field" id="cfgBypassApiList" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem;" placeholder="https://duyah-bypass.duyahvnx.workers.dev/?url={url}"></textarea>
-                            </div>
-                            <div>
-                                <label class="cfg-label">Thời Gian Đếm Ngược Chờ Bot Nhả Key (Giây):</label>
-                                <input type="number" class="input-field" id="cfgBypassWaitSec" value="15" min="3" max="120" style="margin-bottom:10px;">
-                                <div style="font-size:0.74rem; color:var(--text-sub); line-height:1.45;">
-                                    💡 <b>Đã kết nối Worker riêng:</b> Hệ thống gửi link qua <code>duyah-bypass.duyahvnx.workers.dev</code> và tự động lọc bỏ thông báo rác.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                                        <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.3); border-radius:16px; padding:16px; margin-bottom:16px;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.3); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.9rem; font-weight:800; color:var(--sunset-gold); margin-bottom:10px;">
                             🎨 Đồng Bộ Màu Giao Diện & Menu Theo Admin (Realtime)
                         </div>
@@ -1839,7 +1717,7 @@
 
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.22); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.86rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:10px;">
-                            🔔 Discord Webhook & Link Hub Động
+                            🔔 Discord Webhook & Link Hub Mặc Định
                         </div>
                         <div class="cfg-grid-2">
                             <div>
@@ -1850,7 +1728,7 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="cfg-label">Link Raw Script Chính (Banana Hub):</label>
+                                <label class="cfg-label">Link Raw Loader / Hub Chính:</label>
                                 <input type="text" class="input-field" id="cfgTargetHubUrl" placeholder="https://raw.githubusercontent.com/...">
                             </div>
                         </div>
@@ -1858,7 +1736,7 @@
 
                     <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold); margin-bottom:10px;">
-                            ➕ Thêm Link Nhiệm Vụ Mới (Mục 1: Lấy Key Banana Hub)
+                            ➕ Thêm Link Nhiệm Vụ Mới (Mục 1: Lấy Key)
                         </div>
                         <div style="display:grid; grid-template-columns: 1.2fr 1.4fr 140px auto; gap:8px;">
                             <input type="text" class="input-field" id="newTaskTitleInput" placeholder="Tên (VD: Follow TikTok DuyAh VNX)">
@@ -1915,12 +1793,12 @@
         </section>
     </div>
 
-    <!-- ====== MODAL ĐĂNG NHẬP ADMIN ====== -->
+    <!-- MODAL ĐĂNG NHẬP ADMIN -->
     <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this) closeAdminModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🔐 Đăng Nhập Quản Trị</h3>
             <p style="text-align:center; color:var(--text-sub); font-size:0.82rem; margin-bottom:16px;">
-                Nhập mật khẩu Admin để quản lý Key, Kho APK và Bot Bypass
+                Nhập mật khẩu Admin để quản lý Key, 2 Script & Kho APK
             </p>
             <input type="password" class="input-field" id="adminPassInput" placeholder="Nhập mật khẩu Admin..." style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') submitAdminLogin()">
             <div style="display:flex; gap:10px;">
@@ -1930,7 +1808,7 @@
         </div>
     </div>
 
-    <!-- ====== MODAL XEM & COPY BILL KEY CHUYÊN NGHIỆP ====== -->
+    <!-- MODAL XEM & COPY BILL KEY -->
     <div class="modal-backdrop" id="billPreviewModal" onclick="if(event.target===this) closeBillModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🧾 Hóa Đơn License Key (Bill)</h3>
@@ -1940,15 +1818,16 @@
 
             <div class="bill-ticket">
                 <div class="bill-header">
-                    <div style="font-size:1rem; font-weight:900; color:var(--sunset-gold);">⚡ DUYAH VNX • BANANA HUB ⚡</div>
-                    <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">XÁC NHẬN KÍCH HOẠT BẢN QUYỀN</div>
+                    <div style="font-size:1rem; font-weight:900; color:var(--sunset-gold);">⚡ DUYAH VNX • SCRIPT KEY ⚡</div>
+                    <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">DÙNG CHUNG CHO AUTO FARM & KAITUN</div>
                 </div>
 
                 <div style="background:#04020a; border:1px solid var(--neon-mint); border-radius:12px; padding:11px; text-align:center; margin-bottom:10px;">
                     <div style="font-size:0.66rem; color:var(--text-sub); text-transform:uppercase;">🔑 Mã License Key</div>
-                    <div id="billModalKey" style="font-family:'JetBrains Mono',monospace; font-size:0.95rem; font-weight:800; color:var(--neon-mint); margin-top:3px; word-break:break-all;">---</div>
+                    <div id="billModalKey" style="font-family:'JetBrains Mono',monospace; font-size:1.02rem; font-weight:800; color:var(--neon-mint); margin-top:3px; word-break:break-all;">---</div>
                 </div>
 
+                <div class="bill-row"><span class="bill-label">📜 Hỗ Trợ Script:</span><span class="bill-val" style="color:var(--cyber-cyan);" id="billModalScript">Auto Farm & Kaitun</span></div>
                 <div class="bill-row"><span class="bill-label">📅 Ngày Tạo:</span><span class="bill-val" id="billModalCreated">---</span></div>
                 <div class="bill-row"><span class="bill-label">⏳ Ngày Hết Hạn:</span><span class="bill-val" id="billModalExpires">---</span></div>
                 <div class="bill-row"><span class="bill-label">⏱️ Gói Thời Hạn:</span><span class="bill-val" style="color:var(--sunset-gold);" id="billModalDuration">---</span></div>
@@ -1970,7 +1849,7 @@
         </div>
     </div>
 
-    <!-- ====== MODAL CHI TIẾT APK + VIDEO YOUTUBE/TIKTOK + VƯỢT LINK ====== -->
+    <!-- MODAL CHI TIẾT APK + VIDEO YOUTUBE/TIKTOK + VƯỢT LINK -->
     <div class="modal-backdrop" id="apkDetailModal" onclick="if(event.target===this) closeApkDetailModal()">
         <div class="modal-box modal-lg">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
@@ -1982,10 +1861,8 @@
                 <button class="btn btn-ghost btn-sm" onclick="closeApkDetailModal()"><i class="fas fa-times"></i></button>
             </div>
 
-            <!-- Video Player / TikTok Container -->
             <div id="modalApkVideoArea"></div>
 
-            <!-- Description Box -->
             <div style="background:#080414; border:1px solid rgba(255,255,255,0.09); border-radius:16px; padding:14px; margin:12px 0;">
                 <div style="font-size:0.74rem; font-weight:800; color:var(--cyber-cyan); text-transform:uppercase; margin-bottom:6px;">
                     <i class="fas fa-info-circle"></i> Chi Tiết & Hướng Dẫn Cài Đặt
@@ -1993,12 +1870,11 @@
                 <div id="modalApkDesc" style="font-size:0.84rem; color:#e6dcff; white-space:pre-line; line-height:1.55;"></div>
             </div>
 
-            <!-- Bypass / Download Control Area -->
             <div id="modalApkActionArea" style="background:rgba(255,255,255,0.04); border:1px solid rgba(249,83,198,0.28); border-radius:16px; padding:16px;"></div>
         </div>
     </div>
 
-    <!-- ====== UPGRADED NEON TOAST NOTIFICATION ====== -->
+    <!-- TOAST NOTIFICATION -->
     <div class="toast" id="toastBox">
         <div class="toast-icon-badge" id="toastIconBadge"><i class="fas fa-bell"></i></div>
         <div class="toast-content">
@@ -2009,7 +1885,6 @@
     </div>
 
     <script>
-        // ====== FIREBASE INIT (GIỮ NGUYÊN CẤU HÌNH GỐC) ======
         const firebaseConfig = {
             apiKey: "AIzaSyAOcavYOsOGgRnmfPKeojppLoP6hPYe6pI",
             authDomain: "shopcuttay.firebaseapp.com",
@@ -2022,16 +1897,27 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        const ADMIN_PASSWORD = "DuyAhVNX";
+        const ADMIN_PASS = "DuyAhVNX";
         const DEFAULT_DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1576288805374271711/uUGcHiYvqkKR2tFmCehtPb5t-DE6hrTvVwT9V7Ntl8gyyLYdI2UHtc9Ne7qZtlnkribn";
-        const DEFAULT_HUB_URL = "https://raw.githubusercontent.com/redzx999/bananahub/refs/heads/main/main.lua";
-        const LOADER_SCRIPT_LINE = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()';
+        const DEFAULT_HUB_URL = "https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua";
         const DEFAULT_APK_THUMB = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg";
+        const SHORT_KEY_PREFIX = "DUYAH-VNX-";
+        const SHORT_KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-        // Gắn sẵn Cloudflare Worker của bạn làm endpoint chính
-        const DEFAULT_BYPASS_APIS = [
-            "https://duyah-bypass.duyahvnx.workers.dev/?url={url}"
-        ];
+        const DEFAULT_SCRIPTS = {
+            farm: {
+                title: "Script Auto Farm",
+                desc: "Chạy tự động farm cấp, boss và nhiệm vụ; dùng chung Key DUYAH-VNX-XXXXX.",
+                url: "https://raw.githubusercontent.com/redzx999/bananahub/refs/heads/main/main.lua",
+                image: DEFAULT_APK_THUMB
+            },
+            kaitun: {
+                title: "Script Kaitun",
+                desc: "Tự động treo Kaitun, nhập Key 1 lần tự lưu load lần sau; dùng chung Key DUYAH-VNX-XXXXX.",
+                url: "https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua",
+                image: DEFAULT_APK_THUMB
+            }
+        };
 
         const DEFAULT_TASKS = [
             { title: "Follow kênh TikTok DuyAh VNX", url: "https://www.tiktok.com/@duyahvnx", icon: "tiktok" },
@@ -2049,14 +1935,17 @@
             cooldownMinutes: 30,
             webhookUrl: DEFAULT_DISCORD_WEBHOOK,
             targetHubUrl: DEFAULT_HUB_URL,
-            announcement: "⚡ DuyAh VNX • Banana Hub: Hệ thống Get Key tự động 24/7, Bot Auto Bypass Key Delta X trực tiếp trên Web (15s) & Kho File APK Mod mới nhất!",
-            bypassApis: DEFAULT_BYPASS_APIS,
-            bypassWaitSec: 15,
+            announcement: "⚡ DuyAh VNX • Banana Hub: Hệ thống Get Key DUYAH-VNX-XXXXX dùng được cho cả Script Auto Farm & Script Kaitun + Kho File APK Mod mới nhất!",
             themePrimary: "#f953c6",
             themeAccent: "#00f2fe",
-            themeGold: "#ffbe0b"
+            themeGold: "#ffbe0b",
+            scripts: {
+                farm: Object.assign({}, DEFAULT_SCRIPTS.farm),
+                kaitun: Object.assign({}, DEFAULT_SCRIPTS.kaitun)
+            }
         };
 
+        let selectedScriptKey = "kaitun";
         let taskProgress = {};
         let timerInterval = null;
         let timerStarted = false;
@@ -2070,11 +1959,8 @@
         let draftTasks = [];
         let currentApkCatFilter = "ALL";
         let apkBypassTimer = null;
-        let deltaBypassInterval = null;
-        let isDeltaBypassing = false;
         let soundEnabled = true;
 
-        // ====== UI SOUND EFFECT (TONE.JS) ======
         function playUiClick(freq = 660) {
             if (!soundEnabled || typeof Tone === "undefined") return;
             try {
@@ -2095,7 +1981,6 @@
             showToast(soundEnabled ? "Đã bật âm thanh phản hồi" : "Đã tắt âm thanh phản hồi", "info");
         }
 
-        // ====== UPGRADED TOAST NOTIFICATION ======
         function showToast(msg, type = "info", customTitle = "") {
             const el = document.getElementById("toastBox");
             const badge = document.getElementById("toastIconBadge");
@@ -2126,7 +2011,82 @@
             el._t = setTimeout(() => { el.style.display = "none"; }, 3400);
         }
 
-        // ====== BILL FORMATTER & MODAL ======
+        // Format Key: DUYAH-VNX- + 5 kí tự bất kỳ (chữ/số), dùng chung cho cả 2 script Auto Farm & Kaitun
+        function generateKeyCode() {
+            let suffix = "";
+            for (let i = 0; i < 5; i++) {
+                suffix += SHORT_KEY_CHARS[Math.floor(Math.random() * SHORT_KEY_CHARS.length)];
+            }
+            return `${SHORT_KEY_PREFIX}${suffix}`;
+        }
+
+        function getActiveScriptObj() {
+            const scMap = taskConfig.scripts || DEFAULT_SCRIPTS;
+            return scMap[selectedScriptKey] || scMap.kaitun || DEFAULT_SCRIPTS.kaitun;
+        }
+
+        function getActiveScriptRunnerLine() {
+            const sc = getActiveScriptObj();
+            const rawUrl = (sc && sc.url) ? sc.url.trim() : DEFAULT_HUB_URL;
+            return `loadstring(game:HttpGet("${rawUrl}", true))()`;
+        }
+
+        function selectScriptMode(modeKey) {
+            playUiClick(700);
+            selectedScriptKey = (modeKey === "farm") ? "farm" : "kaitun";
+            renderScriptSelectionCards();
+            syncActiveScriptBanner();
+        }
+
+        function syncActiveScriptBanner() {
+            const loaderEl = document.getElementById("publicLoaderText");
+            if (loaderEl) {
+                loaderEl.textContent = getActiveScriptRunnerLine();
+            }
+        }
+
+        function renderScriptSelectionCards() {
+            const grid = document.getElementById("scriptSelectionCards");
+            if (!grid) return;
+            const scMap = taskConfig.scripts || DEFAULT_SCRIPTS;
+            const farmObj = Object.assign({}, DEFAULT_SCRIPTS.farm, scMap.farm || {});
+            const kaitunObj = Object.assign({}, DEFAULT_SCRIPTS.kaitun, scMap.kaitun || {});
+
+            const cards = [
+                { key: "farm", data: farmObj, badge: "AUTO FARM", badgeCls: "pill-bypass" },
+                { key: "kaitun", data: kaitunObj, badge: "KAITUN", badgeCls: "pill-direct" }
+            ];
+
+            grid.innerHTML = cards.map(item => {
+                const isSelected = selectedScriptKey === item.key;
+                const imgSrc = (item.data.image && item.data.image.trim()) ? item.data.image.trim() : DEFAULT_APK_THUMB;
+                return `
+                    <div class="script-select-card ${isSelected ? "selected" : ""}" onclick="selectScriptMode('${item.key}')">
+                        <div class="script-card-img-wrap">
+                            <img src="${imgSrc}" onerror="this.src='${DEFAULT_APK_THUMB}'" alt="${item.data.title}">
+                        </div>
+                        <div class="script-card-content">
+                            <div>
+                                <div class="script-card-head">
+                                    <div class="script-card-name">${item.data.title}</div>
+                                    <span class="apk-pill ${isSelected ? 'pill-direct' : item.badgeCls}">
+                                        ${isSelected ? '<i class="fas fa-check-circle"></i> Đang Chọn' : item.badge}
+                                    </span>
+                                </div>
+                                <div class="script-card-desc" style="margin-top:6px;">${item.data.desc || ""}</div>
+                            </div>
+                            <div class="script-card-link" title="${item.data.url || ""}">${item.data.url || ""}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function copySelectedScriptRunner() {
+            const sc = getActiveScriptObj();
+            copyTextSafe(getActiveScriptRunnerLine(), `Đã sao chép ${sc.title}!`, "ĐÃ COPY SCRIPT");
+        }
+
         function formatDateTimeVN(isoStr) {
             if (!isoStr) return "♾️ Vĩnh Viễn (Không hết hạn)";
             const d = new Date(isoStr);
@@ -2152,11 +2112,12 @@
             const noteStr = k.note ? `${k.note} (${k.created_by || "Admin"})` : (k.created_by || "Admin");
 
             return `╔════════════════════════════════════╗
-       ⚡ DUYAH VNX • BANANA HUB ⚡
-       HÓA ĐƠN KÍCH HOẠT LICENSE KEY
+       ⚡ DUYAH VNX • SCRIPT KEY ⚡
+       HÓA ĐƠN KÍCH HOẠT BẢN QUYỀN
 ╚════════════════════════════════════╝
 
 🔑 MÃ KEY: ${k.license_key}
+📜 ÁP DỤNG: Script Auto Farm & Script Kaitun
 
 📅 Ngày Tạo: ${createdStr}
 ⏳ Ngày Hết Hạn: ${expiresStr}
@@ -2166,8 +2127,8 @@
 📊 Trạng Thái: ${stStr}
 👤 Ghi Chú / Cấp Bởi: ${noteStr}
 
-📜 SCRIPT LOADSTRING:
-${LOADER_SCRIPT_LINE}
+📜 SCRIPT ĐANG CHỌN:
+${getActiveScriptRunnerLine()}
 
 🌐 Cổng Lấy & Check Key: https://duyahvnx.github.io/bananahub/
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
@@ -2212,7 +2173,6 @@ ${LOADER_SCRIPT_LINE}
             copyFormattedBillFromModal();
         }
 
-        // ====== DEVICE & LOCATION FINGERPRINT FOR DISCORD WEBHOOK ======
         function getBrowserDeviceId() {
             let id = localStorage.getItem("duyah_web_dev_id");
             if (!id) {
@@ -2277,7 +2237,7 @@ ${LOADER_SCRIPT_LINE}
                 avatar_url: "https://i.ibb.co/vvqb2ZNJ/images-1.jpg",
                 embeds: [
                     {
-                        title: "🔑 LICENSE KEY MỚI ĐƯỢC TẠO / BYPASS",
+                        title: "🔑 LICENSE KEY MỚI (AUTO FARM & KAITUN)",
                         color: 16340166,
                         fields: [
                             { name: "Mã Key", value: "```\n" + keyObj.license_key + "\n```", inline: false },
@@ -2314,19 +2274,13 @@ ${LOADER_SCRIPT_LINE}
             }
             taskConfig.webhookUrl = urlInput;
             await sendDiscordKeyWebhook({
-                license_key: "BANANA-RONALDO-DUYAHVNX-TEST01",
+                license_key: "DUYAH-VNX-TEST1",
                 duration: "1_day",
                 devices: "1",
                 created_at: new Date().toISOString(),
                 expires_at: new Date(Date.now() + 86400000).toISOString()
             }, "Admin Test Webhook");
             showToast("Đã gửi thẻ thông báo test về máy chủ Discord!", "success", "ĐÃ GỬI DISCORD");
-        }
-
-        // ====== HELPERS ======
-        function generateKeyCode() {
-            const sixDigits = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
-            return `BANANA-RONALDO-DUYAHVNX-${sixDigits}`;
         }
 
         function getDurationLabel(d) {
@@ -2412,29 +2366,19 @@ ${LOADER_SCRIPT_LINE}
             document.body.removeChild(ta);
         }
 
-        function copyLoadstringScript() {
-            copyTextSafe(LOADER_SCRIPT_LINE, "Đã sao chép dòng Script Loadstring!", "ĐÃ COPY SCRIPT");
-        }
-
-        // ====== NAVIGATION ======
         function switchPublicTab(tab) {
             playUiClick(620);
             document.getElementById("viewGetKey").style.display = tab === "getkey" ? "block" : "none";
             document.getElementById("viewApkStore").style.display = tab === "apkstore" ? "block" : "none";
-            document.getElementById("viewBypassDelta").style.display = tab === "bypassdelta" ? "block" : "none";
             document.getElementById("viewCheckKey").style.display = tab === "checkkey" ? "block" : "none";
             document.getElementById("viewAdmin").style.display = tab === "admin" ? "block" : "none";
 
             document.getElementById("tabBtnGetKey").classList.toggle("active", tab === "getkey");
             document.getElementById("tabBtnApkStore").classList.toggle("active", tab === "apkstore");
-            document.getElementById("tabBtnBypassDelta").classList.toggle("active", tab === "bypassdelta");
             document.getElementById("tabBtnCheckKey").classList.toggle("active", tab === "checkkey");
 
             if (tab === "apkstore") {
                 renderPublicApkStore();
-            }
-            if (tab === "bypassdelta") {
-                renderDeltaHistory();
             }
         }
 
@@ -2481,7 +2425,6 @@ ${LOADER_SCRIPT_LINE}
             switchPublicTab("getkey");
             showToast("Đã đăng xuất khỏi phiên quản trị.", "info", "ĐÃ ĐĂNG XUẤT");
         }
-
 
         function isValidHexColor(h) {
             return typeof h === "string" && /^#[0-9a-fA-F]{6}$/.test(h.trim());
@@ -2542,15 +2485,32 @@ ${LOADER_SCRIPT_LINE}
             });
         }
 
-        // ====== SYNC CONFIG FROM FIREBASE ======
+        function syncScriptFormInputs() {
+            const scMap = taskConfig.scripts || DEFAULT_SCRIPTS;
+            const farm = Object.assign({}, DEFAULT_SCRIPTS.farm, scMap.farm || {});
+            const kaitun = Object.assign({}, DEFAULT_SCRIPTS.kaitun, scMap.kaitun || {});
+
+            if (document.getElementById("cfgFarmTitle")) {
+                document.getElementById("cfgFarmTitle").value = farm.title || "Script Auto Farm";
+                document.getElementById("cfgFarmUrl").value = farm.url || "";
+                document.getElementById("cfgFarmImage").value = farm.image || "";
+                document.getElementById("cfgFarmDesc").value = farm.desc || "";
+            }
+            if (document.getElementById("cfgKaitunTitle")) {
+                document.getElementById("cfgKaitunTitle").value = kaitun.title || "Script Kaitun";
+                document.getElementById("cfgKaitunUrl").value = kaitun.url || "";
+                document.getElementById("cfgKaitunImage").value = kaitun.image || "";
+                document.getElementById("cfgKaitunDesc").value = kaitun.desc || "";
+            }
+        }
+
         db.ref("settings/getkey").on("value", snap => {
             const data = snap.val();
             if (data && typeof data === "object") {
-                // Tự động loại bỏ link api.bypass.vip cũ nếu còn lưu trong Firebase
-                const cleanedApis = Array.isArray(data.bypassApis)
-                    ? data.bypassApis.filter(u => u && !u.includes("bypass.vip"))
-                    : [];
-
+                const mergedScripts = {
+                    farm: Object.assign({}, DEFAULT_SCRIPTS.farm, (data.scripts && data.scripts.farm) || {}),
+                    kaitun: Object.assign({}, DEFAULT_SCRIPTS.kaitun, (data.scripts && data.scripts.kaitun) || {})
+                };
                 taskConfig = {
                     tasks: (Array.isArray(data.tasks) && data.tasks.length > 0) ? data.tasks : DEFAULT_TASKS,
                     freeDuration: data.freeDuration || "1_day",
@@ -2560,8 +2520,10 @@ ${LOADER_SCRIPT_LINE}
                     webhookUrl: data.webhookUrl || DEFAULT_DISCORD_WEBHOOK,
                     targetHubUrl: data.targetHubUrl || DEFAULT_HUB_URL,
                     announcement: data.announcement || taskConfig.announcement,
-                    bypassApis: cleanedApis.length > 0 ? cleanedApis : DEFAULT_BYPASS_APIS,
-                    bypassWaitSec: parseInt(data.bypassWaitSec) || 15
+                    themePrimary: data.themePrimary || "#f953c6",
+                    themeAccent: data.themeAccent || "#00f2fe",
+                    themeGold: data.themeGold || "#ffbe0b",
+                    scripts: mergedScripts
                 };
             }
             document.getElementById("descWaitSec").textContent = taskConfig.waitSeconds + " giây";
@@ -2571,20 +2533,15 @@ ${LOADER_SCRIPT_LINE}
             document.getElementById("marqueeDisplay").textContent = taskConfig.announcement;
             applyLiveThemeColors(taskConfig.themePrimary, taskConfig.themeAccent, taskConfig.themeGold);
             syncThemeInputs(taskConfig.themePrimary, taskConfig.themeAccent, taskConfig.themeGold);
-
-            // Update Bypass UI wait seconds
-            const bSec = taskConfig.bypassWaitSec || 15;
-            document.getElementById("bypassDescSec").textContent = bSec + " giây";
-            const heroBypassEl = document.getElementById("heroBypassSecText");
-            if (heroBypassEl) heroBypassEl.textContent = "Tốc độ " + bSec + "s";
-            document.getElementById("bypassBtnSec").textContent = bSec + "s";
+            syncScriptFormInputs();
+            renderScriptSelectionCards();
+            syncActiveScriptBanner();
 
             if (!timerStarted && Object.keys(taskProgress).length === 0) {
                 renderPublicTaskWall();
             }
         });
 
-        // ====== SYNC APK REPOSITORY FROM FIREBASE (NODE: apks) ======
         db.ref("apks").on("value", snap => {
             allApks = [];
             snap.forEach(c => {
@@ -2602,265 +2559,6 @@ ${LOADER_SCRIPT_LINE}
             if (isAdminLogged) renderAdminApksList();
         });
 
-        // ====== AUTO BYPASS DELTA X (TRỰC TIẾP TRÊN WEB + ĐẾM NGƯỢC 15S + LỌC RÁC) ======
-        async function pasteDeltaLinkFromClipboard() {
-            playUiClick(650);
-            try {
-                const text = await navigator.clipboard.readText();
-                if (text) {
-                    document.getElementById("deltaLinkInput").value = text.trim();
-                    showToast("Đã dán link từ bộ nhớ tạm!", "success");
-                } else {
-                    showToast("Bộ nhớ tạm đang trống!", "warning");
-                }
-            } catch (e) {
-                showToast("Vui lòng nhấn giữ ô nhập và chọn Dán (Paste)!", "info");
-            }
-        }
-
-        function isValidSolvedKey(str) {
-            if (!str || typeof str !== "string") return false;
-            const trimmed = str.trim();
-            if (trimmed.length < 6 || trimmed.length > 120) return false;
-            if (/^https?:\/\//i.test(trimmed)) return false;
-            const spamPatterns = [
-                "shut down", "leechers", "discord.gg", "bypass.vip",
-                "error", "failed", "invalid", "<!" + "doctype", "<" + "html",
-                "thiếu tham số", "quá tải", "bảo trì", "not found"
-            ];
-            const lower = trimmed.toLowerCase();
-            return !spamPatterns.some(word => lower.includes(word));
-        }
-
-        async function queryBypassApisInBackground(targetUrl) {
-            const apiTemplates = (taskConfig.bypassApis && taskConfig.bypassApis.length > 0)
-                ? taskConfig.bypassApis
-                : DEFAULT_BYPASS_APIS;
-
-            let lastServerError = "";
-
-            for (const tpl of apiTemplates) {
-                const rawEndpoint = tpl.includes("{url}")
-                    ? tpl.replace("{url}", encodeURIComponent(targetUrl))
-                    : tpl + encodeURIComponent(targetUrl);
-
-                const candidateFetchUrls = [
-                    rawEndpoint,
-                    `https://corsproxy.io/?${encodeURIComponent(rawEndpoint)}`
-                ];
-
-                for (const fetchUrl of candidateFetchUrls) {
-                    try {
-                        const controller = new AbortController();
-                        const timeoutId = setTimeout(() => controller.abort(), 11000);
-                        const res = await fetch(fetchUrl, {
-                            signal: controller.signal,
-                            headers: { "Accept": "application/json" }
-                        });
-                        clearTimeout(timeoutId);
-
-                        const textData = await res.text();
-                        let jsonData = null;
-                        try {
-                            jsonData = JSON.parse(textData);
-                        } catch (e) {
-                            const plainMatch = textData.match(/(FREE_[a-zA-Z0-9_-]{10,}|KEY_[a-zA-Z0-9_-]{8,})/i);
-                            if (plainMatch && isValidSolvedKey(plainMatch[1])) {
-                                return { success: true, key: plainMatch[1] };
-                            }
-                            continue;
-                        }
-
-                        if (jsonData.status === "error" || jsonData.error) {
-                            lastServerError = String(jsonData.message || jsonData.error || "");
-                        }
-
-                        const extracted = jsonData.key || jsonData.result || jsonData.destination || jsonData.bypassed || (jsonData.data && (jsonData.data.key || jsonData.data.result));
-                        if (isValidSolvedKey(extracted)) {
-                            return { success: true, key: extracted.trim() };
-                        }
-                    } catch (err) {
-                        // Thử endpoint tiếp theo
-                    }
-                }
-            }
-
-            return {
-                success: false,
-                error: lastServerError || "Cổng giải mã chưa hỗ trợ hoặc link đã hết hạn. Hãy lấy lại link mới trong Delta X và thử lại!"
-            };
-        }
-
-        function startDeltaAutoBypass() {
-            if (isDeltaBypassing) return;
-            const inputEl = document.getElementById("deltaLinkInput");
-            const targetUrl = inputEl.value.trim();
-
-            if (!targetUrl || !/^https?:\/\//i.test(targetUrl)) {
-                showToast("Vui lòng dán đúng đường link Get Key từ Delta X (bắt đầu bằng https://)!", "error", "LINK KHÔNG HỢP LỆ");
-                inputEl.focus();
-                return;
-            }
-
-            playUiClick(740);
-            isDeltaBypassing = true;
-
-            const totalSec = Math.max(3, parseInt(taskConfig.bypassWaitSec) || 15);
-            let left = totalSec;
-
-            const startBtn = document.getElementById("startBypassBtn");
-            const progressBox = document.getElementById("bypassProgressBox");
-            const resultCard = document.getElementById("bypassResultCard");
-            const ringEl = document.getElementById("bypassCountdownRing");
-            const barEl = document.getElementById("bypassProgressBar");
-            const headlineEl = document.getElementById("bypassStatusHeadline");
-            const subTextEl = document.getElementById("bypassSubStatusText");
-
-            startBtn.disabled = true;
-            resultCard.style.display = "none";
-            progressBox.style.display = "block";
-            ringEl.textContent = left;
-            barEl.style.width = "0%";
-            headlineEl.textContent = "🤖 Bot đang kết nối Cloudflare Worker giải mã...";
-            subTextEl.textContent = `Đang chạy tiến trình giải mã ngầm... Vui lòng đợi đủ ${totalSec} giây!`;
-
-            const startTime = Date.now();
-            const apiPromise = queryBypassApisInBackground(targetUrl);
-
-            if (deltaBypassInterval) clearInterval(deltaBypassInterval);
-
-            deltaBypassInterval = setInterval(async () => {
-                left--;
-                const pct = Math.min(100, Math.round(((totalSec - left) / totalSec) * 100));
-                ringEl.textContent = Math.max(0, left);
-                barEl.style.width = pct + "%";
-
-                if (left === Math.floor(totalSec * 0.6)) {
-                    headlineEl.textContent = "⚡ Đang vượt qua lớp xác minh Platoboost / Checkpoint...";
-                } else if (left === Math.floor(totalSec * 0.25)) {
-                    headlineEl.textContent = "🔑 Đang trích xuất & kiểm tra mã Key...";
-                }
-
-                if (left <= 0) {
-                    clearInterval(deltaBypassInterval);
-                    deltaBypassInterval = null;
-                    ringEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-                    headlineEl.textContent = "⏳ Đang hoàn tất trả mã Key...";
-
-                    const apiRes = await apiPromise;
-                    const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(2);
-
-                    isDeltaBypassing = false;
-                    startBtn.disabled = false;
-                    progressBox.style.display = "none";
-                    resultCard.style.display = "block";
-
-                    if (apiRes.success && apiRes.key) {
-                        playUiClick(920);
-                        resultCard.className = "bypass-result-card";
-                        resultCard.innerHTML = `
-                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                                <span style="font-size:0.96rem; font-weight:900; color:var(--neon-mint);">
-                                    ✅ BYPASS THÀNH CÔNG • KEY DELTA X CỦA BẠN:
-                                </span>
-                                <span class="badge badge-used">⏱️ Xử lý: ${elapsedSec}s</span>
-                            </div>
-                            <div class="key-display-box" id="deltaSolvedKeyText">${apiRes.key}</div>
-                            <div style="display:grid; grid-template-columns: 1fr auto; gap:8px;">
-                                <button class="btn btn-mint" style="padding:14px;" onclick="copyTextSafe('${apiRes.key}', 'Đã sao chép Key Delta X: ${apiRes.key}', 'ĐÃ COPY KEY DELTA')">
-                                    <i class="fas fa-copy"></i> COPY KEY DÁN VÀO DELTA X
-                                </button>
-                                <button class="btn btn-ghost" onclick="document.getElementById('deltaLinkInput').value=''; document.getElementById('deltaLinkInput').focus();">
-                                    <i class="fas fa-redo"></i> Link Mới
-                                </button>
-                            </div>
-                        `;
-
-                        saveDeltaKeyHistory(apiRes.key, targetUrl);
-                        sendDiscordKeyWebhook({
-                            license_key: apiRes.key,
-                            duration: "1_day",
-                            devices: "1",
-                            created_at: new Date().toISOString(),
-                            expires_at: new Date(Date.now() + 86400000).toISOString()
-                        }, "Web Auto-Bypass Delta X (15s)");
-
-                        showToast("Bot đã nhả Key Delta X thành công!", "success", "BYPASS THÀNH CÔNG");
-                    } else {
-                        playUiClick(320);
-                        resultCard.className = "bypass-result-card failed";
-                        resultCard.innerHTML = `
-                            <div style="font-size:0.96rem; font-weight:900; color:#ff6b8b; margin-bottom:6px;">
-                                ❌ Bypass Thất Bại (${elapsedSec}s)
-                            </div>
-                            <div style="font-size:0.84rem; color:#ffd6e0; line-height:1.5; margin-bottom:12px;">
-                                <b>Lý do:</b> ${apiRes.error}
-                            </div>
-                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                <button class="btn btn-gold btn-sm" onclick="startDeltaAutoBypass()">
-                                    <i class="fas fa-sync-alt"></i> Thử Bypass Lại
-                                </button>
-                                <a href="${targetUrl}" target="_blank" class="btn btn-ghost btn-sm">
-                                    <i class="fas fa-external-link-alt"></i> Mở Link Thủ Công
-                                </a>
-                            </div>
-                        `;
-                        showToast("Không thể giải mã link này, hãy kiểm tra lại link Delta X!", "error", "BYPASS THẤT BẠI");
-                    }
-                }
-            }, 1000);
-        }
-
-        function saveDeltaKeyHistory(keyStr, sourceUrl) {
-            let hist = [];
-            try {
-                hist = JSON.parse(localStorage.getItem("duyah_delta_history") || "[]");
-            } catch (e) {}
-            hist.unshift({
-                key: keyStr,
-                url: sourceUrl,
-                time: new Date().toISOString()
-            });
-            hist = hist.slice(0, 15);
-            localStorage.setItem("duyah_delta_history", JSON.stringify(hist));
-            renderDeltaHistory();
-        }
-
-        function renderDeltaHistory() {
-            const box = document.getElementById("deltaHistoryList");
-            if (!box) return;
-            let hist = [];
-            try {
-                hist = JSON.parse(localStorage.getItem("duyah_delta_history") || "[]");
-            } catch (e) {}
-
-            hist = hist.filter(item => isValidSolvedKey(item.key));
-
-            if (hist.length === 0) {
-                box.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-sub); font-size:0.8rem; background:var(--bg-input); border-radius:14px;">Chưa có lịch sử Bypass Delta X trên thiết bị này.</div>`;
-                return;
-            }
-
-            box.innerHTML = hist.map(item => `
-                <div class="device-row">
-                    <div style="min-width:0; flex:1;">
-                        <div class="mono-key" style="color:var(--neon-mint); word-break:break-all;">${item.key}</div>
-                        <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">🕒 ${formatDateTimeVN(item.time)}</div>
-                    </div>
-                    <button class="btn btn-grad btn-sm" onclick="copyTextSafe('${item.key}', 'Đã sao chép lại key: ${item.key}', 'ĐÃ COPY KEY')">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
-                </div>
-            `).join("");
-        }
-
-        function clearDeltaHistory() {
-            localStorage.removeItem("duyah_delta_history");
-            renderDeltaHistory();
-            showToast("Đã xóa lịch sử key Delta X trên máy.", "info");
-        }
-
-        // ====== MỤC 1: PUBLIC GET KEY BANANA HUB ======
         function renderPublicTaskWall() {
             const container = document.getElementById("publicTaskList");
             const tasks = taskConfig.tasks || DEFAULT_TASKS;
@@ -2985,10 +2683,11 @@ ${LOADER_SCRIPT_LINE}
 
             const keyPayload = {
                 license_key: newKey,
+                script_scope: "Auto Farm & Kaitun",
                 status: "unused",
                 duration: dur,
                 devices: devs,
-                note: "GetKey TaskWall",
+                note: "GetKey TaskWall (Auto Farm & Kaitun)",
                 created_at: now.toISOString(),
                 expires_at: expires_at,
                 created_by: `TaskWeb (${hw.osName} • ${geo.ip})`
@@ -3012,9 +2711,9 @@ ${LOADER_SCRIPT_LINE}
 
                 document.getElementById("generatedKeyText").textContent = newKey;
                 document.getElementById("generatedKeyMeta").textContent =
-                    `Ngày tạo: ${formatDateTimeVN(now.toISOString())} • Hạn dùng: ${getDurationLabel(dur)}`;
+                    `Ngày tạo: ${formatDateTimeVN(now.toISOString())} • Hạn dùng: ${getDurationLabel(dur)} • Dùng cho Auto Farm & Kaitun`;
 
-                showToast("Key của bạn đã được kích hoạt trên hệ thống!", "success", "CẤP KEY THÀNH CÔNG");
+                showToast("Key của bạn đã được kích hoạt (dùng được cho Auto Farm & Kaitun)!", "success", "CẤP KEY THÀNH CÔNG");
             }).catch(err => {
                 claimBtn.disabled = false;
                 claimBtn.innerHTML = '<i class="fas fa-key"></i> THỬ LẠI NHẬN KEY';
@@ -3035,7 +2734,6 @@ ${LOADER_SCRIPT_LINE}
             }
         }
 
-        // ====== MỤC 2: KHO FILE APK & MOD (PUBLIC & VIDEO PARSER) ======
         function setPublicApkCategory(cat) {
             playUiClick(600);
             currentApkCatFilter = cat;
@@ -3118,7 +2816,7 @@ ${LOADER_SCRIPT_LINE}
                                 <div>
                                     <div class="apk-cat-tag">${apk.category || 'APK / MOD'}</div>
                                     <div class="apk-title" onclick="openApkDetailModal('${apk.id}')">${apk.title}</div>
-                                    <div class="apk-desc-short">${apk.desc || 'Bản cài đặt đã được tối ưu hóa, hỗ trợ chạy mượt với key Banana Hub hoặc Delta X.'}</div>
+                                    <div class="apk-desc-short">${apk.desc || 'Bản cài đặt đã được tối ưu hóa, hỗ trợ chạy mượt với key DUYAH-VNX-XXXXX.'}</div>
                                 </div>
 
                                 <div class="apk-actions">
@@ -3159,7 +2857,7 @@ ${LOADER_SCRIPT_LINE}
             document.getElementById("modalApkMeta").textContent =
                 `Phiên bản: ${apk.version || 'v1.0'} • Dung lượng: ${apk.size || 'N/A'} • Lượt tải: ${apk.downloads || 0}`;
             document.getElementById("modalApkDesc").textContent =
-                apk.desc || "Bản cài đặt chính thức từ DuyAh VNX. Hãy cài đặt và dán License Key Banana Hub để sử dụng.";
+                apk.desc || "Bản cài đặt chính thức từ DuyAh VNX. Hãy cài đặt và dán License Key DUYAH-VNX-XXXXX để sử dụng.";
 
             const videoArea = document.getElementById("modalApkVideoArea");
             if (!videoInfo) {
@@ -3298,7 +2996,6 @@ ${LOADER_SCRIPT_LINE}
             showToast("Đang chuyển hướng tới trang vượt link...", "info", "CHUYỂN HƯỚNG");
         }
 
-        // ====== PUBLIC CHECK KEY ======
         function runPublicCheckKey() {
             playUiClick(650);
             const raw = document.getElementById("checkKeyInput").value.trim().toUpperCase();
@@ -3341,18 +3038,23 @@ ${LOADER_SCRIPT_LINE}
             });
         }
 
-        // ====== ADMIN DATA & CONTROLS ======
         function switchAdminSubTab(sub) {
             playUiClick(620);
             document.getElementById("adminSubKeys").style.display = sub === "keys" ? "block" : "none";
+            document.getElementById("adminSubScripts").style.display = sub === "scripts" ? "block" : "none";
             document.getElementById("adminSubApks").style.display = sub === "apks" ? "block" : "none";
             document.getElementById("adminSubDevices").style.display = sub === "devices" ? "block" : "none";
             document.getElementById("adminSubTasks").style.display = sub === "tasks" ? "block" : "none";
 
             document.getElementById("subBtnKeys").className = sub === "keys" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+            document.getElementById("subBtnScripts").className = sub === "scripts" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnApks").className = sub === "apks" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnDevices").className = sub === "devices" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnTasks").className = sub === "tasks" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+
+            if (sub === "scripts") {
+                syncScriptFormInputs();
+            }
 
             if (sub === "apks") {
                 renderAdminApksList();
@@ -3360,8 +3062,6 @@ ${LOADER_SCRIPT_LINE}
 
             if (sub === "tasks") {
                 draftTasks = JSON.parse(JSON.stringify(taskConfig.tasks || DEFAULT_TASKS));
-                document.getElementById("cfgBypassApiList").value = (taskConfig.bypassApis || DEFAULT_BYPASS_APIS).join("\n");
-                document.getElementById("cfgBypassWaitSec").value = taskConfig.bypassWaitSec || 15;
                 document.getElementById("cfgAnnouncementText").value = taskConfig.announcement || "";
                 document.getElementById("cfgFreeDuration").value = taskConfig.freeDuration || "1_day";
                 document.getElementById("cfgFreeDevices").value = taskConfig.freeDevices || "1";
@@ -3372,6 +3072,38 @@ ${LOADER_SCRIPT_LINE}
                 syncThemeInputs(taskConfig.themePrimary || "#f953c6", taskConfig.themeAccent || "#00f2fe", taskConfig.themeGold || "#ffbe0b");
                 renderAdminTaskEditor();
             }
+        }
+
+        function saveScriptCatalogToFirebase() {
+            if (!isAdminLogged) return;
+            const farmUrl = document.getElementById("cfgFarmUrl").value.trim() || DEFAULT_SCRIPTS.farm.url;
+            const kaitunUrl = document.getElementById("cfgKaitunUrl").value.trim() || DEFAULT_SCRIPTS.kaitun.url;
+            const farmImage = document.getElementById("cfgFarmImage").value.trim() || DEFAULT_APK_THUMB;
+            const kaitunImage = document.getElementById("cfgKaitunImage").value.trim() || DEFAULT_APK_THUMB;
+
+            const scriptsPayload = {
+                farm: {
+                    title: document.getElementById("cfgFarmTitle").value.trim() || "Script Auto Farm",
+                    url: farmUrl,
+                    image: farmImage,
+                    desc: document.getElementById("cfgFarmDesc").value.trim() || DEFAULT_SCRIPTS.farm.desc
+                },
+                kaitun: {
+                    title: document.getElementById("cfgKaitunTitle").value.trim() || "Script Kaitun",
+                    url: kaitunUrl,
+                    image: kaitunImage,
+                    desc: document.getElementById("cfgKaitunDesc").value.trim() || DEFAULT_SCRIPTS.kaitun.desc
+                }
+            };
+
+            Promise.all([
+                db.ref("settings/getkey/scripts").set(scriptsPayload),
+                db.ref("settings/hub_url").set(kaitunUrl)
+            ]).then(() => {
+                showToast("Đã lưu link & link ảnh của 2 Script (Auto Farm & Kaitun)!", "success", "ĐÃ CẬP NHẬT SCRIPT");
+            }).catch(err => {
+                showToast("Lỗi lưu script: " + err.message, "error");
+            });
         }
 
         function listenAdminData() {
@@ -3404,7 +3136,6 @@ ${LOADER_SCRIPT_LINE}
             });
         }
 
-        // ====== ADMIN APK CRUD (FIREBASE NODE: apks) ======
         function toggleApkBypassFields() {
             const reqBypass = document.getElementById("apkRequireBypassInput").checked;
             const mode = document.getElementById("apkBypassModeInput").value;
@@ -3568,7 +3299,6 @@ ${LOADER_SCRIPT_LINE}
             }).join("");
         }
 
-        // ====== ADMIN KEYS TABLE ======
         function renderAdminKeysTable() {
             const tbody = document.getElementById("adminKeysBody");
             const keyword = (document.getElementById("adminSearchKey").value || "").trim().toLowerCase();
@@ -3625,6 +3355,7 @@ ${LOADER_SCRIPT_LINE}
             const hw = parseClientHardwareInfo();
             const payload = {
                 license_key: key,
+                script_scope: "Auto Farm & Kaitun",
                 status: "unused",
                 duration,
                 devices,
@@ -3668,7 +3399,6 @@ ${LOADER_SCRIPT_LINE}
             db.ref("keys").remove().then(() => showToast("Đã dọn sạch toàn bộ danh sách key.", "warning", "ĐÃ XÓA TẤT CẢ"));
         }
 
-        // ====== ADMIN DEVICES ======
         function renderAdminDevicesList() {
             const box = document.getElementById("adminDevicesList");
             if (allDevices.length === 0) {
@@ -3702,7 +3432,6 @@ ${LOADER_SCRIPT_LINE}
             db.ref("devices").remove().then(() => showToast("Đã xóa toàn bộ danh sách thiết bị.", "warning"));
         }
 
-        // ====== ADMIN TASK CONFIG EDITOR ======
         function renderAdminTaskEditor() {
             const box = document.getElementById("adminTaskEditorContainer");
             if (draftTasks.length === 0) {
@@ -3752,12 +3481,6 @@ ${LOADER_SCRIPT_LINE}
             }
             const hubUrl = document.getElementById("cfgTargetHubUrl").value.trim() || DEFAULT_HUB_URL;
             const announcement = document.getElementById("cfgAnnouncementText").value.trim() || taskConfig.announcement;
-            const rawApis = document.getElementById("cfgBypassApiList").value
-                .split("\n")
-                .map(s => s.trim())
-                .filter(Boolean);
-            const bypassApis = rawApis.length > 0 ? rawApis : DEFAULT_BYPASS_APIS;
-            const bypassWaitSec = Math.max(3, Math.min(120, parseInt(document.getElementById("cfgBypassWaitSec").value) || 15));
             const themePrimary = isValidHexColor(document.getElementById("cfgPrimaryColorHex").value) ? document.getElementById("cfgPrimaryColorHex").value.trim() : "#f953c6";
             const themeAccent = isValidHexColor(document.getElementById("cfgAccentColorHex").value) ? document.getElementById("cfgAccentColorHex").value.trim() : "#00f2fe";
             const themeGold = isValidHexColor(document.getElementById("cfgGoldColorHex").value) ? document.getElementById("cfgGoldColorHex").value.trim() : "#ffbe0b";
@@ -3772,23 +3495,20 @@ ${LOADER_SCRIPT_LINE}
                 webhookUrl: document.getElementById("cfgWebhookUrl").value.trim(),
                 targetHubUrl: hubUrl,
                 announcement: announcement,
-                bypassApis: bypassApis,
-                bypassWaitSec: bypassWaitSec,
                 themePrimary: themePrimary,
                 themeAccent: themeAccent,
-                themeGold: themeGold
+                themeGold: themeGold,
+                scripts: taskConfig.scripts || DEFAULT_SCRIPTS
             };
 
             Promise.all([
                 db.ref("settings/getkey").set(payload),
                 db.ref("settings/hub_url").set(hubUrl)
             ]).then(() => {
-                showToast("Đã lưu toàn bộ cấu hình Bot Bypass, Nhiệm Vụ & Webhook lên web!", "success", "ĐÃ LƯU CẤU HÌNH");
+                showToast("Đã lưu toàn bộ cấu hình Nhiệm Vụ & Webhook lên web!", "success", "ĐÃ LƯU CẤU HÌNH");
             });
         }
 
-
-        // ====== AMBIENT PARTICLE CANVAS ======
         function initAmbientParticles() {
             const canvas = document.getElementById("fxParticlesCanvas");
             if (!canvas) return;
@@ -3833,32 +3553,6 @@ ${LOADER_SCRIPT_LINE}
             tick();
         }
 
-        // ====== CUSTOM SCRIPT WITH KEY HELPER ======
-        function buildCustomInjectCmd() {
-            const k = (document.getElementById("quickInjectKeyInput")?.value || "").trim().toUpperCase();
-            if (!k) {
-                return LOADER_SCRIPT_LINE;
-            }
-            return `getgenv().SavedFirebaseKey = "${k}"\n` + LOADER_SCRIPT_LINE;
-        }
-
-        function updateCustomInjectPreview() {
-            const prev = document.getElementById("customInjectPreview");
-            if (!prev) return;
-            const k = (document.getElementById("quickInjectKeyInput")?.value || "").trim().toUpperCase();
-            prev.textContent = k ? ("Xem trước: " + buildCustomInjectCmd().replace("\n", " • ")) : "";
-        }
-
-        function copyCustomInjectCommand() {
-            const k = (document.getElementById("quickInjectKeyInput")?.value || "").trim().toUpperCase();
-            if (!k) {
-                copyLoadstringScript();
-                return;
-            }
-            copyTextSafe(buildCustomInjectCmd(), "Đã sao chép đoạn Script gắn sẵn Key của bạn!", "ĐÃ COPY LỆNH KÈM KEY");
-        }
-
-        // ====== BULK KEY GENERATOR & JSON BACKUP/RESTORE ======
         async function adminCreateBulkKeys() {
             if (!isAdminLogged) return;
             const count = parseInt(document.getElementById("bulkKeyCount").value) || 10;
@@ -3877,6 +3571,7 @@ ${LOADER_SCRIPT_LINE}
                 createdList.push(code);
                 await db.ref("keys").push({
                     license_key: code,
+                    script_scope: "Auto Farm & Kaitun",
                     status: "unused",
                     duration,
                     devices,
@@ -3946,12 +3641,12 @@ ${LOADER_SCRIPT_LINE}
             event.target.value = "";
         }
 
-        // ====== INIT ON LOAD ======
         window.addEventListener("load", () => {
             initAmbientParticles();
             bindColorPickerSync();
+            renderScriptSelectionCards();
+            syncActiveScriptBanner();
             renderPublicTaskWall();
-            renderDeltaHistory();
             if (localStorage.getItem("duyah_admin_auth") === "1") {
                 isAdminLogged = true;
                 const navBtn = document.getElementById("tabBtnAdmin");
@@ -3962,4 +3657,9 @@ ${LOADER_SCRIPT_LINE}
         });
     </script>
 </body>
-</html>
+</html>'''
+
+with open("duyah_vnx_portal_final.html", "w", encoding="utf-8") as f:
+    f.write(updated_html)
+
+print("Generated duyah_vnx_portal_final.html successfully! Bytes:", len(updated_html))

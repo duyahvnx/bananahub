@@ -1,4 +1,4 @@
-clean_loader_vn = r'''-- ============================================================================
+full_clean_loader = r'''-- ============================================================================
 -- DUYAH VNX • MONOCHROME (ĐEN & TRẮNG) + TIẾNG VIỆT ZIN + LOADING BAR + FIX
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
@@ -165,7 +165,6 @@ local okBoot, bootErr = pcall(function()
 		return nil
 	end
 
-	-- Giữ nguyên tiếng Việt zin của menu, chỉ thay tên thương hiệu sang DuyAh VNX
 	local function brandTextOnly(rawText)
 		local txt = tostring(rawText or "")
 		if txt == "" then return txt end
@@ -198,7 +197,6 @@ local okBoot, bootErr = pcall(function()
 		return existing
 	end
 
-	-- Chỉ đổi màu & thương hiệu an toàn, KHÔNG chặn bấm nút trên điện thoại
 	local function applyBrandAndMonochromeTheme(customAssetUri, preExistingGuis)
 		if _ENV.DuyAhBrandHooked then return end
 		_ENV.DuyAhBrandHooked = true
@@ -666,7 +664,6 @@ local okBoot, bootErr = pcall(function()
 		return Config.TargetHubUrl
 	end
 
-	-- Thanh Loading không che chắn hoặc khóa cảm ứng trên điện thoại
 	local function showHubLoadingBar(uiParent, logoAssetUri)
 		for _, c in ipairs(getExecutorContainers()) do
 			local oldLoad = c:FindFirstChild("DuyAhLoadingScreenGui")
@@ -1171,7 +1168,7 @@ if not okBoot then
 	warn("[DuyAh VNX] Lỗi khởi động:", bootErr)
 end'''
 
-with open("DuyAhVNX_Loader_VN_Fixed.lua", "w", encoding="utf-8") as f:
-    f.write(clean_loader_vn)
+with open("loader_clean_final.lua", "w", encoding="utf-8") as f:
+    f.write(full_clean_loader)
 
-print("Wrote DuyAhVNX_Loader_VN_Fixed.lua successfully! Bytes:", len(clean_loader_vn))
+print("Generated loader_clean_final.lua successfully! Bytes:", len(full_clean_loader))

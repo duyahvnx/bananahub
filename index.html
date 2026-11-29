@@ -1272,7 +1272,7 @@
                 <div class="script-picker-grid" id="scriptSelectionCards"></div>
 
                 <div class="script-quick-box">
-                    <span class="script-code-text" id="publicLoaderText">loadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua", true))()</span>
+                    <span class="script-code-text" id="publicLoaderText">loadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()</span>
                     <button class="btn btn-cyan btn-sm" onclick="copySelectedScriptRunner()">
                         <i class="fas fa-code"></i> Copy Script Đang Chọn
                     </button>
@@ -1535,7 +1535,7 @@
                             </div>
                             <div style="margin-bottom:10px;">
                                 <label class="cfg-label">Link Raw Script Kaitun:</label>
-                                <input type="text" class="input-field mono" id="cfgKaitunUrl" placeholder="https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua">
+                                <input type="text" class="input-field mono" id="cfgKaitunUrl" placeholder="https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua">
                             </div>
                             <div style="margin-bottom:10px;">
                                 <label class="cfg-label">🖼️ Link Ảnh Hiển Thị Script Kaitun:</label>
@@ -1899,7 +1899,7 @@
 
         const ADMIN_PASS = "DuyAhVNX";
         const DEFAULT_DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1576288805374271711/uUGcHiYvqkKR2tFmCehtPb5t-DE6hrTvVwT9V7Ntl8gyyLYdI2UHtc9Ne7qZtlnkribn";
-        const DEFAULT_HUB_URL = "https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua";
+        const DEFAULT_HUB_URL = "https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua";
         const DEFAULT_APK_THUMB = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg";
         const SHORT_KEY_PREFIX = "DUYAH-VNX-";
         const SHORT_KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -1908,14 +1908,14 @@
             farm: {
                 title: "Script Auto Farm",
                 desc: "Chạy tự động farm cấp, boss và nhiệm vụ; dùng chung Key DUYAH-VNX-XXXXX.",
-                url: "https://raw.githubusercontent.com/redzx999/bananahub/refs/heads/main/main.lua",
-                image: DEFAULT_APK_THUMB
+                url: "https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua",
+                image: ""
             },
             kaitun: {
                 title: "Script Kaitun",
                 desc: "Tự động treo Kaitun, nhập Key 1 lần tự lưu load lần sau; dùng chung Key DUYAH-VNX-XXXXX.",
-                url: "https://raw.githubusercontent.com/duyahvnx/bananahub/refs/heads/main/kaitun.lua",
-                image: DEFAULT_APK_THUMB
+                url: "https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua",
+                image: ""
             }
         };
 
@@ -1960,6 +1960,20 @@
         let currentApkCatFilter = "ALL";
         let apkBypassTimer = null;
         let soundEnabled = true;
+
+        
+        function extractCleanImageUrl(rawVal) {
+            let s = String(rawVal || "").trim();
+            if (!s) return "";
+            const imgTagMatch = s.match(/src=["']([^"']+)["']/i);
+            if (imgTagMatch && imgTagMatch[1]) {
+                s = imgTagMatch[1].trim();
+            }
+            if (/^https?:\/\//i.test(s) || /^data:image\//i.test(s)) {
+                return s;
+            }
+            return "";
+        }
 
         function playUiClick(freq = 660) {
             if (!soundEnabled || typeof Tone === "undefined") return;
@@ -2059,11 +2073,16 @@
 
             grid.innerHTML = cards.map(item => {
                 const isSelected = selectedScriptKey === item.key;
-                const imgSrc = (item.data.image && item.data.image.trim()) ? item.data.image.trim() : DEFAULT_APK_THUMB;
+                const rawImg = extractCleanImageUrl(item.data.image || "");
+                const hasCustomImg = /^https?:\/\//i.test(rawImg) || /^data:image\//i.test(rawImg);
+                const imgSrc = rawImg;
                 return `
                     <div class="script-select-card ${isSelected ? "selected" : ""}" onclick="selectScriptMode('${item.key}')">
-                        <div class="script-card-img-wrap">
-                            <img src="${imgSrc}" onerror="this.src='${DEFAULT_APK_THUMB}'" alt="${item.data.title}">
+                        <div class="script-card-img-wrap" style="background:#050507;">
+                            ${hasCustomImg
+                                ? `<img src="${imgSrc}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.style.display='none';" style="width:100%; height:100%; object-fit:cover; display:block;" alt="${item.data.title}">`
+                                : `<div style="width:100%; height:100%; background:#050507;"></div>`
+                            }
                         </div>
                         <div class="script-card-content">
                             <div>
@@ -3078,8 +3097,8 @@ ${getActiveScriptRunnerLine()}
             if (!isAdminLogged) return;
             const farmUrl = document.getElementById("cfgFarmUrl").value.trim() || DEFAULT_SCRIPTS.farm.url;
             const kaitunUrl = document.getElementById("cfgKaitunUrl").value.trim() || DEFAULT_SCRIPTS.kaitun.url;
-            const farmImage = document.getElementById("cfgFarmImage").value.trim() || DEFAULT_APK_THUMB;
-            const kaitunImage = document.getElementById("cfgKaitunImage").value.trim() || DEFAULT_APK_THUMB;
+            const farmImage = extractCleanImageUrl(document.getElementById("cfgFarmImage").value);
+            const kaitunImage = extractCleanImageUrl(document.getElementById("cfgKaitunImage").value);
 
             const scriptsPayload = {
                 farm: {
@@ -3657,9 +3676,4 @@ ${getActiveScriptRunnerLine()}
         });
     </script>
 </body>
-</html>'''
-
-with open("duyah_vnx_portal_final.html", "w", encoding="utf-8") as f:
-    f.write(updated_html)
-
-print("Generated duyah_vnx_portal_final.html successfully! Bytes:", len(updated_html))
+</html>

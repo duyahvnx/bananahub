@@ -4,12 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>DuyAh VNX • Banana Hub Key & APK Portal</title>
-    <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
-    <!-- Tone.js for subtle UI sound effects -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <!-- Google Fonts & FontAwesome -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -346,7 +343,6 @@
         .hero-stat-lbl { font-size: 0.68rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
         .hero-stat-val { font-size: 0.86rem; font-weight: 800; color: #fff; margin-top: 1px; }
 
-        /* 2 Script Selection Cards with Image Preview */
         .script-picker-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1165,11 +1161,133 @@
         .toast.warning .toast-title { color: var(--sunset-gold); }
         .toast.warning .toast-progress { background: var(--sunset-gold); }
 
+        .verified-badge-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(29, 155, 240, 0.14);
+            border: 1px solid rgba(29, 155, 240, 0.38);
+            color: #7dd3fc;
+            padding: 3px 10px 3px 6px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        .verified-svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .intro-rich-box {
+            background: rgba(10, 6, 24, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            color: #e9dfff;
+            font-size: 0.85rem;
+            line-height: 1.62;
+        }
+
+        .intro-rich-box p + p {
+            margin-top: 8px;
+        }
+
+        .site-dark-footer {
+            margin-top: 26px;
+            background: #05030c;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .footer-top-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-heading {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            line-height: 1.58;
+        }
+
+        .contact-icons-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .contact-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 13px;
+            background: #0d081c;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 800;
+            transition: all 0.2s ease;
+        }
+
+        .contact-icon-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--cyber-cyan);
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.18);
+        }
+
+        .contact-icon-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-note {
+            padding-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.74rem;
+            color: var(--text-sub);
+        }
+
         @media (max-width: 960px) {
             .apk-grid { grid-template-columns: repeat(2, 1fr); }
             .admin-apk-layout { grid-template-columns: 1fr; }
             .stats-row { grid-template-columns: repeat(3, 1fr); }
             .hero-status-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 780px) {
+            .footer-top-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 680px) {
@@ -1183,7 +1301,6 @@
     </style>
 </head>
 <body>
-
     <div class="bg-aurora"></div>
     <div class="bg-grid"></div>
     <canvas id="fxParticlesCanvas"></canvas>
@@ -1205,7 +1322,16 @@
                     <span class="online-dot" title="Hệ thống Online"></span>
                 </div>
                 <div>
-                    <div class="brand-title">DuyAh VNX</div>
+                    <div class="brand-title" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span>DuyAh VNX</span>
+                        <span class="verified-badge-wrap" title="Tài khoản / Hệ thống đã xác minh">
+                            <svg class="verified-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#1D9BF0" d="M22.5 12l-2.37-2.71.33-3.6-3.54-.81-1.85-3.13L12 3.38 8.47 1.95 6.62 5.08 3.08 5.89l.33 3.6L1.04 12l2.37 2.71-.33 3.6 3.54.81 1.85 3.13L12 20.62l3.53 1.43 1.85-3.13 3.54-.81-.33-3.6L22.5 12z"/>
+                                <path fill="#FFFFFF" d="M10.4 15.6l-3.1-3.1 1.4-1.4 1.7 1.7 4.7-4.7 1.4 1.4-6.1 6.1z"/>
+                            </svg>
+                            <span>Verified</span>
+                        </span>
+                    </div>
                     <div class="brand-sub">Banana Hub • Key Script & APK</div>
                 </div>
             </div>
@@ -1229,13 +1355,21 @@
             </nav>
         </header>
 
-        <!-- VIEW 1: LẤY KEY CHO 2 MỤC SCRIPT (AUTO FARM / KAITUN) -->
         <main id="viewGetKey">
             <div class="glass-card">
                 <h1 class="section-heading">🔑 Mục 1: Lấy Key & Script (Auto Farm / Kaitun)</h1>
                 <p class="section-desc">
                     Chọn mục <b>Script Auto Farm</b> hoặc <b>Script Kaitun</b> bên dưới, hoàn thành nhiệm vụ và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để nhận mã <b style="color:var(--neon-mint); font-family:'JetBrains Mono',monospace;">DUYAH-VNX-XXXXX</b> (chạy được cho cả 2 script).
                 </p>
+
+                <div class="intro-rich-box">
+                    <p>
+                        <b>Giới thiệu hệ thống DuyAh VNX:</b> Cổng cấp Key và quản lý script tập trung dành cho cộng đồng người chơi Roblox, tối ưu thao tác nhanh gọn, ổn định trên cả điện thoại lẫn máy tính và đồng bộ dữ liệu theo thời gian thực.
+                    </p>
+                    <p>
+                        Mỗi mã Key được cấp có định dạng <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</span> (5 ký tự bất kỳ), dùng được cho cả <b>Script Auto Farm</b> và <b>Script Kaitun</b>, hỗ trợ lưu Key sau lần nhập đầu tiên và tự chặn không cho tải script khi Key hết hạn hoặc bị khóa.
+                    </p>
+                </div>
 
                 <div class="hero-status-bar">
                     <div class="hero-stat-pill">
@@ -1268,7 +1402,6 @@
                     </div>
                 </div>
 
-                <!-- 2 Mục Lấy Script: Script Auto Farm hoặc Script Kaitun (kèm link ảnh) -->
                 <div class="script-picker-grid" id="scriptSelectionCards"></div>
 
                 <div class="script-quick-box">
@@ -1338,7 +1471,6 @@
             </div>
         </main>
 
-        <!-- VIEW 2: KHO FILE APK & MOD -->
         <section id="viewApkStore" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
@@ -1369,7 +1501,6 @@
             </div>
         </section>
 
-        <!-- VIEW 3: CHECK KEY CÔNG KHAI -->
         <section id="viewCheckKey" style="display:none;">
             <div class="glass-card">
                 <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
@@ -1388,7 +1519,6 @@
             </div>
         </section>
 
-        <!-- VIEW 4: ADMIN WORKSPACE -->
         <section id="viewAdmin" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
@@ -1425,9 +1555,11 @@
                     <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')">
                         <i class="fas fa-sliders-h"></i> Nhiệm Vụ & Webhook
                     </button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnContacts" onclick="switchAdminSubTab('contacts')">
+                        <i class="fas fa-address-book"></i> Liên Hệ & Hợp Tác
+                    </button>
                 </div>
 
-                <!-- SUB-TAB A: QUẢN LÝ KEY -->
                 <div id="adminSubKeys">
                     <div style="display:grid; grid-template-columns: 1.3fr 0.9fr 0.9fr 1fr auto; gap:8px; margin-bottom:16px;">
                         <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX">
@@ -1500,7 +1632,6 @@
                     </div>
                 </div>
 
-                <!-- SUB-TAB SCRIPT & LINK ẢNH (2 MỤC AUTO FARM & KAITUN) -->
                 <div id="adminSubScripts" style="display:none;">
                     <div class="cfg-grid-2">
                         <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.28); border-radius:18px; padding:16px;">
@@ -1553,7 +1684,6 @@
                     </button>
                 </div>
 
-                <!-- SUB-TAB B: QUẢN LÝ KHO FILE APK & VIDEO -->
                 <div id="adminSubApks" style="display:none;">
                     <div class="admin-apk-layout">
                         <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.25); border-radius:18px; padding:18px;">
@@ -1660,7 +1790,6 @@
                     </div>
                 </div>
 
-                <!-- SUB-TAB C: THIẾT BỊ ROBLOX -->
                 <div id="adminSubDevices" style="display:none;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <span style="font-size:0.85rem; color:var(--text-sub);">Danh sách thiết bị đã kích hoạt key trong Roblox:</span>
@@ -1671,7 +1800,6 @@
                     <div id="adminDevicesList"></div>
                 </div>
 
-                <!-- SUB-TAB D: NHIỆM VỤ & DISCORD WEBHOOK -->
                 <div id="adminSubTasks" style="display:none;">
                     <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.3); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.9rem; font-weight:800; color:var(--sunset-gold); margin-bottom:10px;">
@@ -1789,11 +1917,67 @@
                         <i class="fas fa-save"></i> LƯU TOÀN BỘ CẤU HÌNH LÊN WEB
                     </button>
                 </div>
+
+                <div id="adminSubContacts" style="display:none;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.28); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.92rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:10px;">
+                            🔗 Thêm Icon Liên Hệ (TikTok, Facebook, Zalo, YouTube)
+                        </div>
+                        <div style="display:grid; grid-template-columns: 150px 1.2fr 1.5fr auto; gap:8px; margin-bottom:12px;">
+                            <select class="select-field" id="newContactAppSelect">
+                                <option value="tiktok">TikTok</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="zalo">Zalo</option>
+                                <option value="youtube">YouTube</option>
+                            </select>
+                            <input type="text" class="input-field" id="newContactLabelInput" placeholder="Nhãn hiển thị (tùy chọn)">
+                            <input type="text" class="input-field" id="newContactUrlInput" placeholder="Dán link (https://...)">
+                            <button class="btn btn-mint" onclick="addAdminContactItem()"><i class="fas fa-plus"></i> Thêm</button>
+                        </div>
+                        <div id="adminContactsListBox"></div>
+                    </div>
+
+                    <div class="cfg-grid-2">
+                        <div style="background:var(--bg-input); border:1px solid rgba(249,83,198,0.26); border-radius:18px; padding:16px;">
+                            <div style="font-size:0.88rem; font-weight:800; color:var(--cyber-magenta); margin-bottom:8px;">
+                                📞 Thông Tin Liên Hệ (Mục Đen Cuối Trang)
+                            </div>
+                            <textarea class="textarea-field" id="cfgContactInfoText" placeholder="Nhập thông tin liên hệ hỗ trợ, giờ hoạt động..."></textarea>
+                        </div>
+                        <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.28); border-radius:18px; padding:16px;">
+                            <div style="font-size:0.88rem; font-weight:800; color:var(--sunset-gold); margin-bottom:8px;">
+                                🤝 Thông Tin Hợp Tác (Mục Đen Cuối Trang)
+                            </div>
+                            <textarea class="textarea-field" id="cfgPartnerInfoText" placeholder="Nhập thông tin hợp tác, đối tác, tài trợ..."></textarea>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveContactsAndPartnerToFirebase()">
+                        <i class="fas fa-save"></i> LƯU LIÊN HỆ & HỢP TÁC LÊN WEB
+                    </button>
+                </div>
             </div>
         </section>
+
+        <footer class="site-dark-footer" id="footerContactPartner">
+            <div class="footer-top-grid">
+                <div>
+                    <div class="footer-heading"><i class="fas fa-headset" style="color:var(--cyber-cyan);"></i> Liên Hệ DuyAh VNX</div>
+                    <div class="footer-copy" id="displayContactInfoText">Hỗ trợ người dùng & giải đáp thắc mắc về Key Script, Kho APK và tài khoản.</div>
+                    <div class="contact-icons-row" id="footerContactIconsRow"></div>
+                </div>
+                <div>
+                    <div class="footer-heading"><i class="fas fa-handshake" style="color:var(--sunset-gold);"></i> Hợp Tác & Đối Tác</div>
+                    <div class="footer-copy" id="displayPartnerInfoText">Sẵn sàng hợp tác truyền thông, chia sẻ nội dung và phát triển cộng đồng cùng DuyAh VNX.</div>
+                </div>
+            </div>
+            <div class="footer-bottom-note">
+                <span>© DuyAh VNX • Hệ thống quản lý Key & Script</span>
+                <span>Key dùng chung: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</strong></span>
+            </div>
+        </footer>
     </div>
 
-    <!-- MODAL ĐĂNG NHẬP ADMIN -->
     <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this) closeAdminModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🔐 Đăng Nhập Quản Trị</h3>
@@ -1808,7 +1992,6 @@
         </div>
     </div>
 
-    <!-- MODAL XEM & COPY BILL KEY -->
     <div class="modal-backdrop" id="billPreviewModal" onclick="if(event.target===this) closeBillModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🧾 Hóa Đơn License Key (Bill)</h3>
@@ -1849,7 +2032,6 @@
         </div>
     </div>
 
-    <!-- MODAL CHI TIẾT APK + VIDEO YOUTUBE/TIKTOK + VƯỢT LINK -->
     <div class="modal-backdrop" id="apkDetailModal" onclick="if(event.target===this) closeApkDetailModal()">
         <div class="modal-box modal-lg">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
@@ -1874,7 +2056,6 @@
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
     <div class="toast" id="toastBox">
         <div class="toast-icon-badge" id="toastIconBadge"><i class="fas fa-bell"></i></div>
         <div class="toast-content">
@@ -1927,6 +2108,12 @@
             { title: "Tham gia nhóm Zalo cộng đồng", url: "https://duyahvnx.github.io/bananahub/", icon: "users" }
         ];
 
+        const DEFAULT_CONTACTS = [
+            { app: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@duyahvnx" },
+            { app: "youtube", label: "YouTube", url: "https://www.youtube.com" },
+            { app: "zalo", label: "Zalo", url: "https://zalo.me" }
+        ];
+
         let taskConfig = {
             tasks: DEFAULT_TASKS,
             freeDuration: "1_day",
@@ -1942,7 +2129,10 @@
             scripts: {
                 farm: Object.assign({}, DEFAULT_SCRIPTS.farm),
                 kaitun: Object.assign({}, DEFAULT_SCRIPTS.kaitun)
-            }
+            },
+            contacts: DEFAULT_CONTACTS.slice(),
+            contactInfo: "",
+            partnerInfo: ""
         };
 
         let selectedScriptKey = "kaitun";
@@ -1957,11 +2147,11 @@
         let allDevices = [];
         let allApks = [];
         let draftTasks = [];
+        let draftContacts = [];
         let currentApkCatFilter = "ALL";
         let apkBypassTimer = null;
         let soundEnabled = true;
 
-        
         function extractCleanImageUrl(rawVal) {
             let s = String(rawVal || "").trim();
             if (!s) return "";
@@ -1973,6 +2163,121 @@
                 return s;
             }
             return "";
+        }
+
+        function getContactAppMeta(appType) {
+            const k = String(appType || "tiktok").toLowerCase();
+            if (k === "facebook") {
+                return { name: "Facebook", icon: '<i class="fab fa-facebook-f"></i>', bg: "#1877f2", color: "#ffffff" };
+            }
+            if (k === "zalo") {
+                return { name: "Zalo", icon: '<span style="font-weight:900; font-size:0.72rem;">Z</span>', bg: "#0068ff", color: "#ffffff" };
+            }
+            if (k === "youtube") {
+                return { name: "YouTube", icon: '<i class="fab fa-youtube"></i>', bg: "#ff0033", color: "#ffffff" };
+            }
+            return { name: "TikTok", icon: '<i class="fab fa-tiktok"></i>', bg: "#14141c", color: "#00f2fe" };
+        }
+
+        function renderFooterContactsAndPartner() {
+            const list = Array.isArray(taskConfig.contacts) && taskConfig.contacts.length > 0
+                ? taskConfig.contacts
+                : DEFAULT_CONTACTS;
+            const iconsRow = document.getElementById("footerContactIconsRow");
+            if (iconsRow) {
+                iconsRow.innerHTML = list.map(item => {
+                    const meta = getContactAppMeta(item.app);
+                    const lbl = (item.label && item.label.trim()) ? item.label.trim() : meta.name;
+                    const safeUrl = item.url || "#";
+                    return `
+                        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="contact-icon-btn">
+                            <span class="contact-icon-circle" style="background:${meta.bg}; color:${meta.color};">${meta.icon}</span>
+                            <span>${lbl}</span>
+                        </a>
+                    `;
+                }).join("");
+            }
+
+            const cEl = document.getElementById("displayContactInfoText");
+            const pEl = document.getElementById("displayPartnerInfoText");
+            if (cEl) {
+                cEl.textContent = (taskConfig.contactInfo && taskConfig.contactInfo.trim())
+                    ? taskConfig.contactInfo.trim()
+                    : "Liên hệ trực tiếp qua các kênh mạng xã hội bên dưới để được hỗ trợ nhanh nhất.";
+            }
+            if (pEl) {
+                pEl.textContent = (taskConfig.partnerInfo && taskConfig.partnerInfo.trim())
+                    ? taskConfig.partnerInfo.trim()
+                    : "Mở rộng hợp tác quảng bá, chia sẻ script, APK và xây dựng cộng đồng cùng DuyAh VNX.";
+            }
+        }
+
+        function renderAdminContactsEditor() {
+            const box = document.getElementById("adminContactsListBox");
+            if (!box) return;
+            if (!draftContacts.length) {
+                box.innerHTML = `<div style="color:var(--text-sub); font-size:0.78rem; padding:10px;">Chưa có icon liên hệ nào.</div>`;
+                return;
+            }
+            box.innerHTML = draftContacts.map((item, idx) => {
+                const meta = getContactAppMeta(item.app);
+                const lbl = (item.label && item.label.trim()) ? item.label.trim() : meta.name;
+                return `
+                    <div class="device-row" style="margin-bottom:8px;">
+                        <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+                            <span class="contact-icon-circle" style="background:${meta.bg}; color:${meta.color};">${meta.icon}</span>
+                            <div style="min-width:0;">
+                                <div style="font-weight:800; font-size:0.84rem;">${lbl} <span style="color:var(--text-sub); font-size:0.72rem;">(${meta.name})</span></div>
+                                <div class="mono" style="font-size:0.72rem; color:var(--cyber-cyan); word-break:break-all;">${item.url}</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="removeAdminContactItem(${idx})">Xóa</button>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addAdminContactItem() {
+            const app = document.getElementById("newContactAppSelect").value;
+            const label = document.getElementById("newContactLabelInput").value.trim();
+            let url = document.getElementById("newContactUrlInput").value.trim();
+            if (!url) {
+                showToast("Vui lòng nhập link liên hệ!", "error");
+                return;
+            }
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            draftContacts.push({ app, label, url });
+            document.getElementById("newContactLabelInput").value = "";
+            document.getElementById("newContactUrlInput").value = "";
+            renderAdminContactsEditor();
+            showToast("Đã thêm icon liên hệ (bấm Lưu Liên Hệ & Hợp Tác để áp dụng)!", "info");
+        }
+
+        function removeAdminContactItem(idx) {
+            draftContacts.splice(idx, 1);
+            renderAdminContactsEditor();
+        }
+
+        function saveContactsAndPartnerToFirebase() {
+            if (!isAdminLogged) return;
+            const cInfo = document.getElementById("cfgContactInfoText").value.trim();
+            const pInfo = document.getElementById("cfgPartnerInfoText").value.trim();
+            const finalContacts = draftContacts.slice();
+
+            taskConfig.contacts = finalContacts;
+            taskConfig.contactInfo = cInfo;
+            taskConfig.partnerInfo = pInfo;
+            renderFooterContactsAndPartner();
+
+            Promise.all([
+                db.ref("settings/getkey/contacts").set(finalContacts),
+                db.ref("settings/getkey/contactInfo").set(cInfo),
+                db.ref("settings/getkey/partnerInfo").set(pInfo)
+            ]).then(() => {
+                showToast("Đã lưu thông tin Liên Hệ, Icon & Hợp Tác lên web!", "success", "ĐÃ CẬP NHẬT");
+            }).catch(err => {
+                showToast("Lỗi lưu: " + err.message, "error");
+            });
         }
 
         function playUiClick(freq = 660) {
@@ -2025,7 +2330,6 @@
             el._t = setTimeout(() => { el.style.display = "none"; }, 3400);
         }
 
-        // Format Key: DUYAH-VNX- + 5 kí tự bất kỳ (chữ/số), dùng chung cho cả 2 script Auto Farm & Kaitun
         function generateKeyCode() {
             let suffix = "";
             for (let i = 0; i < 5; i++) {
@@ -2542,9 +2846,13 @@ ${getActiveScriptRunnerLine()}
                     themePrimary: data.themePrimary || "#f953c6",
                     themeAccent: data.themeAccent || "#00f2fe",
                     themeGold: data.themeGold || "#ffbe0b",
-                    scripts: mergedScripts
+                    scripts: mergedScripts,
+                    contacts: Array.isArray(data.contacts) ? data.contacts : DEFAULT_CONTACTS,
+                    contactInfo: data.contactInfo || "",
+                    partnerInfo: data.partnerInfo || ""
                 };
             }
+            renderFooterContactsAndPartner();
             document.getElementById("descWaitSec").textContent = taskConfig.waitSeconds + " giây";
             document.getElementById("chipWaitText").textContent = taskConfig.waitSeconds + "s";
             document.getElementById("metaFreeDuration").textContent = getDurationLabel(taskConfig.freeDuration);
@@ -3064,12 +3372,21 @@ ${getActiveScriptRunnerLine()}
             document.getElementById("adminSubApks").style.display = sub === "apks" ? "block" : "none";
             document.getElementById("adminSubDevices").style.display = sub === "devices" ? "block" : "none";
             document.getElementById("adminSubTasks").style.display = sub === "tasks" ? "block" : "none";
+            document.getElementById("adminSubContacts").style.display = sub === "contacts" ? "block" : "none";
 
             document.getElementById("subBtnKeys").className = sub === "keys" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnScripts").className = sub === "scripts" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnApks").className = sub === "apks" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnDevices").className = sub === "devices" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             document.getElementById("subBtnTasks").className = sub === "tasks" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+            document.getElementById("subBtnContacts").className = sub === "contacts" ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
+
+            if (sub === "contacts") {
+                draftContacts = JSON.parse(JSON.stringify(Array.isArray(taskConfig.contacts) ? taskConfig.contacts : DEFAULT_CONTACTS));
+                document.getElementById("cfgContactInfoText").value = taskConfig.contactInfo || "";
+                document.getElementById("cfgPartnerInfoText").value = taskConfig.partnerInfo || "";
+                renderAdminContactsEditor();
+            }
 
             if (sub === "scripts") {
                 syncScriptFormInputs();
@@ -3517,7 +3834,10 @@ ${getActiveScriptRunnerLine()}
                 themePrimary: themePrimary,
                 themeAccent: themeAccent,
                 themeGold: themeGold,
-                scripts: taskConfig.scripts || DEFAULT_SCRIPTS
+                scripts: taskConfig.scripts || DEFAULT_SCRIPTS,
+                contacts: taskConfig.contacts || DEFAULT_CONTACTS,
+                contactInfo: taskConfig.contactInfo || "",
+                partnerInfo: taskConfig.partnerInfo || ""
             };
 
             Promise.all([
@@ -3666,6 +3986,7 @@ ${getActiveScriptRunnerLine()}
             renderScriptSelectionCards();
             syncActiveScriptBanner();
             renderPublicTaskWall();
+            renderFooterContactsAndPartner();
             if (localStorage.getItem("duyah_admin_auth") === "1") {
                 isAdminLogged = true;
                 const navBtn = document.getElementById("tabBtnAdmin");

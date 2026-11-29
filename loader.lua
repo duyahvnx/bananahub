@@ -1,5 +1,5 @@
 -- ============================================================================
--- DUYAH VNX • MONOCHROME (BLACK & WHITE) + LOADING BAR + FULL BUGFIX
+-- DUYAH VNX • MONOCHROME (BLACK & WHITE) + LOADING BAR + CLEAN ICON FIX
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -263,9 +263,10 @@ local okBoot, bootErr = pcall(function()
 		local hookedText = setmetatable({}, { __mode = "k" })
 		local hookedImages = setmetatable({}, { __mode = "k" })
 		local hubScreenGuis = setmetatable({}, { __mode = "k" })
-		local knownLogoAssetIds = {}
+		local matchedLogoIds = {}
 
-		local function isSmallLogoIcon(imgObj)
+		local function isBrandHeaderLogo(imgObj)
+			if not imgObj:IsA("ImageLabel") then return false end
 			local cur = tostring(imgObj.Image or "")
 			if cur == "" or cur == customAssetUri then return false end
 			if string.find(cur, "^rbxasset://") or string.find(cur, "^rbxthumb://") then
@@ -275,29 +276,43 @@ local okBoot, bootErr = pcall(function()
 				return false
 			end
 
+			local lowerName = tostring(imgObj.Name or ""):lower()
+			local isNamedLogo = string.find(lowerName, "logo", 1, true)
+				or string.find(lowerName, "avatar", 1, true)
+				or string.find(lowerName, "hubicon", 1, true)
+
 			local sz = imgObj.AbsoluteSize
-			if sz.X == 0 and sz.Y == 0 then
-				local ud = imgObj.Size
-				if ud.X.Scale == 0 and ud.Y.Scale == 0 then
-					sz = Vector2.new(ud.X.Offset, ud.Y.Offset)
-				else
-					return false
+			if sz.X < 28 or sz.Y < 28 or sz.X > 64 or sz.Y > 64 then
+				return false
+			end
+			if math.abs(sz.X - sz.Y) > 5 then
+				return false
+			end
+
+			-- Chỉ nhận các ảnh logo nằm ở vùng đầu giao diện hoặc có tên logo/avatar rõ ràng
+			if isNamedLogo then
+				return true
+			end
+
+			local parentGui = imgObj:FindFirstAncestorWhichIsA("ScreenGui")
+			if parentGui then
+				local relY = imgObj.AbsolutePosition.Y - (parentGui.AbsolutePosition and parentGui.AbsolutePosition.Y or 0)
+				if relY >= 0 and relY <= 110 then
+					return true
 				end
 			end
 
-			if sz.X >= 24 and sz.X <= 82 and sz.Y >= 24 and sz.Y <= 82 then
-				return math.abs(sz.X - sz.Y) <= 8
-			end
 			return false
 		end
 
 		local function replaceLogoOnly(imgObj)
 			if not customAssetUri then return end
+			if not imgObj:IsA("ImageLabel") then return end
 			local cur = tostring(imgObj.Image or "")
 			if cur == "" or cur == customAssetUri then return end
 
-			if knownLogoAssetIds[cur] or isSmallLogoIcon(imgObj) then
-				knownLogoAssetIds[cur] = true
+			if matchedLogoIds[cur] or isBrandHeaderLogo(imgObj) then
+				matchedLogoIds[cur] = true
 				imgObj.Image = customAssetUri
 				if not hookedImages[imgObj] then
 					hookedImages[imgObj] = true
@@ -307,14 +322,6 @@ local okBoot, bootErr = pcall(function()
 						end
 					end)
 				end
-			elseif not hookedImages[imgObj] then
-				hookedImages[imgObj] = true
-				imgObj:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-					if tostring(imgObj.Image or "") ~= customAssetUri and isSmallLogoIcon(imgObj) then
-						knownLogoAssetIds[tostring(imgObj.Image or "")] = true
-						imgObj.Image = customAssetUri
-					end
-				end)
 			end
 		end
 
@@ -394,14 +401,14 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		task.spawn(function()
-			local deadline = os.clock() + 15
+			local deadline = os.clock() + 12
 			while os.clock() < deadline do
 				for _, container in ipairs(getExecutorContainers()) do
 					for _, desc in ipairs(container:GetDescendants()) do
 						pcall(patchHubDescendant, desc)
 					end
 				end
-				task.wait(0.4)
+				task.wait(0.5)
 			end
 		end)
 	end
@@ -430,7 +437,6 @@ local okBoot, bootErr = pcall(function()
 		return false, tostring(resp and resp.StatusCode or resp)
 	end
 
-	-- Quy đổi chuẩn ISO UTC (có đuôi Z) sang Unix Timestamp chính xác không bị lệch múi giờ
 	local function parseIsoToTimestamp(isoStr)
 		if type(isoStr) ~= "string" or isoStr == "" then
 			return nil
@@ -739,9 +745,6 @@ local okBoot, bootErr = pcall(function()
 		return Config.TargetHubUrl
 	end
 
-	-- ========================================================================
-	-- THANH LOADING HIỆN ĐẠI (MONOCHROME) KHI NHẬP KEY XONG
-	-- ========================================================================
 	local function showHubLoadingBar(uiParent, logoAssetUri)
 		for _, c in ipairs(getExecutorContainers()) do
 			local oldLoad = c:FindFirstChild("DuyAhLoadingScreenGui")
@@ -781,7 +784,6 @@ local okBoot, bootErr = pcall(function()
 		topLine.BorderSizePixel = 0
 		topLine.Parent = card
 
-		-- Avatar nhỏ góc trái
 		local avatarWrap = Instance.new("Frame")
 		avatarWrap.Size = UDim2.new(0, 38, 0, 38)
 		avatarWrap.Position = UDim2.new(0, 16, 0, 16)
@@ -848,7 +850,6 @@ local okBoot, bootErr = pcall(function()
 		stepLabel.TextTruncate = Enum.TextTruncate.AtEnd
 		stepLabel.Parent = card
 
-		-- Thanh Track nền tối
 		local track = Instance.new("Frame")
 		track.Size = UDim2.new(1, -32, 0, 10)
 		track.Position = UDim2.new(0, 16, 0, 74)
@@ -862,7 +863,6 @@ local okBoot, bootErr = pcall(function()
 		trackStroke.Color = Color3.fromRGB(70, 70, 70)
 		trackStroke.Parent = track
 
-		-- Thanh Fill trắng sáng chạy mượt
 		local fill = Instance.new("Frame")
 		fill.Size = UDim2.new(0, 0, 1, 0)
 		fill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -975,7 +975,6 @@ local okBoot, bootErr = pcall(function()
 				end
 			end)
 
-			-- Đợi giao diện Hub bắt đầu khởi tạo rồi hoàn tất thanh 100% và đóng mượt
 			task.wait(0.65)
 			loaderBar.Close(true)
 		end)

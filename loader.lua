@@ -1,5 +1,5 @@
 -- ============================================================================
--- DUYAH VNX • MONOCHROME (BLACK & WHITE) + SCOPED AVATAR & ENGLISH OVERRIDE
+-- DUYAH VNX • MONOCHROME (BLACK & WHITE) + LOADING BAR + FULL BUGFIX
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -23,6 +23,7 @@ local okBoot, bootErr = pcall(function()
 		SaveFileName = "duyah_firebase_key.json",
 		DeviceIdFile = "duyah_device_id.txt",
 		AutoLoadOnTeleport = true,
+		AutoVerifySavedKeyOnBoot = true,
 		SyncIntervalSeconds = 20,
 		MarkAsUsedOnSuccess = true,
 		EnforceDeviceLimit = true
@@ -59,6 +60,11 @@ local okBoot, bootErr = pcall(function()
 			local _ = CoreGui.Name
 			addContainer(CoreGui)
 		end)
+		local lp = Players.LocalPlayer
+		if lp then
+			local pg = lp:FindFirstChildOfClass("PlayerGui")
+			if pg then addContainer(pg) end
+		end
 		return list
 	end
 
@@ -274,13 +280,13 @@ local okBoot, bootErr = pcall(function()
 				local ud = imgObj.Size
 				if ud.X.Scale == 0 and ud.Y.Scale == 0 then
 					sz = Vector2.new(ud.X.Offset, ud.Y.Offset)
-				elseif imgObj.Parent and imgObj.Parent:IsA("GuiObject") then
-					sz = imgObj.Parent.AbsoluteSize
+				else
+					return false
 				end
 			end
 
-			if sz.X >= 22 and sz.X <= 85 and sz.Y >= 22 and sz.Y <= 85 then
-				return math.abs(sz.X - sz.Y) <= 10
+			if sz.X >= 24 and sz.X <= 82 and sz.Y >= 24 and sz.Y <= 82 then
+				return math.abs(sz.X - sz.Y) <= 8
 			end
 			return false
 		end
@@ -336,7 +342,7 @@ local okBoot, bootErr = pcall(function()
 
 		local function patchHubDescendant(obj)
 			local parentGui = obj:FindFirstAncestorWhichIsA("ScreenGui")
-			if not parentGui or parentGui.Name == "FirebaseKeySystemGui" then
+			if not parentGui or parentGui.Name == "FirebaseKeySystemGui" or parentGui.Name == "DuyAhLoadingScreenGui" then
 				return
 			end
 
@@ -424,6 +430,7 @@ local okBoot, bootErr = pcall(function()
 		return false, tostring(resp and resp.StatusCode or resp)
 	end
 
+	-- Quy đổi chuẩn ISO UTC (có đuôi Z) sang Unix Timestamp chính xác không bị lệch múi giờ
 	local function parseIsoToTimestamp(isoStr)
 		if type(isoStr) ~= "string" or isoStr == "" then
 			return nil
@@ -431,7 +438,7 @@ local okBoot, bootErr = pcall(function()
 		local y, m, d, hh, mm, ss = isoStr:match("^(%d+)%-(%d+)%-(%d+)T(%d+):(%d+):(%d+)")
 		if not y then return nil end
 
-		local ok, ts = pcall(function()
+		local ok, utcTs = pcall(function()
 			return os.time({
 				year = tonumber(y),
 				month = tonumber(m),
@@ -441,7 +448,14 @@ local okBoot, bootErr = pcall(function()
 				sec = tonumber(ss)
 			})
 		end)
-		return ok and ts or nil
+		if not ok or not utcTs then return nil end
+
+		if string.find(isoStr, "Z", 1, true) then
+			local now = os.time()
+			local tzOffset = os.difftime(now, os.time(os.date("!*t", now)))
+			return utcTs + tzOffset
+		end
+		return utcTs
 	end
 
 	local function getOrCreateDeviceId()
@@ -619,7 +633,7 @@ local okBoot, bootErr = pcall(function()
 		local usedByOthers = 0
 
 		for devId, devData in pairs(devicesTable) do
-			if type(devData) == "table" and trimKey(devData.license_key) == keyStr then
+			if type(devData) == "table" and string.upper(trimKey(devData.license_key)) == keyStr then
 				if tostring(devId) ~= currentDevId and tostring(devData.device_id or "") ~= currentDevId then
 					usedByOthers = usedByOthers + 1
 				end
@@ -670,7 +684,7 @@ local okBoot, bootErr = pcall(function()
 			return false, "This key has been BANNED."
 		end
 
-		if matchedData.expires_at ~= nil and matchedData.expires_at ~= "" then
+		if matchedData.expires_at ~= nil and tostring(matchedData.expires_at) ~= "" then
 			local expTs = parseIsoToTimestamp(tostring(matchedData.expires_at))
 			if expTs and os.time() >= expTs then
 				return false, "This key has expired."
@@ -714,11 +728,208 @@ local okBoot, bootErr = pcall(function()
 		end)
 	end
 
-	local function openDuyAhHub(logoAssetUri)
+	local function fetchDynamicTargetHubUrl()
+		local okUrl, rawUrl = safeHttpGetNoCache(Config.FirebaseBaseUrl .. "/settings/hub_url.json")
+		if okUrl and type(rawUrl) == "string" then
+			local cleaned = trimKey(rawUrl):gsub('^"', ''):gsub('"$', '')
+			if string.find(cleaned, "^https?://") then
+				return cleaned
+			end
+		end
+		return Config.TargetHubUrl
+	end
+
+	-- ========================================================================
+	-- THANH LOADING HIỆN ĐẠI (MONOCHROME) KHI NHẬP KEY XONG
+	-- ========================================================================
+	local function showHubLoadingBar(uiParent, logoAssetUri)
+		for _, c in ipairs(getExecutorContainers()) do
+			local oldLoad = c:FindFirstChild("DuyAhLoadingScreenGui")
+			if oldLoad then oldLoad:Destroy() end
+		end
+
+		local loadGui = Instance.new("ScreenGui")
+		loadGui.Name = "DuyAhLoadingScreenGui"
+		loadGui.ResetOnSpawn = false
+		loadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		loadGui.DisplayOrder = 999999
+		loadGui.Parent = uiParent
+
+		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		local boxW = isMobile and 310 or 370
+		local boxH = 148
+
+		local card = Instance.new("Frame")
+		card.Name = "LoadingCard"
+		card.Size = UDim2.new(0, boxW, 0, boxH)
+		card.Position = UDim2.new(0.5, -math.floor(boxW / 2), 0.5, -math.floor(boxH / 2))
+		card.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+		card.BackgroundTransparency = 0.03
+		card.BorderSizePixel = 0
+		card.Parent = loadGui
+
+		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 14)
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Thickness = 1.6
+		stroke.Color = Color3.fromRGB(235, 235, 235)
+		stroke.Parent = card
+
+		local topLine = Instance.new("Frame")
+		topLine.Size = UDim2.new(1, 0, 0, 2)
+		topLine.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		topLine.BorderSizePixel = 0
+		topLine.Parent = card
+
+		-- Avatar nhỏ góc trái
+		local avatarWrap = Instance.new("Frame")
+		avatarWrap.Size = UDim2.new(0, 38, 0, 38)
+		avatarWrap.Position = UDim2.new(0, 16, 0, 16)
+		avatarWrap.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+		avatarWrap.BorderSizePixel = 0
+		avatarWrap.Parent = card
+		Instance.new("UICorner", avatarWrap).CornerRadius = UDim.new(1, 0)
+
+		local avStroke = Instance.new("UIStroke")
+		avStroke.Thickness = 1.4
+		avStroke.Color = Color3.fromRGB(255, 255, 255)
+		avStroke.Parent = avatarWrap
+
+		if logoAssetUri then
+			local img = Instance.new("ImageLabel")
+			img.Size = UDim2.new(1, -4, 1, -4)
+			img.Position = UDim2.new(0, 2, 0, 2)
+			img.BackgroundTransparency = 1
+			img.Image = logoAssetUri
+			img.Parent = avatarWrap
+			Instance.new("UICorner", img).CornerRadius = UDim.new(1, 0)
+		else
+			local txt = Instance.new("TextLabel")
+			txt.Size = UDim2.new(1, 0, 1, 0)
+			txt.BackgroundTransparency = 1
+			txt.Text = "D"
+			txt.TextColor3 = Color3.fromRGB(255, 255, 255)
+			applySafeFont(txt, "BuilderSans", Enum.Font.SourceSansBold)
+			txt.TextSize = 18
+			txt.Parent = avatarWrap
+		end
+
+		local title = Instance.new("TextLabel")
+		title.Size = UDim2.new(1, -110, 0, 22)
+		title.Position = UDim2.new(0, 64, 0, 15)
+		title.BackgroundTransparency = 1
+		title.Text = Config.BrandName
+		title.TextColor3 = Color3.fromRGB(255, 255, 255)
+		applySafeFont(title, "BuilderSans", Enum.Font.SourceSansBold)
+		title.TextSize = 17
+		title.TextXAlignment = Enum.TextXAlignment.Left
+		title.Parent = card
+
+		local pctLabel = Instance.new("TextLabel")
+		pctLabel.Size = UDim2.new(0, 54, 0, 22)
+		pctLabel.Position = UDim2.new(1, -70, 0, 15)
+		pctLabel.BackgroundTransparency = 1
+		pctLabel.Text = "0%"
+		pctLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+		applySafeFont(pctLabel, "BuilderSans", Enum.Font.SourceSansBold)
+		pctLabel.TextSize = 15
+		pctLabel.TextXAlignment = Enum.TextXAlignment.Right
+		pctLabel.Parent = card
+
+		local stepLabel = Instance.new("TextLabel")
+		stepLabel.Size = UDim2.new(1, -76, 0, 18)
+		stepLabel.Position = UDim2.new(0, 64, 0, 36)
+		stepLabel.BackgroundTransparency = 1
+		stepLabel.Text = "Initializing core environment..."
+		stepLabel.TextColor3 = Color3.fromRGB(170, 170, 170)
+		applySafeFont(stepLabel, "RobotoMedium", Enum.Font.SourceSans)
+		stepLabel.TextSize = 12
+		stepLabel.TextXAlignment = Enum.TextXAlignment.Left
+		stepLabel.TextTruncate = Enum.TextTruncate.AtEnd
+		stepLabel.Parent = card
+
+		-- Thanh Track nền tối
+		local track = Instance.new("Frame")
+		track.Size = UDim2.new(1, -32, 0, 10)
+		track.Position = UDim2.new(0, 16, 0, 74)
+		track.BackgroundColor3 = Color3.fromRGB(26, 26, 26)
+		track.BorderSizePixel = 0
+		track.Parent = card
+		Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
+
+		local trackStroke = Instance.new("UIStroke")
+		trackStroke.Thickness = 1
+		trackStroke.Color = Color3.fromRGB(70, 70, 70)
+		trackStroke.Parent = track
+
+		-- Thanh Fill trắng sáng chạy mượt
+		local fill = Instance.new("Frame")
+		fill.Size = UDim2.new(0, 0, 1, 0)
+		fill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		fill.BorderSizePixel = 0
+		fill.Parent = track
+		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+
+		local grad = Instance.new("UIGradient")
+		grad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(190, 190, 190)),
+			ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 255, 255)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(220, 220, 220))
+		})
+		grad.Parent = fill
+
+		local footHint = Instance.new("TextLabel")
+		footHint.Size = UDim2.new(1, -32, 0, 18)
+		footHint.Position = UDim2.new(0, 16, 1, -28)
+		footHint.BackgroundTransparency = 1
+		footHint.Text = "Monochrome Theme • English Override Ready"
+		footHint.TextColor3 = Color3.fromRGB(120, 120, 120)
+		applySafeFont(footHint, "RobotoMedium", Enum.Font.SourceSans)
+		footHint.TextSize = 11
+		footHint.Parent = card
+
+		local currentPct = 0
+		local function setProgress(pct, msg)
+			pct = math.clamp(math.floor(pct), 0, 100)
+			currentPct = pct
+			pctLabel.Text = tostring(pct) .. "%"
+			if msg then
+				stepLabel.Text = msg
+			end
+			TweenService:Create(fill, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Size = UDim2.new(pct / 100, 0, 1, 0)
+			}):Play()
+		end
+
+		local function closeLoading(isSuccess)
+			if isSuccess then
+				setProgress(100, "Loaded! Opening " .. Config.BrandName .. "...")
+				task.wait(0.45)
+			end
+			TweenService:Create(card, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				BackgroundTransparency = 1
+			}):Play()
+			task.wait(0.24)
+			if loadGui and loadGui.Parent then
+				loadGui:Destroy()
+			end
+		end
+
+		return {
+			SetProgress = setProgress,
+			GetProgress = function() return currentPct end,
+			Close = closeLoading
+		}
+	end
+
+	local function openDuyAhHub(uiParent, logoAssetUri)
 		if _ENV.DuyAhHubLoaded then return end
 		_ENV.DuyAhHubLoaded = true
 
 		task.spawn(function()
+			local loaderBar = showHubLoadingBar(uiParent, logoAssetUri)
+			loaderBar.SetProgress(15, "Setting English language & monochrome theme...")
+
 			_ENV.Language = "English"
 			_ENV.Lang = "English"
 			_ENV.language = "English"
@@ -727,16 +938,28 @@ local okBoot, bootErr = pcall(function()
 				_G.Lang = "English"
 			end
 
-			local okGet, source = safeHttpGetNoCache(Config.TargetHubUrl)
+			task.wait(0.15)
+			loaderBar.SetProgress(35, "Fetching latest Hub endpoint from server...")
+			local hubUrl = fetchDynamicTargetHubUrl()
+
+			loaderBar.SetProgress(55, "Downloading script modules...")
+			local okGet, source = safeHttpGetNoCache(hubUrl)
 			if not okGet then
 				_ENV.DuyAhHubLoaded = false
+				loaderBar.SetProgress(0, "Failed: " .. tostring(source))
+				task.wait(1.5)
+				loaderBar.Close(false)
 				warn("[" .. Config.BrandName .. "] Failed to fetch script:", source)
 				return
 			end
 
+			loaderBar.SetProgress(78, "Compiling script & hooking UI...")
 			local fn, syntaxErr = loadstring(source)
 			if type(fn) ~= "function" then
 				_ENV.DuyAhHubLoaded = false
+				loaderBar.SetProgress(0, "Compile error!")
+				task.wait(1.5)
+				loaderBar.Close(false)
 				warn("[" .. Config.BrandName .. "] Syntax error:", syntaxErr)
 				return
 			end
@@ -744,10 +967,17 @@ local okBoot, bootErr = pcall(function()
 			local preGuis = snapshotExecutorGuis()
 			applyBrandAndMonochromeTheme(logoAssetUri, preGuis)
 
-			local okRun, runErr = pcall(fn)
-			if not okRun then
-				warn("[" .. Config.BrandName .. "] Runtime warning:", runErr)
-			end
+			loaderBar.SetProgress(92, "Launching " .. Config.BrandName .. " interface...")
+			task.spawn(function()
+				local okRun, runErr = pcall(fn)
+				if not okRun then
+					warn("[" .. Config.BrandName .. "] Runtime warning:", runErr)
+				end
+			end)
+
+			-- Đợi giao diện Hub bắt đầu khởi tạo rồi hoàn tất thanh 100% và đóng mượt
+			task.wait(0.65)
+			loaderBar.Close(true)
 		end)
 	end
 
@@ -770,12 +1000,6 @@ local okBoot, bootErr = pcall(function()
 		for _, c in ipairs(getExecutorContainers()) do
 			local oldGui = c:FindFirstChild("FirebaseKeySystemGui")
 			if oldGui then oldGui:Destroy() end
-		end
-		local lp = Players.LocalPlayer
-		local pg = lp and lp:FindFirstChildOfClass("PlayerGui")
-		if pg then
-			local oldPg = pg:FindFirstChild("FirebaseKeySystemGui")
-			if oldPg then oldPg:Destroy() end
 		end
 	end
 
@@ -1041,12 +1265,12 @@ local okBoot, bootErr = pcall(function()
 		end)
 
 		local busy = false
-		verifyBtn.MouseButton1Click:Connect(function()
+		local function runVerifyAndLaunch(rawKey)
 			if busy then return end
 			busy = true
 			verifyBtn.Text = "SYNCING..."
 
-			local cleaned = string.upper(trimKey(keyBox.Text))
+			local cleaned = string.upper(trimKey(rawKey))
 			local isValid, msg = verifyKeyFromFirebase(cleaned, true)
 			if not isValid then
 				clearSavedKey()
@@ -1062,12 +1286,23 @@ local okBoot, bootErr = pcall(function()
 			setupAutoLoadOnTeleport()
 			startBackgroundKeySync(uiParent, cleaned, logoAssetUri)
 
-			setStatus("Verified! Launching " .. Config.BrandName .. "...", "success")
+			setStatus("Verified! Preparing " .. Config.BrandName .. "...", "success")
 			task.wait(0.2)
 
 			screenGui:Destroy()
-			openDuyAhHub(logoAssetUri)
+			openDuyAhHub(uiParent, logoAssetUri)
+		end
+
+		verifyBtn.MouseButton1Click:Connect(function()
+			runVerifyAndLaunch(keyBox.Text)
 		end)
+
+		if Config.AutoVerifySavedKeyOnBoot and prefillKey and trimKey(prefillKey) ~= "" and not isErrorState then
+			task.spawn(function()
+				setStatus("Auto-verifying saved key...", "info")
+				runVerifyAndLaunch(prefillKey)
+			end)
+		end
 	end
 
 	-- Main startup
@@ -1081,7 +1316,7 @@ local okBoot, bootErr = pcall(function()
 		local logoAssetUri = resolveCustomLogoAsset()
 		local savedKey = loadKeyFromDevice()
 		if savedKey then
-			createKeyUI(uiParent, "Saved key ready. Click Launch Script to verify!", savedKey, logoAssetUri, false)
+			createKeyUI(uiParent, "Checking saved key...", savedKey, logoAssetUri, false)
 		else
 			createKeyUI(uiParent, "Click GET KEY, finish tasks, and paste key.", "", logoAssetUri, false)
 		end

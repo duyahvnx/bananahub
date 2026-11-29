@@ -1,5 +1,5 @@
-full_clean_loader = r'''-- ============================================================================
--- DUYAH VNX • MONOCHROME (ĐEN & TRẮNG) + TIẾNG VIỆT ZIN + LOADING BAR + FIX
+-- ============================================================================
+-- DUYAH VNX • MONOCHROME (BLACK & WHITE) + SCOPED AVATAR & ENGLISH OVERRIDE
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -12,7 +12,7 @@ local okBoot, bootErr = pcall(function()
 
 	local Config = {
 		BrandName = "DuyAh VNX",
-		BrandSub = "MONOCHROME • HỆ THỐNG BẢN QUYỀN",
+		BrandSub = "MONOCHROME • LICENSE SYSTEM",
 		CustomLogoUrl = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg",
 
 		GetKeyWebUrl = "https://duyahvnx.github.io/bananahub/",
@@ -33,10 +33,10 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function applySafeFont(guiObj, primaryName, fallbackEnum)
-		pcall(function()
+		local ok = pcall(function()
 			guiObj.Font = Enum.Font[primaryName]
 		end)
-		if not guiObj.Font then
+		if not ok then
 			guiObj.Font = fallbackEnum or Enum.Font.SourceSansBold
 		end
 	end
@@ -59,11 +59,6 @@ local okBoot, bootErr = pcall(function()
 			local _ = CoreGui.Name
 			addContainer(CoreGui)
 		end)
-		local lp = Players.LocalPlayer
-		if lp then
-			local pg = lp:FindFirstChildOfClass("PlayerGui")
-			if pg then addContainer(pg) end
-		end
 		return list
 	end
 
@@ -80,7 +75,7 @@ local okBoot, bootErr = pcall(function()
 
 	local function safeHttpGetNoCache(baseUrl)
 		if type(baseUrl) ~= "string" or baseUrl == "" then
-			return false, "URL trống."
+			return false, "Empty URL."
 		end
 
 		local sep = string.find(baseUrl, "?", 1, true) and "&" or "?"
@@ -109,7 +104,7 @@ local okBoot, bootErr = pcall(function()
 		if okGet and type(res) == "string" and #res > 0 then
 			return true, res
 		end
-		return false, tostring(res or "Không tải được dữ liệu.")
+		return false, tostring(res or "HttpGet failed")
 	end
 
 	local function resolveCustomLogoAsset()
@@ -165,11 +160,69 @@ local okBoot, bootErr = pcall(function()
 		return nil
 	end
 
-	local function brandTextOnly(rawText)
+	local ViToEnPairs = {
+		{ "Lần xuất hiện tiếp theo của Fist of Darkness hoặc God's Chalice", "Next spawn of Fist of Darkness or God's Chalice" },
+		{ "Lần xuất hiện tiếp theo của", "Next spawn of" },
+		{ "Trái, đột kích và hầm ngục", "Fruit, Raid & Dungeon" },
+		{ "Dịch chuyển đến Biển 1", "Teleport to Sea 1" },
+		{ "Dịch chuyển đến Biển 2", "Teleport to Sea 2" },
+		{ "Dịch chuyển đến Biển 3", "Teleport to Sea 3" },
+		{ "Trạng thái và máy chủ", "Status & Server" },
+		{ "Chọn và giữ kỹ năng", "Select & Hold Skills" },
+		{ "Các kiểu cày khác", "Other Farm Modes" },
+		{ "Cửa hàng tổng hợp", "General Shop" },
+		{ "Đổi tộc ngẫu nhiên", "Random Race Reroll" },
+		{ "Mua Dual Flintlock", "Buy Dual Flintlock" },
+		{ "Thời gian máy chủ", "Server Time" },
+		{ "Thời gian chơi", "Play Time" },
+		{ "Cài đặt cày", "Farm Settings" },
+		{ "Cày kết hợp", "Combo Farm" },
+		{ "Sự kiện biển", "Sea Events" },
+		{ "Bắt đầu cày", "Start Farm" },
+		{ "Đảo Ảo Ảnh", "Mirage Island" },
+		{ "Trái ác quỷ", "Devil Fruit" },
+		{ "Chọn vũ khí", "Select Weapon" },
+		{ "Đánh quái gần", "Kill Aura / Farm Nearby" },
+		{ "Tự động cày", "Auto Farm" },
+		{ "Cửa hàng", "Shop" },
+		{ "Nhân vật", "Player" },
+		{ "Trạng thái", "Status" },
+		{ "Săn Elite", "Elite Hunter" },
+		{ "Mắt Tyrant", "Tyrant Eyes" },
+		{ "Đổi mã", "Redeem Codes" },
+		{ "Cài đặt", "Settings" },
+		{ "Đột kích", "Raid" },
+		{ "Hầm ngục", "Dungeon" },
+		{ "Dịch chuyển", "Teleport" },
+		{ "Tự động", "Auto" },
+		{ "Vũ khí", "Weapon" },
+		{ "Kỹ năng", "Skill" },
+		{ "Cấp độ", "Level" },
+		{ "Máy chủ", "Server" },
+		{ "Cày", "Farm" },
+		{ "Mua", "Buy" },
+		{ "giờ", "h" },
+		{ "phút", "m" },
+		{ "giây", "s" }
+	}
+
+	local function escapePattern(s)
+		return s:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1")
+	end
+
+	local function translateAndBrandText(rawText)
 		local txt = tostring(rawText or "")
 		if txt == "" then return txt end
+
 		txt = txt:gsub("[Bb]anana%s*[Cc]at%s*[Hh]ub", Config.BrandName)
 		txt = txt:gsub("[Bb]anana%s*[Hh]ub", Config.BrandName)
+
+		for _, pair in ipairs(ViToEnPairs) do
+			if string.find(txt, pair[1], 1, true) then
+				txt = txt:gsub(escapePattern(pair[1]), pair[2])
+			end
+		end
+
 		return txt
 	end
 
@@ -207,7 +260,6 @@ local okBoot, bootErr = pcall(function()
 		local knownLogoAssetIds = {}
 
 		local function isSmallLogoIcon(imgObj)
-			if not imgObj:IsA("ImageLabel") then return false end
 			local cur = tostring(imgObj.Image or "")
 			if cur == "" or cur == customAssetUri then return false end
 			if string.find(cur, "^rbxasset://") or string.find(cur, "^rbxthumb://") then
@@ -218,15 +270,23 @@ local okBoot, bootErr = pcall(function()
 			end
 
 			local sz = imgObj.AbsoluteSize
-			if sz.X >= 26 and sz.X <= 64 and sz.Y >= 26 and sz.Y <= 64 then
-				return math.abs(sz.X - sz.Y) <= 6
+			if sz.X == 0 and sz.Y == 0 then
+				local ud = imgObj.Size
+				if ud.X.Scale == 0 and ud.Y.Scale == 0 then
+					sz = Vector2.new(ud.X.Offset, ud.Y.Offset)
+				elseif imgObj.Parent and imgObj.Parent:IsA("GuiObject") then
+					sz = imgObj.Parent.AbsoluteSize
+				end
+			end
+
+			if sz.X >= 22 and sz.X <= 85 and sz.Y >= 22 and sz.Y <= 85 then
+				return math.abs(sz.X - sz.Y) <= 10
 			end
 			return false
 		end
 
 		local function replaceLogoOnly(imgObj)
 			if not customAssetUri then return end
-			if not imgObj:IsA("ImageLabel") then return end
 			local cur = tostring(imgObj.Image or "")
 			if cur == "" or cur == customAssetUri then return end
 
@@ -241,6 +301,14 @@ local okBoot, bootErr = pcall(function()
 						end
 					end)
 				end
+			elseif not hookedImages[imgObj] then
+				hookedImages[imgObj] = true
+				imgObj:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+					if tostring(imgObj.Image or "") ~= customAssetUri and isSmallLogoIcon(imgObj) then
+						knownLogoAssetIds[tostring(imgObj.Image or "")] = true
+						imgObj.Image = customAssetUri
+					end
+				end)
 			end
 		end
 
@@ -268,7 +336,7 @@ local okBoot, bootErr = pcall(function()
 
 		local function patchHubDescendant(obj)
 			local parentGui = obj:FindFirstAncestorWhichIsA("ScreenGui")
-			if not parentGui or parentGui.Name == "FirebaseKeySystemGui" or parentGui.Name == "DuyAhLoadingScreenGui" then
+			if not parentGui or parentGui.Name == "FirebaseKeySystemGui" then
 				return
 			end
 
@@ -280,14 +348,14 @@ local okBoot, bootErr = pcall(function()
 				return
 			end
 
-			if obj:IsA("ImageLabel") then
+			if obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
 				replaceLogoOnly(obj)
 				return
 			end
 
 			if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
 				local currentText = tostring(obj.Text or "")
-				local updated = brandTextOnly(currentText)
+				local updated = translateAndBrandText(currentText)
 				if updated ~= currentText then
 					obj.Text = updated
 				end
@@ -296,7 +364,7 @@ local okBoot, bootErr = pcall(function()
 					hookedText[obj] = true
 					obj:GetPropertyChangedSignal("Text"):Connect(function()
 						local t = tostring(obj.Text or "")
-						local nextText = brandTextOnly(t)
+						local nextText = translateAndBrandText(t)
 						if nextText ~= t then
 							obj.Text = nextText
 						end
@@ -320,14 +388,14 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		task.spawn(function()
-			local deadline = os.clock() + 10
+			local deadline = os.clock() + 15
 			while os.clock() < deadline do
 				for _, container in ipairs(getExecutorContainers()) do
 					for _, desc in ipairs(container:GetDescendants()) do
 						pcall(patchHubDescendant, desc)
 					end
 				end
-				task.wait(0.6)
+				task.wait(0.4)
 			end
 		end)
 	end
@@ -335,7 +403,7 @@ local okBoot, bootErr = pcall(function()
 	local function sendFirebaseJson(method, path, bodyTable)
 		local reqFn = getHttpRequestFn()
 		if type(reqFn) ~= "function" then
-			return false, "Executor không hỗ trợ HTTP Request."
+			return false, "Executor does not support HTTP requests."
 		end
 
 		local url = Config.FirebaseBaseUrl .. path
@@ -363,7 +431,7 @@ local okBoot, bootErr = pcall(function()
 		local y, m, d, hh, mm, ss = isoStr:match("^(%d+)%-(%d+)%-(%d+)T(%d+):(%d+):(%d+)")
 		if not y then return nil end
 
-		local ok, utcTs = pcall(function()
+		local ok, ts = pcall(function()
 			return os.time({
 				year = tonumber(y),
 				month = tonumber(m),
@@ -373,14 +441,7 @@ local okBoot, bootErr = pcall(function()
 				sec = tonumber(ss)
 			})
 		end)
-		if not ok or not utcTs then return nil end
-
-		if string.find(isoStr, "Z", 1, true) then
-			local now = os.time()
-			local tzOffset = os.difftime(now, os.time(os.date("!*t", now)))
-			return utcTs + tzOffset
-		end
-		return utcTs
+		return ok and ts or nil
 	end
 
 	local function getOrCreateDeviceId()
@@ -527,7 +588,7 @@ local okBoot, bootErr = pcall(function()
 				user_agent = "RobloxClient/" .. devInfo.platform,
 				platform = devInfo.platform,
 				screen = devInfo.screen,
-				language = "vi-VN",
+				language = "en-US",
 				last_active = isoNow,
 				created_at = isoNow,
 				user = userDisplay,
@@ -558,7 +619,7 @@ local okBoot, bootErr = pcall(function()
 		local usedByOthers = 0
 
 		for devId, devData in pairs(devicesTable) do
-			if type(devData) == "table" and string.upper(trimKey(devData.license_key)) == keyStr then
+			if type(devData) == "table" and trimKey(devData.license_key) == keyStr then
 				if tostring(devId) ~= currentDevId and tostring(devData.device_id or "") ~= currentDevId then
 					usedByOthers = usedByOthers + 1
 				end
@@ -571,23 +632,23 @@ local okBoot, bootErr = pcall(function()
 	local function verifyKeyFromFirebase(inputKey, isInitialAuth)
 		local cleaned = string.upper(trimKey(inputKey))
 		if cleaned == "" then
-			return false, "Vui lòng nhập mã License Key."
+			return false, "Please enter a license key."
 		end
 
 		local okHttp, rawJson = safeHttpGetNoCache(Config.FirebaseBaseUrl .. "/keys.json")
 		if not okHttp then
-			return false, "Không thể kết nối máy chủ Firebase."
+			return false, "Cannot connect to Firebase server."
 		end
 
 		if trimKey(rawJson) == "null" then
-			return false, "Key không tồn tại hoặc đã bị xóa."
+			return false, "Key not found or removed."
 		end
 
 		local okDec, keysTable = pcall(function()
 			return HttpService:JSONDecode(rawJson)
 		end)
 		if not okDec or type(keysTable) ~= "table" then
-			return false, "Dữ liệu máy chủ không hợp lệ."
+			return false, "Invalid database response."
 		end
 
 		local matchedId = nil
@@ -602,22 +663,22 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		if not matchedData then
-			return false, "Key không tồn tại hoặc đã bị xóa."
+			return false, "Key does not exist or has been deleted."
 		end
 
 		if tostring(matchedData.status or ""):lower() == "banned" then
-			return false, "Key này đã bị khóa (BAN)."
+			return false, "This key has been BANNED."
 		end
 
-		if matchedData.expires_at ~= nil and tostring(matchedData.expires_at) ~= "" then
+		if matchedData.expires_at ~= nil and matchedData.expires_at ~= "" then
 			local expTs = parseIsoToTimestamp(tostring(matchedData.expires_at))
 			if expTs and os.time() >= expTs then
-				return false, "Key này đã hết hạn sử dụng."
+				return false, "This key has expired."
 			end
 		end
 
 		if not checkDeviceQuota(cleaned, matchedData.devices) then
-			return false, "Key đã đạt giới hạn thiết bị (" .. tostring(matchedData.devices) .. " máy)."
+			return false, "Device limit reached (" .. tostring(matchedData.devices) .. " max)."
 		end
 
 		if isInitialAuth and Config.MarkAsUsedOnSuccess and matchedId and tostring(matchedData.status or ""):lower() == "unused" then
@@ -626,7 +687,7 @@ local okBoot, bootErr = pcall(function()
 			end)
 		end
 
-		return true, "Xác thực Key thành công!"
+		return true, "Key verified!"
 	end
 
 	local createKeyUI
@@ -646,190 +707,47 @@ local okBoot, bootErr = pcall(function()
 					clearSavedKey()
 					_ENV.DuyAhHubLoaded = false
 					_ENV.KeySyncLoopStarted = false
-					createKeyUI(uiParent, "Key bị thu hồi: " .. reason, "", logoAssetUri, true)
+					createKeyUI(uiParent, "Key revoked: " .. reason, "", logoAssetUri, true)
 					break
 				end
 			end
 		end)
 	end
 
-	local function fetchDynamicTargetHubUrl()
-		local okUrl, rawUrl = safeHttpGetNoCache(Config.FirebaseBaseUrl .. "/settings/hub_url.json")
-		if okUrl and type(rawUrl) == "string" then
-			local cleaned = trimKey(rawUrl):gsub('^"', ''):gsub('"$', '')
-			if string.find(cleaned, "^https?://") then
-				return cleaned
-			end
-		end
-		return Config.TargetHubUrl
-	end
-
-	local function showHubLoadingBar(uiParent, logoAssetUri)
-		for _, c in ipairs(getExecutorContainers()) do
-			local oldLoad = c:FindFirstChild("DuyAhLoadingScreenGui")
-			if oldLoad then oldLoad:Destroy() end
-		end
-
-		local loadGui = Instance.new("ScreenGui")
-		loadGui.Name = "DuyAhLoadingScreenGui"
-		loadGui.ResetOnSpawn = false
-		loadGui.IgnoreGuiInset = true
-		loadGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		loadGui.DisplayOrder = 500
-		loadGui.Parent = uiParent
-
-		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
-		local boxW = isMobile and 290 or 350
-		local boxH = 122
-
-		local card = Instance.new("Frame")
-		card.Name = "LoadingCard"
-		card.Size = UDim2.new(0, boxW, 0, boxH)
-		card.Position = UDim2.new(0.5, -math.floor(boxW / 2), 0.14, 0)
-		card.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-		card.BackgroundTransparency = 0.05
-		card.BorderSizePixel = 0
-		card.Parent = loadGui
-
-		Instance.new("UICorner", card).CornerRadius = UDim.new(0, 14)
-
-		local stroke = Instance.new("UIStroke")
-		stroke.Thickness = 1.6
-		stroke.Color = Color3.fromRGB(235, 235, 235)
-		stroke.Parent = card
-
-		local title = Instance.new("TextLabel")
-		title.Size = UDim2.new(1, -80, 0, 22)
-		title.Position = UDim2.new(0, 14, 0, 12)
-		title.BackgroundTransparency = 1
-		title.Text = Config.BrandName .. " • Đang Tải Menu"
-		title.TextColor3 = Color3.fromRGB(255, 255, 255)
-		applySafeFont(title, "BuilderSans", Enum.Font.SourceSansBold)
-		title.TextSize = 15
-		title.TextXAlignment = Enum.TextXAlignment.Left
-		title.Parent = card
-
-		local pctLabel = Instance.new("TextLabel")
-		pctLabel.Size = UDim2.new(0, 56, 0, 22)
-		pctLabel.Position = UDim2.new(1, -70, 0, 12)
-		pctLabel.BackgroundTransparency = 1
-		pctLabel.Text = "0%"
-		pctLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-		applySafeFont(pctLabel, "BuilderSans", Enum.Font.SourceSansBold)
-		pctLabel.TextSize = 14
-		pctLabel.TextXAlignment = Enum.TextXAlignment.Right
-		pctLabel.Parent = card
-
-		local stepLabel = Instance.new("TextLabel")
-		stepLabel.Size = UDim2.new(1, -28, 0, 18)
-		stepLabel.Position = UDim2.new(0, 14, 0, 36)
-		stepLabel.BackgroundTransparency = 1
-		stepLabel.Text = "Đang khởi tạo..."
-		stepLabel.TextColor3 = Color3.fromRGB(175, 175, 175)
-		applySafeFont(stepLabel, "RobotoMedium", Enum.Font.SourceSans)
-		stepLabel.TextSize = 12
-		stepLabel.TextXAlignment = Enum.TextXAlignment.Left
-		stepLabel.TextTruncate = Enum.TextTruncate.AtEnd
-		stepLabel.Parent = card
-
-		local track = Instance.new("Frame")
-		track.Size = UDim2.new(1, -28, 0, 10)
-		track.Position = UDim2.new(0, 14, 0, 64)
-		track.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
-		track.BorderSizePixel = 0
-		track.Parent = card
-		Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-
-		local fill = Instance.new("Frame")
-		fill.Size = UDim2.new(0, 0, 1, 0)
-		fill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-		fill.BorderSizePixel = 0
-		fill.Parent = track
-		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
-
-		local footHint = Instance.new("TextLabel")
-		footHint.Size = UDim2.new(1, -28, 0, 18)
-		footHint.Position = UDim2.new(0, 14, 1, -26)
-		footHint.BackgroundTransparency = 1
-		footHint.Text = "Tiếng Việt Zin • Monochrome Theme"
-		footHint.TextColor3 = Color3.fromRGB(125, 125, 125)
-		applySafeFont(footHint, "RobotoMedium", Enum.Font.SourceSans)
-		footHint.TextSize = 11
-		footHint.TextXAlignment = Enum.TextXAlignment.Left
-		footHint.Parent = card
-
-		local function setProgress(pct, msg)
-			pct = math.clamp(math.floor(pct), 0, 100)
-			pctLabel.Text = tostring(pct) .. "%"
-			if msg then
-				stepLabel.Text = msg
-			end
-			TweenService:Create(fill, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-				Size = UDim2.new(pct / 100, 0, 1, 0)
-			}):Play()
-		end
-
-		local function closeLoading(isSuccess)
-			if isSuccess then
-				setProgress(100, "Hoàn tất! Đang mở " .. Config.BrandName .. "...")
-				task.wait(0.35)
-			end
-			if loadGui and loadGui.Parent then
-				loadGui:Destroy()
-			end
-		end
-
-		return {
-			SetProgress = setProgress,
-			Close = closeLoading
-		}
-	end
-
-	local function openDuyAhHub(uiParent, logoAssetUri)
+	local function openDuyAhHub(logoAssetUri)
 		if _ENV.DuyAhHubLoaded then return end
 		_ENV.DuyAhHubLoaded = true
 
 		task.spawn(function()
-			local loaderBar = showHubLoadingBar(uiParent, logoAssetUri)
-			loaderBar.SetProgress(20, "Đang đồng bộ giao diện Monochrome...")
+			_ENV.Language = "English"
+			_ENV.Lang = "English"
+			_ENV.language = "English"
+			if _G then
+				_G.Language = "English"
+				_G.Lang = "English"
+			end
 
-			local hubUrl = fetchDynamicTargetHubUrl()
-			loaderBar.SetProgress(48, "Đang tải mã nguồn Hub...")
-
-			local okGet, source = safeHttpGetNoCache(hubUrl)
+			local okGet, source = safeHttpGetNoCache(Config.TargetHubUrl)
 			if not okGet then
 				_ENV.DuyAhHubLoaded = false
-				loaderBar.SetProgress(0, "Lỗi tải script: " .. tostring(source))
-				task.wait(1.2)
-				loaderBar.Close(false)
-				warn("[" .. Config.BrandName .. "] Lỗi tải script:", source)
+				warn("[" .. Config.BrandName .. "] Failed to fetch script:", source)
 				return
 			end
 
-			loaderBar.SetProgress(76, "Đang biên dịch & mở menu...")
 			local fn, syntaxErr = loadstring(source)
 			if type(fn) ~= "function" then
 				_ENV.DuyAhHubLoaded = false
-				loaderBar.SetProgress(0, "Lỗi biên dịch script!")
-				task.wait(1.2)
-				loaderBar.Close(false)
-				warn("[" .. Config.BrandName .. "] Lỗi biên dịch:", syntaxErr)
+				warn("[" .. Config.BrandName .. "] Syntax error:", syntaxErr)
 				return
 			end
 
 			local preGuis = snapshotExecutorGuis()
 			applyBrandAndMonochromeTheme(logoAssetUri, preGuis)
 
-			loaderBar.SetProgress(92, "Đang khởi chạy " .. Config.BrandName .. "...")
-			task.spawn(function()
-				local okRun, runErr = pcall(fn)
-				if not okRun then
-					warn("[" .. Config.BrandName .. "] Cảnh báo chạy script:", runErr)
-				end
-			end)
-
-			task.wait(0.55)
-			loaderBar.Close(true)
+			local okRun, runErr = pcall(fn)
+			if not okRun then
+				warn("[" .. Config.BrandName .. "] Runtime warning:", runErr)
+			end
 		end)
 	end
 
@@ -853,6 +771,12 @@ local okBoot, bootErr = pcall(function()
 			local oldGui = c:FindFirstChild("FirebaseKeySystemGui")
 			if oldGui then oldGui:Destroy() end
 		end
+		local lp = Players.LocalPlayer
+		local pg = lp and lp:FindFirstChildOfClass("PlayerGui")
+		if pg then
+			local oldPg = pg:FindFirstChild("FirebaseKeySystemGui")
+			if oldPg then oldPg:Destroy() end
+		end
 	end
 
 	createKeyUI = function(uiParent, initialStatus, prefillKey, logoAssetUri, isErrorState)
@@ -862,7 +786,7 @@ local okBoot, bootErr = pcall(function()
 		screenGui.Name = "FirebaseKeySystemGui"
 		screenGui.ResetOnSpawn = false
 		screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		screenGui.DisplayOrder = 1000
+		screenGui.DisplayOrder = 999999
 		screenGui.Parent = uiParent
 
 		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
@@ -991,7 +915,7 @@ local okBoot, bootErr = pcall(function()
 		statusLabel.TextSize = 12
 		statusLabel.TextXAlignment = Enum.TextXAlignment.Left
 		statusLabel.TextTruncate = Enum.TextTruncate.AtEnd
-		statusLabel.Text = initialStatus or "Hoàn thành nhiệm vụ trên web để lấy Key."
+		statusLabel.Text = initialStatus or "Complete tasks on website to get your key."
 		statusLabel.Parent = statusBanner
 
 		local function setStatus(text, stateType)
@@ -1049,14 +973,14 @@ local okBoot, bootErr = pcall(function()
 		clearInputBtn.TextColor3 = Color3.fromRGB(235, 235, 235)
 		applySafeFont(clearInputBtn, "BuilderSans", Enum.Font.SourceSansBold)
 		clearInputBtn.TextSize = 11
-		clearInputBtn.Text = "XÓA"
+		clearInputBtn.Text = "CLEAR"
 		clearInputBtn.Parent = inputWrap
 		Instance.new("UICorner", clearInputBtn).CornerRadius = UDim.new(0, 6)
 
 		clearInputBtn.MouseButton1Click:Connect(function()
 			keyBox.Text = ""
 			clearSavedKey()
-			setStatus("Đã xóa Key đã lưu. Hãy dán Key mới.", "info")
+			setStatus("Cleared saved key. Paste a new key.", "info")
 		end)
 
 		local btnRow = Instance.new("Frame")
@@ -1072,7 +996,7 @@ local okBoot, bootErr = pcall(function()
 		getKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 		applySafeFont(getKeyBtn, "BuilderSans", Enum.Font.SourceSansBold)
 		getKeyBtn.TextSize = 13
-		getKeyBtn.Text = "LẤY KEY"
+		getKeyBtn.Text = "GET KEY"
 		getKeyBtn.Parent = btnRow
 		Instance.new("UICorner", getKeyBtn).CornerRadius = UDim.new(0, 10)
 
@@ -1088,7 +1012,7 @@ local okBoot, bootErr = pcall(function()
 		verifyBtn.TextColor3 = Color3.fromRGB(10, 10, 10)
 		applySafeFont(verifyBtn, "BuilderSans", Enum.Font.SourceSansBold)
 		verifyBtn.TextSize = 13
-		verifyBtn.Text = "MỞ SCRIPT"
+		verifyBtn.Text = "LAUNCH SCRIPT"
 		verifyBtn.Parent = btnRow
 		Instance.new("UICorner", verifyBtn).CornerRadius = UDim.new(0, 10)
 
@@ -1099,7 +1023,7 @@ local okBoot, bootErr = pcall(function()
 		footerLabel.TextColor3 = Color3.fromRGB(130, 130, 130)
 		applySafeFont(footerLabel, "RobotoMedium", Enum.Font.SourceSans)
 		footerLabel.TextSize = 11
-		footerLabel.Text = "Thiết bị: " .. getOrCreateDeviceId() .. "  •  Đồng bộ Realtime"
+		footerLabel.Text = "Device ID: " .. getOrCreateDeviceId() .. "  •  Realtime Sync"
 		footerLabel.Parent = mainFrame
 
 		mainFrame.BackgroundTransparency = 1
@@ -1110,9 +1034,9 @@ local okBoot, bootErr = pcall(function()
 		getKeyBtn.MouseButton1Click:Connect(function()
 			if type(setclipboard) == "function" then
 				pcall(setclipboard, Config.GetKeyWebUrl)
-				setStatus("Đã copy link lấy Key! Mở trình duyệt làm nhiệm vụ.", "info")
+				setStatus("Copied Get-Key link! Open browser & finish tasks.", "info")
 			else
-				setStatus("Link: " .. Config.GetKeyWebUrl, "info")
+				setStatus("Visit: " .. Config.GetKeyWebUrl, "info")
 			end
 		end)
 
@@ -1120,7 +1044,7 @@ local okBoot, bootErr = pcall(function()
 		verifyBtn.MouseButton1Click:Connect(function()
 			if busy then return end
 			busy = true
-			verifyBtn.Text = "ĐANG KIỂM TRA..."
+			verifyBtn.Text = "SYNCING..."
 
 			local cleaned = string.upper(trimKey(keyBox.Text))
 			local isValid, msg = verifyKeyFromFirebase(cleaned, true)
@@ -1128,7 +1052,7 @@ local okBoot, bootErr = pcall(function()
 				clearSavedKey()
 				keyBox.Text = ""
 				setStatus(msg, "error")
-				verifyBtn.Text = "MỞ SCRIPT"
+				verifyBtn.Text = "LAUNCH SCRIPT"
 				busy = false
 				return
 			end
@@ -1138,37 +1062,32 @@ local okBoot, bootErr = pcall(function()
 			setupAutoLoadOnTeleport()
 			startBackgroundKeySync(uiParent, cleaned, logoAssetUri)
 
-			setStatus("Thành công! Đang mở " .. Config.BrandName .. "...", "success")
+			setStatus("Verified! Launching " .. Config.BrandName .. "...", "success")
 			task.wait(0.2)
 
 			screenGui:Destroy()
-			openDuyAhHub(uiParent, logoAssetUri)
+			openDuyAhHub(logoAssetUri)
 		end)
 	end
 
-	-- Khởi chạy chính
+	-- Main startup
 	task.spawn(function()
 		local uiParent = getPrimaryUiParent()
 		if not uiParent then
-			warn("[" .. Config.BrandName .. "] Không tìm thấy khung UI.")
+			warn("[" .. Config.BrandName .. "] Could not find UI container.")
 			return
 		end
 
 		local logoAssetUri = resolveCustomLogoAsset()
 		local savedKey = loadKeyFromDevice()
 		if savedKey then
-			createKeyUI(uiParent, "Đã có Key lưu sẵn. Bấm MỞ SCRIPT để xác thực!", savedKey, logoAssetUri, false)
+			createKeyUI(uiParent, "Saved key ready. Click Launch Script to verify!", savedKey, logoAssetUri, false)
 		else
-			createKeyUI(uiParent, "Bấm LẤY KEY, làm nhiệm vụ rồi dán Key vào.", "", logoAssetUri, false)
+			createKeyUI(uiParent, "Click GET KEY, finish tasks, and paste key.", "", logoAssetUri, false)
 		end
 	end)
 end)
 
 if not okBoot then
-	warn("[DuyAh VNX] Lỗi khởi động:", bootErr)
-end'''
-
-with open("loader_clean_final.lua", "w", encoding="utf-8") as f:
-    f.write(full_clean_loader)
-
-print("Generated loader_clean_final.lua successfully! Bytes:", len(full_clean_loader))
+	warn("[DuyAh VNX] Startup error:", bootErr)
+end

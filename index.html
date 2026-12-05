@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title id="pageDocumentTitle">DuyAh VNX • VIP Script & APK Store</title>
-    <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://i.ibb.co/vvqb2ZNJ/images-1.jpg">
+    <title>DuyAh VNX • VIP Script & APK Store</title>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
@@ -15,17 +14,17 @@
             --card-r: 16;
             --card-g: 11;
             --card-b: 34;
-            --card-alpha: 0.42;
+            --card-alpha: 0.72;
             --input-r: 11;
             --input-g: 7;
             --input-b: 28;
-            --input-alpha: 0.48;
+            --input-alpha: 0.76;
             --bg-card: rgba(var(--card-r), var(--card-g), var(--card-b), var(--card-alpha));
             --bg-input: rgba(var(--input-r), var(--input-g), var(--input-b), var(--input-alpha));
-            --border-glow: rgba(249, 83, 198, 0.38);
-            --border-cyan: rgba(0, 242, 254, 0.38);
+            --border-glow: rgba(249, 83, 198, 0.35);
+            --border-cyan: rgba(0, 242, 254, 0.35);
             --text-main: #ffffff;
-            --text-sub: #d6cbf2;
+            --text-sub: #c3b6e6;
             --sunset-gold: #ffbe0b;
             --cyber-magenta: #f953c6;
             --cyber-cyan: #00f2fe;
@@ -58,38 +57,6 @@
             min-height: 100vh;
         }
 
-        body, .glass-card, .apk-card, .task-card, .device-row, .hero-stat-pill, .meta-box, .stat-tile, .footer-copy {
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
-        }
-
-        body.view-wallpaper-mode .wrapper,
-        body.view-wallpaper-mode .marquee-bar,
-        body.view-wallpaper-mode .mobile-bottom-nav {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-
-        .wallpaper-eye-btn {
-            position: fixed;
-            bottom: calc(78px + var(--safe-bottom));
-            right: 14px;
-            z-index: 120;
-            background: rgba(12, 8, 28, 0.82);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 242, 254, 0.5);
-            color: #fff;
-            padding: 9px 13px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-        }
-
         .global-media-bg {
             position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; display: none;
         }
@@ -101,7 +68,7 @@
             height: 56.25vw; min-height: 100vh; transform: translate(-50%, -50%); border: none; pointer-events: none;
         }
         .global-media-overlay {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgba(6, 3, 17, 0.36); display: none;
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgba(6, 3, 17, 0.45); display: none;
         }
         .bg-aurora {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -124,8 +91,8 @@
 
         .marquee-bar {
             position: sticky; top: 0; z-index: 40;
-            background: rgba(14, 9, 32, 0.76);
-            backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.14);
+            background: rgba(14, 9, 32, 0.88);
+            backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.12);
             padding: 8px 12px; display: flex; align-items: center; gap: 10px; overflow: hidden;
         }
         .marquee-tag {
@@ -135,7 +102,7 @@
         }
         .marquee-track { flex: 1; overflow: hidden; white-space: nowrap; }
         .marquee-content {
-            display: inline-block; font-size: 0.8rem; font-weight: 700; color: #ffffff;
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: #f6edff;
             padding-left: 100%; animation: marqueeMove 24s linear infinite;
         }
         .marquee-bar:hover .marquee-content { animation-play-state: paused; }
@@ -146,54 +113,43 @@
             100% { background-position: 0% 50%; }
         }
 
-        .wrapper { position: relative; z-index: 2; width: 100%; max-width: 1220px; margin: 0 auto; padding: 14px 14px 96px; }
+        .wrapper { position: relative; z-index: 2; width: 100%; max-width: 1220px; margin: 0 auto; padding: 14px 14px 92px; }
         .navbar {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border-glow);
+            background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-glow);
             border-radius: 22px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 12px 38px rgba(0,0,0,0.45);
         }
         .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
         .brand-avatar {
-            width: 46px; height: 46px; border-radius: 15px; padding: 2px;
+            width: 44px; height: 44px; border-radius: 14px; padding: 2px;
             background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 6s linear infinite;
             position: relative; flex-shrink: 0;
         }
-        .brand-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
+        .brand-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
         .online-dot { position: absolute; bottom: -2px; right: -2px; width: 12px; height: 12px; border-radius: 50%; background: var(--neon-mint); border: 2px solid var(--bg-deep); }
-        .brand-title { font-size: 1.24rem; font-weight: 900; color: var(--text-main); }
+        .brand-title { font-size: 1.24rem; font-weight: 900; background: linear-gradient(135deg, #ff85a1, #f953c6, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .brand-sub { font-size: 0.67rem; color: var(--text-sub); font-weight: 700; text-transform: uppercase; }
-
-        .tick-xanh-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 21px;
-            height: 21px;
-            flex-shrink: 0;
-            vertical-align: middle;
-        }
-        .tick-xanh-badge svg {
-            width: 21px;
-            height: 21px;
-            display: block;
-            filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.55));
+        .verified-badge {
+            display: inline-flex; align-items: center; gap: 4px; background: rgba(29,155,240,0.18);
+            border: 1px solid rgba(29,155,240,0.45); color: #7dd3fc; -webkit-text-fill-color: #7dd3fc;
+            padding: 2px 8px; border-radius: 999px; font-size: 0.65rem; font-weight: 800;
         }
 
         .nav-tabs { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
         .nav-btn {
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: var(--text-main);
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #fff;
             padding: 9px 13px; border-radius: 13px; font-size: 0.8rem; font-weight: 700;
             cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
         }
         .nav-btn.active { background: var(--grad-primary); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(249,83,198,0.35); }
-        .nav-badge-count { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.22); padding: 1px 7px; border-radius: 999px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; color: #fff; }
+        .nav-badge-count { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.22); padding: 1px 7px; border-radius: 999px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; }
         .nav-btn.admin-pill { border-color: rgba(255,190,11,0.55); color: var(--sunset-gold); }
         .nav-btn.admin-pill.logged { background: var(--grad-gold); color: #140900; border-color: transparent; }
         .mobile-quick-actions { display: none; gap: 8px; align-items: center; }
 
         .mobile-bottom-nav {
             display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
-            background: rgba(12, 7, 26, 0.84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            background: rgba(12, 7, 26, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid rgba(249, 83, 198, 0.38);
             padding: 6px 6px calc(6px + var(--safe-bottom)); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.78);
         }
@@ -214,32 +170,32 @@
         .bnav-item.active::after { content: ''; position: absolute; top: 0; width: 24px; height: 2.5px; border-radius: 99px; background: var(--grad-cyan); }
         .bnav-item.admin-active i { color: var(--sunset-gold); }
 
-        .glass-card { background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
+        .glass-card { background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
         .glass-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 7s linear infinite; }
-        .section-heading { font-size: 1.32rem; font-weight: 900; margin-bottom: 6px; color: var(--text-main); }
+        .section-heading { font-size: 1.32rem; font-weight: 900; margin-bottom: 6px; background: linear-gradient(135deg, #ff85a1, #f953c6, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .section-desc { color: var(--text-sub); font-size: 0.84rem; margin-bottom: 16px; line-height: 1.5; }
 
         .hero-status-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 16px; }
-        .hero-stat-pill { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; }
-        .hero-stat-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+        .hero-stat-pill { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; }
+        .hero-stat-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); flex-shrink: 0; }
         .hero-stat-lbl { font-size: 0.64rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
-        .hero-stat-val { font-size: 0.82rem; font-weight: 800; color: var(--text-main); }
+        .hero-stat-val { font-size: 0.82rem; font-weight: 800; color: #fff; }
 
         .apk-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
         .apk-cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
         .apk-cats::-webkit-scrollbar { display: none; }
-        .cat-chip { padding: 8px 13px; border-radius: 11px; font-size: 0.76rem; font-weight: 700; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); color: var(--text-sub); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+        .cat-chip { padding: 8px 13px; border-radius: 11px; font-size: 0.76rem; font-weight: 700; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); color: var(--text-sub); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
         .cat-chip.active { background: var(--grad-primary); border-color: transparent; color: #fff; }
 
         .apk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
-        .apk-card { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
+        .apk-card { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.11); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
         .apk-card:hover { transform: translateY(-4px); border-color: var(--cyber-cyan); box-shadow: 0 14px 32px rgba(0,0,0,0.6); }
         .apk-card.is-maint { border-color: rgba(255, 59, 107, 0.45); opacity: 0.92; }
 
         .apk-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #070414; overflow: hidden; cursor: pointer; }
         .apk-thumb-bg-blur { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); object-fit: cover; filter: blur(14px) brightness(0.45); transform: scale(1.08); }
         .apk-thumb-main { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-        .apk-thumb-overlay { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(11,7,28,0.92) 0%, rgba(11,7,28,0.12) 55%, transparent 100%); pointer-events: none; }
+        .apk-thumb-overlay { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(11,7,28,0.96) 0%, rgba(11,7,28,0.12) 55%, transparent 100%); pointer-events: none; }
         .apk-badges-top { position: absolute; top: 9px; left: 9px; right: 9px; z-index: 3; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
         .apk-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.67rem; font-weight: 800; backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 5px; }
         .pill-direct { background: rgba(0,245,160,0.24); border: 1px solid rgba(0,245,160,0.55); color: var(--neon-mint); }
@@ -249,89 +205,89 @@
         .apk-meta-bottom { position: absolute; bottom: 8px; left: 11px; right: 11px; z-index: 3; display: flex; justify-content: space-between; font-size: 0.71rem; font-family: 'JetBrains Mono', monospace; color: var(--cyber-cyan); }
         .apk-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
         .apk-cat-tag { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; color: var(--cyber-magenta); }
-        .apk-title { font-size: 1rem; font-weight: 800; color: var(--text-main); margin: 3px 0 5px; cursor: pointer; }
+        .apk-title { font-size: 1rem; font-weight: 800; color: #fff; margin: 3px 0 5px; cursor: pointer; }
         .apk-desc-short { font-size: 0.78rem; color: var(--text-sub); line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .apk-actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .apk-actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
 
         .detail-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
         .detail-banner-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--border-cyan); background: #060311; }
-        .detail-info-panel { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 16px; }
+        .detail-info-panel { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 16px; }
         .maint-lock-banner { background: rgba(255, 59, 107, 0.14); border: 1px solid rgba(255, 59, 107, 0.55); border-radius: 15px; padding: 14px; color: #ff9ab3; font-size: 0.85rem; line-height: 1.5; text-align: center; }
 
         .step-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-        .step-chip { padding: 7px 13px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: var(--text-sub); }
+        .step-chip { padding: 7px 13px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: var(--text-sub); }
         .step-chip.active { border-color: var(--cyber-cyan); color: var(--cyber-cyan); }
         .step-chip.done { border-color: var(--neon-mint); color: var(--neon-mint); background: rgba(0,245,160,0.1); }
         .meta-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-        .meta-box { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; padding: 11px 8px; text-align: center; }
+        .meta-box { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.09); border-radius: 15px; padding: 11px 8px; text-align: center; }
         .meta-box span { display: block; font-size: 0.65rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
         .meta-box strong { display: block; font-size: 0.88rem; margin-top: 4px; color: var(--sunset-gold); }
         .task-grid { display: grid; gap: 9px; margin-bottom: 16px; }
-        .task-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; padding: 12px 14px; }
-        .task-card.done { border-color: var(--neon-mint); background: rgba(0,245,160,0.08); }
+        .task-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 12px 14px; }
+        .task-card.done { border-color: var(--neon-mint); background: rgba(0,245,160,0.06); }
         .task-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-        .task-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .task-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .task-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .task-title { font-size: 0.85rem; font-weight: 700; color: #fff; }
         .task-sub { font-size: 0.72rem; color: var(--text-sub); }
         .timer-panel, .reward-panel { display: none; text-align: center; background: var(--bg-input); border: 1px solid var(--cyber-cyan); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
-        .reward-panel { border-color: var(--neon-mint); background: rgba(0,245,160,0.08); margin-top: 14px; }
+        .reward-panel { border-color: var(--neon-mint); background: rgba(0,245,160,0.07); margin-top: 14px; }
         .timer-ring { width: 74px; height: 74px; border-radius: 50%; margin: 10px auto; border: 3px solid var(--cyber-magenta); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--neon-mint); }
-        .key-display-box { background: rgba(6, 3, 17, 0.85); border: 2px dashed var(--neon-mint); border-radius: 14px; padding: 14px; margin: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 1.06rem; font-weight: 800; color: var(--neon-mint); word-break: break-all; }
-        .script-quick-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(6, 3, 17, 0.85); border: 1px solid rgba(0,242,254,0.34); border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+        .key-display-box { background: #060311; border: 2px dashed var(--neon-mint); border-radius: 14px; padding: 14px; margin: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 1.06rem; font-weight: 800; color: var(--neon-mint); word-break: break-all; }
+        .script-quick-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #060311; border: 1px solid rgba(0,242,254,0.34); border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
         .script-code-text { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyber-cyan); word-break: break-all; flex: 1; }
         .video-embed-box { width: 100%; aspect-ratio: 16 / 9; border-radius: 15px; overflow: hidden; border: 1px solid var(--border-cyan); background: #04020a; margin: 10px 0; }
         .video-embed-box iframe, .video-embed-box video { width: 100%; height: 100%; border: none; object-fit: cover; }
-        .tiktok-card-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(0,242,254,0.12); border: 1px solid rgba(0,242,254,0.38); border-radius: 15px; padding: 13px 15px; margin: 10px 0; }
+        .tiktok-card-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(0,242,254,0.1); border: 1px solid rgba(0,242,254,0.38); border-radius: 15px; padding: 13px 15px; margin: 10px 0; }
 
         .btn { border: none; border-radius: 13px; padding: 11px 16px; font-size: 0.83rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: #fff; text-decoration: none; transition: 0.18s; }
         .btn:active:not(:disabled) { transform: scale(0.97); }
         .btn:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-grad { background: var(--grad-primary); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
-        .btn-mint { background: var(--grad-mint); color: #04140e; font-weight: 900; text-shadow: none; }
-        .btn-gold { background: var(--grad-gold); color: #160900; font-weight: 900; text-shadow: none; }
-        .btn-cyan { background: var(--grad-cyan); color: #04121c; font-weight: 900; text-shadow: none; }
+        .btn-mint { background: var(--grad-mint); color: #04140e; font-weight: 900; }
+        .btn-gold { background: var(--grad-gold); color: #160900; font-weight: 900; }
+        .btn-cyan { background: var(--grad-cyan); color: #04121c; font-weight: 900; }
         .btn-danger { background: var(--danger); color: #fff; }
-        .btn-ghost { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: var(--text-main); }
+        .btn-ghost { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff; }
         .btn-sm { padding: 7px 12px; font-size: 0.74rem; border-radius: 10px; }
 
-        .input-field, .select-field, .textarea-field { width: 100%; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.18); border-radius: 13px; padding: 11px 13px; color: var(--text-main); font-size: 0.85rem; outline: none; color-scheme: dark; }
+        .input-field, .select-field, .textarea-field { width: 100%; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.16); border-radius: 13px; padding: 11px 13px; color: #fff; font-size: 0.85rem; outline: none; color-scheme: dark; }
         .select-field option { background: #120b29; color: #fff; }
         .textarea-field { resize: vertical; min-height: 80px; line-height: 1.5; }
         .input-field:focus, .select-field:focus, .textarea-field:focus { border-color: var(--cyber-cyan); }
 
-        .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 13px; padding: 11px 14px; }
+        .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 13px; padding: 11px 14px; }
         .switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
         .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; inset: 0; background: rgba(255,255,255,0.2); transition: .3s; border-radius: 999px; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background: rgba(255,255,255,0.18); transition: .3s; border-radius: 999px; }
         .slider:before { position: absolute; content: ""; height: 19px; width: 19px; left: 3px; bottom: 3px; background: #fff; transition: .3s; border-radius: 50%; }
         input:checked + .slider { background: var(--grad-gold); }
         input:checked + .slider:before { transform: translateX(21px); }
 
         .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 9px; margin-bottom: 18px; }
-        .stat-tile { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 12px 10px; text-align: center; }
+        .stat-tile { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 12px 10px; text-align: center; }
         .stat-tile span { font-size: 0.65rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
-        .stat-tile strong { display: block; font-size: 1.4rem; font-weight: 900; margin-top: 3px; color: var(--sunset-gold); }
-        .admin-subtabs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12); scrollbar-width: none; }
+        .stat-tile strong { display: block; font-size: 1.4rem; font-weight: 900; margin-top: 3px; background: linear-gradient(135deg, #ffbe0b, #f953c6, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .admin-subtabs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.09); scrollbar-width: none; }
         .admin-subtabs::-webkit-scrollbar { display: none; }
         .admin-subtabs .btn { white-space: nowrap; flex-shrink: 0; }
 
-        .table-container { overflow-x: auto; border-radius: 15px; border: 1px solid rgba(255,255,255,0.12); background: var(--bg-input); }
+        .table-container { overflow-x: auto; border-radius: 15px; border: 1px solid rgba(255,255,255,0.09); background: var(--bg-input); }
         table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.83rem; }
-        th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--text-main); }
+        th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid rgba(255,255,255,0.06); }
         th { color: var(--text-sub); font-size: 0.7rem; text-transform: uppercase; }
         .mono-key { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--sunset-gold); font-size: 0.81rem; }
         .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.67rem; font-weight: 800; text-transform: uppercase; display: inline-block; }
-        .badge-unused { background: rgba(255,190,11,0.22); color: var(--sunset-gold); }
-        .badge-used { background: rgba(0,245,160,0.22); color: var(--neon-mint); }
-        .badge-banned { background: rgba(255,59,107,0.28); color: #ff9ab3; }
-        .badge-expired { background: rgba(160,150,190,0.25); color: #d6cbf2; }
+        .badge-unused { background: rgba(255,190,11,0.18); color: var(--sunset-gold); }
+        .badge-used { background: rgba(0,245,160,0.18); color: var(--neon-mint); }
+        .badge-banned { background: rgba(255,59,107,0.22); color: #ff6b8b; }
+        .badge-expired { background: rgba(160,150,190,0.2); color: #b8a6d9; }
 
-        .device-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+        .device-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
         .cfg-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 11px; }
         .cfg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 11px; }
-        .cfg-label { font-size: 0.74rem; color: var(--text-sub); display: block; margin-bottom: 5px; font-weight: 700; }
+        .cfg-label { font-size: 0.74rem; color: var(--text-sub); display: block; margin-bottom: 5px; font-weight: 600; }
         .admin-apk-layout { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 16px; }
-        .img-preview-box { width: 100%; height: 130px; border-radius: 12px; border: 1px dashed rgba(0,242,254,0.35); background: rgba(6, 3, 17, 0.7); overflow: hidden; margin-top: 6px; display: flex; align-items: center; justify-content: center; color: var(--text-sub); font-size: 0.75rem; text-align: center; padding: 8px; }
+        .img-preview-box { width: 100%; height: 130px; border-radius: 12px; border: 1px dashed rgba(0,242,254,0.35); background: #060311; overflow: hidden; margin-top: 6px; display: flex; align-items: center; justify-content: center; color: var(--text-sub); font-size: 0.75rem; text-align: center; padding: 8px; }
         .img-preview-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
 
         .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(5,2,14,0.88); backdrop-filter: blur(12px); align-items: center; justify-content: center; padding: 14px; }
@@ -349,12 +305,12 @@
         .toast.success { border-color: var(--neon-mint); border-left-color: var(--neon-mint); }
         .toast.error { border-color: var(--danger); border-left-color: var(--danger); }
 
-        .site-dark-footer { margin-top: 22px; background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 20px; }
-        .footer-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .footer-heading { font-size: 0.9rem; font-weight: 900; color: var(--text-main); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
+        .site-dark-footer { margin-top: 22px; background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 20px; }
+        .footer-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .footer-heading { font-size: 0.9rem; font-weight: 900; color: #fff; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
         .footer-copy { font-size: 0.79rem; color: var(--text-sub); line-height: 1.55; }
         .contact-icons-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-        .contact-icon-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 12px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.16); color: var(--text-main); text-decoration: none; font-size: 0.78rem; font-weight: 800; }
+        .contact-icon-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 12px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 800; }
         .contact-icon-circle { width: 23px; height: 23px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; }
         .footer-bottom-note { padding-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.73rem; color: var(--text-sub); }
 
@@ -367,7 +323,7 @@
             .nav-tabs { display: none; }
             .mobile-quick-actions { display: flex; }
             .mobile-bottom-nav { display: block; }
-            .wrapper { padding: 10px 10px calc(92px + var(--safe-bottom)); }
+            .wrapper { padding: 10px 10px calc(86px + var(--safe-bottom)); }
             .navbar { padding: 10px 13px; border-radius: 18px; margin-bottom: 12px; }
             .glass-card { padding: 15px 12px; border-radius: 20px; }
             .section-heading { font-size: 1.16rem; }
@@ -382,11 +338,6 @@
     <div class="bg-aurora" id="defaultAuroraBg"></div>
     <div class="bg-grid" id="defaultGridBg"></div>
 
-    <button class="wallpaper-eye-btn" id="wallpaperPeekBtn" onclick="toggleWallpaperPeekMode()" title="Ẩn tạm các ô để ngắm ảnh/video nền">
-        <i class="fas fa-eye" id="wallpaperPeekIcon"></i>
-        <span id="wallpaperPeekText">Ngắm Nền</span>
-    </button>
-
     <div class="marquee-bar" id="marqueeBarWrap">
         <span class="marquee-tag" id="marqueeTagBadge"><i class="fas fa-bullhorn"></i> Thông Báo</span>
         <div class="marquee-track">
@@ -398,20 +349,15 @@
         <header class="navbar">
             <div class="brand" onclick="switchPublicTab('scripts')">
                 <div class="brand-avatar">
-                    <img id="headerBrandAvatarImg" src="https://i.ibb.co/vvqb2ZNJ/images-1.jpg" referrerpolicy="no-referrer" alt="DuyAh VNX">
+                    <img src="https://i.ibb.co/vvqb2ZNJ/images-1.jpg" referrerpolicy="no-referrer" alt="DuyAh VNX">
                     <span class="online-dot"></span>
                 </div>
                 <div>
-                    <div class="brand-title" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                        <span id="headerBrandNameText">DuyAh VNX</span>
-                        <span class="tick-xanh-badge" id="headerVerifiedTick" title="Đã xác minh">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
-                                <path fill="#FFFFFF" d="M10.66 15.82l-3.28-3.28 1.41-1.41 1.87 1.87 4.7-4.7 1.41 1.41z"/>
-                            </svg>
-                        </span>
+                    <div class="brand-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                        <span>DuyAh VNX</span>
+                        <span class="verified-badge"><i class="fas fa-check-circle"></i> VIP Store</span>
                     </div>
-                    <div class="brand-sub" id="headerBrandSubText">Script Hub • Auto Key • APK Store</div>
+                    <div class="brand-sub">Script Hub • Auto Key • APK Store</div>
                 </div>
             </div>
 
@@ -512,11 +458,11 @@
                         <h2 class="section-heading" id="detailTitle" style="font-size:1.38rem; margin-bottom:6px;">Tên Sản Phẩm</h2>
                         <div id="detailMetaLine" class="mono" style="font-size:0.77rem; color:var(--cyber-cyan); margin-bottom:14px;"></div>
 
-                        <div style="background:rgba(7,4,20,0.75); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:13px; margin-bottom:14px;">
+                        <div style="background:#070414; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:13px; margin-bottom:14px;">
                             <div style="font-size:0.73rem; font-weight:800; color:var(--sunset-gold); text-transform:uppercase; margin-bottom:6px;">
                                 <i class="fas fa-align-left"></i> Chi Tiết & Tính Năng Nổi Bật
                             </div>
-                            <div id="detailDescText" style="font-size:0.84rem; color:var(--text-main); white-space:pre-line; line-height:1.6;"></div>
+                            <div id="detailDescText" style="font-size:0.84rem; color:#e6dcff; white-space:pre-line; line-height:1.6;"></div>
                         </div>
 
                         <div id="detailActionZone"></div>
@@ -605,7 +551,7 @@
                 </div>
                 <div id="checkKeyResultBox" style="margin-top:18px; display:none;"></div>
 
-                <div style="margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12);">
+                <div style="margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.09);">
                     <div style="font-size:0.88rem; font-weight:800; color:var(--sunset-gold); margin-bottom:10px;">
                         <i class="fas fa-history"></i> Key Bạn Đã Lấy Gần Đây Trên Máy Này
                     </div>
@@ -775,7 +721,7 @@
                             </button>
                         </div>
 
-                        <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:16px;">
+                        <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:16px;">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
                                 <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);">📜 Danh Sách Script (Bấm nút để Dừng/Bật nhanh)</div>
                                 <button class="btn btn-gold btn-sm" onclick="seedDefaultScriptsToFirebase()"><i class="fas fa-magic"></i> Nạp 2 Mẫu Mặc Định</button>
@@ -821,7 +767,7 @@
                             <div style="margin-bottom:10px;"><label class="cfg-label">🔗 Link Tải File APK Gốc *</label><input type="text" class="input-field" id="apkDirectUrlInput" placeholder="https://..."></div>
                             <div style="margin-bottom:12px;"><label class="cfg-label">🎬 Link Video YouTube / TikTok</label><input type="text" class="input-field" id="apkVideoUrlInput" placeholder="https://..."></div>
 
-                            <div style="background:rgba(255,190,11,0.08); border:1px solid rgba(255,190,11,0.28); border-radius:14px; padding:12px; margin-bottom:12px;">
+                            <div style="background:rgba(255,190,11,0.06); border:1px solid rgba(255,190,11,0.28); border-radius:14px; padding:12px; margin-bottom:12px;">
                                 <div class="switch-row" style="background:transparent; border:none; padding:0;">
                                     <div>
                                         <div style="font-size:0.84rem; font-weight:800; color:var(--sunset-gold);">Bật Vượt Link (Link4M / Rút Gọn) Trước Khi Tải?</div>
@@ -854,7 +800,7 @@
                             <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveApkToFirebase()"><i class="fas fa-cloud-upload-alt"></i> <span id="apkSaveBtnText">ĐĂNG FILE APK LÊN KHO</span></button>
                         </div>
 
-                        <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:16px;">
+                        <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:16px;">
                             <div style="font-size:0.95rem; font-weight:800; color:var(--sunset-gold); margin-bottom:12px;">📋 Danh Sách File APK Đã Đăng</div>
                             <div id="adminApksListContainer" style="max-height:660px; overflow-y:auto;"></div>
                         </div>
@@ -862,45 +808,9 @@
                 </div>
 
                 <div id="adminSubAppearance" style="display:none;">
-                    <div style="background:var(--bg-input); border:1px solid rgba(29,155,240,0.4); border-radius:18px; padding:16px; margin-bottom:16px;">
-                        <div style="font-size:0.95rem; font-weight:800; color:#7dd3fc; margin-bottom:12px;">
-                            🏷️ Tên Web, Tick Xanh, Avatar Web & Logo Link Web (Favicon)
-                        </div>
-                        <div class="cfg-grid-2">
-                            <div>
-                                <label class="cfg-label">Tên Web Hiển Thị</label>
-                                <input type="text" class="input-field" id="cfgSiteNameInput" placeholder="DuyAh VNX">
-                            </div>
-                            <div>
-                                <label class="cfg-label">Dòng Phụ Dưới Tên Web</label>
-                                <input type="text" class="input-field" id="cfgSiteSubInput" placeholder="Script Hub • Auto Key • APK Store">
-                            </div>
-                        </div>
-                        <div class="cfg-grid-2">
-                            <div>
-                                <label class="cfg-label">🖼️ Link Logo Avatar Web (Header)</label>
-                                <input type="text" class="input-field mono" id="cfgSiteAvatarUrlInput" placeholder="https://i.ibb.co/...">
-                            </div>
-                            <div>
-                                <label class="cfg-label">🔗 Link Logo Trên Tab / Link Web (Favicon)</label>
-                                <input type="text" class="input-field mono" id="cfgSiteFaviconUrlInput" placeholder="Để trống = dùng chung Logo Avatar Web">
-                            </div>
-                        </div>
-                        <div class="switch-row">
-                            <div>
-                                <div style="font-size:0.84rem; font-weight:800;">Hiển Thị Tick Xanh Xác Minh Cạnh Tên Web</div>
-                                <div style="font-size:0.72rem; color:var(--text-sub);">Biểu tượng sao 12 cánh xanh dương kèm dấu tích trắng</div>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="cfgShowVerifiedTick" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-
                     <div style="background:var(--bg-input); border:1px solid rgba(249,83,198,0.3); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-magenta); margin-bottom:12px;">
-                            📢 Thanh Thông Báo Chạy Chữ & Màu Chữ
+                            📢 Thanh Thông Báo Chạy Chữ (Marquee)
                         </div>
                         <div class="switch-row" style="margin-bottom:12px;">
                             <div>
@@ -926,46 +836,28 @@
                                 <input type="number" class="input-field" id="cfgMarqueeSpeed" value="24" min="8" max="60">
                             </div>
                             <div>
-                                <label class="cfg-label">Kiểu Màu Chữ Thanh Chạy</label>
+                                <label class="cfg-label">Kiểu Màu Chữ</label>
                                 <select class="select-field" id="cfgMarqueeStyle">
-                                    <option value="white">Trắng Sáng Rõ Nét</option>
+                                    <option value="white">Trắng Sáng Mặc Định</option>
                                     <option value="gold">Vàng Sunset Nổi Bật</option>
                                     <option value="cyan">Xanh Cyber Neon</option>
                                     <option value="mint">Xanh Mint Phát Sáng</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="cfg-grid-2">
-                            <div>
-                                <label class="cfg-label">Màu Chữ Toàn Web</label>
-                                <select class="select-field" id="cfgTextColorPreset" onchange="previewTextColorPreset()">
-                                    <option value="#ffffff">Trắng Sáng Mặc Định</option>
-                                    <option value="#fff1a8">Kem Vàng Dễ Nhìn</option>
-                                    <option value="#b8f8ff">Xanh Ngọc Dịu Mắt</option>
-                                    <option value="#ffd6f0">Hồng Phấn Anime</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="cfg-label">Hoặc Chọn Mã Màu Chữ Tùy Ý</label>
-                                <div style="display:flex; gap:8px; align-items:center;">
-                                    <input type="color" id="cfgTextColorPicker" value="#ffffff" style="width:44px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncCustomTextColor(this.value)">
-                                    <input type="text" class="input-field mono" id="cfgTextColorHex" value="#ffffff" oninput="syncCustomTextColor(this.value)">
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
-                    <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.34); border-radius:18px; padding:16px; margin-bottom:16px;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.3); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
                             <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);">
                                 🌌 Ảnh Nền, Video Nền & Làm Trong Suốt Các Mục
                             </div>
                             <button class="btn btn-cyan btn-sm" onclick="applyGlassTransparentPreset()">
-                                <i class="fas fa-droplet"></i> Trong Suốt Ngắm Nền
+                                <i class="fas fa-droplet"></i> Làm Trong Suốt Các Mục (Nổi Nền)
                             </button>
                         </div>
                         <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:12px;">
-                            Giảm độ đậm các ô xuống khoảng <b>26% - 42%</b> để ảnh nền hoặc video nền hiển thị rõ ràng, kèm bóng đổ giúp chữ vẫn dễ đọc.
+                            Giảm độ đậm các ô xuống khoảng <b>32% - 45%</b> để ảnh nền hoặc video nền hiển thị rõ ràng bên dưới các mục như ảnh mẫu.
                         </div>
 
                         <div class="cfg-grid-2">
@@ -978,19 +870,19 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="cfg-label">Độ Tối Lớp Phủ Nền (<span id="bgOverlayValLabel">36%</span>)</label>
-                                <input type="range" id="cfgBgOverlay" min="10" max="90" value="36" style="width:100%; margin-top:10px;" oninput="document.getElementById('bgOverlayValLabel').textContent = this.value + '%'; applyGlobalAppearance()">
+                                <label class="cfg-label">Độ Tối Lớp Phủ Nền (<span id="bgOverlayValLabel">45%</span>)</label>
+                                <input type="range" id="cfgBgOverlay" min="15" max="92" value="45" style="width:100%; margin-top:10px;" oninput="document.getElementById('bgOverlayValLabel').textContent = this.value + '%'; applyGlobalAppearance()">
                             </div>
                         </div>
 
                         <div class="cfg-grid-2">
                             <div>
-                                <label class="cfg-label">Độ Đậm Ô Thẻ Lớn (<span id="cardOpacityValLabel">34%</span>)</label>
-                                <input type="range" id="cfgCardOpacity" min="12" max="98" value="34" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, this.value, document.getElementById('cfgInputOpacity').value)">
+                                <label class="cfg-label">Độ Đậm Ô Thẻ Lớn (<span id="cardOpacityValLabel">72%</span>)</label>
+                                <input type="range" id="cfgCardOpacity" min="15" max="98" value="72" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, this.value, document.getElementById('cfgInputOpacity').value)">
                             </div>
                             <div>
-                                <label class="cfg-label">Độ Đậm Ô Con / Thẻ Item (<span id="inputOpacityValLabel">42%</span>)</label>
-                                <input type="range" id="cfgInputOpacity" min="12" max="98" value="42" style="width:100%; margin-top:8px;" oninput="document.getElementById('inputOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, document.getElementById('cfgCardOpacity').value, this.value)">
+                                <label class="cfg-label">Độ Đậm Ô Con / Thẻ Item (<span id="inputOpacityValLabel">76%</span>)</label>
+                                <input type="range" id="cfgInputOpacity" min="15" max="98" value="76" style="width:100%; margin-top:8px;" oninput="document.getElementById('inputOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, document.getElementById('cfgCardOpacity').value, this.value)">
                             </div>
                         </div>
 
@@ -1006,8 +898,8 @@
                 </div>
 
                 <div id="adminSubMenuStyle" style="display:none;">
-                    <div style="background:var(--bg-input); border:1px solid rgba(167,139,250,0.4); border-radius:18px; padding:16px; margin-bottom:16px;">
-                        <div style="font-size:0.95rem; font-weight:800; color:#e9d5ff; margin-bottom:6px;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(167,139,250,0.36); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.95rem; font-weight:800; color:#c4b5fd; margin-bottom:6px;">
                             🪟 Cấu Hình Giao Diện Menu Script (Đồng Bộ Cho Script)
                         </div>
                         <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:12px;">
@@ -1060,7 +952,7 @@
                 </div>
 
                 <div id="adminSubTasks" style="display:none;">
-                    <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.25); border-radius:16px; padding:16px; margin-bottom:16px;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.22); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div class="cfg-grid-2">
                             <div>
                                 <label class="cfg-label">Discord Webhook URL:</label>
@@ -1076,7 +968,7 @@
                         </div>
                     </div>
 
-                    <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:16px; margin-bottom:16px;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold); margin-bottom:10px;">➕ Thêm Nhiệm Vụ Lấy Key (Hỗ trợ Link4M, Yeumoney, TikTok, YouTube, Web khác...)</div>
                         <div class="task-add-grid" style="display:grid; grid-template-columns: 1.1fr 1.3fr 185px auto; gap:8px;">
                             <input type="text" class="input-field" id="newTaskTitleInput" placeholder="VD: Vượt Link4M lấy Key">
@@ -1166,7 +1058,7 @@
         <footer class="site-dark-footer">
             <div class="footer-top-grid">
                 <div>
-                    <div class="footer-heading"><i class="fas fa-headset" style="color:var(--cyber-cyan);"></i> Liên Hệ <span id="footerBrandNameText">DuyAh VNX</span></div>
+                    <div class="footer-heading"><i class="fas fa-headset" style="color:var(--cyber-cyan);"></i> Liên Hệ DuyAh VNX</div>
                     <div class="footer-copy" id="displayContactInfoText">Hỗ trợ người dùng & giải đáp thắc mắc về Key Script, Kho APK.</div>
                     <div class="contact-icons-row" id="footerContactIconsRow"></div>
                 </div>
@@ -1176,7 +1068,7 @@
                 </div>
             </div>
             <div class="footer-bottom-note">
-                <span>© <span id="footerCopyrightBrandText">DuyAh VNX</span> • VIP Script & APK Store</span>
+                <span>© DuyAh VNX • VIP Script & APK Store</span>
                 <span>Key chuẩn: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</strong></span>
             </div>
         </footer>
@@ -1277,8 +1169,7 @@
                 raw_url: DEFAULT_HUB_URL,
                 video_url: "",
                 copies: 0,
-                desc: "• Chạy tự động farm cấp, boss và nhiệm vụ.
-• Dùng chung Key DUYAH-VNX-XXXXX (lấy ở mục Lấy Key Free)."
+                desc: "• Chạy tự động farm cấp, boss và nhiệm vụ.\n• Dùng chung Key DUYAH-VNX-XXXXX (lấy ở mục Lấy Key Free)."
             },
             {
                 title: "DuyAh VNX • Script Kaitun",
@@ -1290,8 +1181,7 @@
                 raw_url: DEFAULT_HUB_URL,
                 video_url: "",
                 copies: 0,
-                desc: "• Tự động treo Kaitun liên tục, nhập Key 1 lần tự lưu load lần sau.
-• Dùng chung Key DUYAH-VNX-XXXXX."
+                desc: "• Tự động treo Kaitun liên tục, nhập Key 1 lần tự lưu load lần sau.\n• Dùng chung Key DUYAH-VNX-XXXXX."
             }
         ];
 
@@ -1310,13 +1200,10 @@
         let taskConfig = {
             tasks: DEFAULT_TASKS, freeDuration: "1_day", freeDevices: "1", waitSeconds: 60, cooldownMinutes: 30,
             webhookUrl: DEFAULT_DISCORD_WEBHOOK, targetHubUrl: DEFAULT_HUB_URL,
-            siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
-            siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true,
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!",
             marqueeEnabled: true, marqueeBadge: "Thông Báo", marqueeSpeed: 24, marqueeStyle: "white",
-            textColor: "#ffffff",
-            cardColor: "#100b22", inputColor: "#0b071c", cardOpacity: 34, inputOpacity: 42,
-            bgMode: "default", bgUrl: "", bgOverlay: 36,
+            cardColor: "#100b22", inputColor: "#0b071c", cardOpacity: 72, inputOpacity: 76,
+            bgMode: "default", bgUrl: "", bgOverlay: 45,
             menuBrandName: "DuyAh VNX", menuHubUrl: DEFAULT_HUB_URL, menuBgUrl: "",
             menuVideoShade: 44, menuBlendTrans: 24, menuEnableBlend: true,
             contacts: DEFAULT_CONTACTS.slice(), contactInfo: "", partnerInfo: ""
@@ -1326,62 +1213,6 @@
         let draftTasks = [], draftContacts = [], taskProgress = {}, timerInterval = null, timerStarted = false;
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
         let detailCountdownTimer = null, previousPublicTab = "scripts";
-
-        function applyBrandingAndFavicon() {
-            const sName = (taskConfig.siteName || "DuyAh VNX").trim();
-            const sSub = (taskConfig.siteSub || "Script Hub • Auto Key • APK Store").trim();
-            const avtUrl = normalizeImgUrl(taskConfig.siteAvatarUrl) || DEFAULT_THUMB;
-            const favUrl = normalizeImgUrl(taskConfig.siteFaviconUrl) || avtUrl;
-            const showTick = taskConfig.showVerifiedTick !== false;
-
-            const nameEl = document.getElementById("headerBrandNameText");
-            const subEl = document.getElementById("headerBrandSubText");
-            const avtEl = document.getElementById("headerBrandAvatarImg");
-            const tickEl = document.getElementById("headerVerifiedTick");
-            const favEl = document.getElementById("dynamicFavicon");
-            const titleEl = document.getElementById("pageDocumentTitle");
-            const fBrandEl = document.getElementById("footerBrandNameText");
-            const fCopyEl = document.getElementById("footerCopyrightBrandText");
-
-            if (nameEl) nameEl.textContent = sName;
-            if (subEl) subEl.textContent = sSub;
-            if (avtEl) avtEl.src = avtUrl;
-            if (tickEl) tickEl.style.display = showTick ? "inline-flex" : "none";
-            if (favEl) favEl.href = favUrl;
-            if (titleEl) titleEl.textContent = sName + " • VIP Script & APK Store";
-            if (fBrandEl) fBrandEl.textContent = sName;
-            if (fCopyEl) fCopyEl.textContent = sName;
-        }
-
-        function toggleWallpaperPeekMode() {
-            const active = document.body.classList.toggle("view-wallpaper-mode");
-            const icon = document.getElementById("wallpaperPeekIcon");
-            const text = document.getElementById("wallpaperPeekText");
-            if (icon) icon.className = active ? "fas fa-eye-slash" : "fas fa-eye";
-            if (text) text.textContent = active ? "Hiện Mục" : "Ngắm Nền";
-        }
-
-        function applyTextColorTheme(hexColor) {
-            const c = /^#[0-9a-fA-F]{6}$/.test(String(hexColor || "").trim()) ? hexColor.trim() : "#ffffff";
-            document.documentElement.style.setProperty("--text-main", c);
-        }
-
-        function syncCustomTextColor(val) {
-            const s = String(val || "").trim();
-            if (/^#[0-9a-fA-F]{6}$/.test(s)) {
-                const picker = document.getElementById("cfgTextColorPicker");
-                const hexInp = document.getElementById("cfgTextColorHex");
-                if (picker) picker.value = s;
-                if (hexInp) hexInp.value = s;
-                taskConfig.textColor = s;
-                applyTextColorTheme(s);
-            }
-        }
-
-        function previewTextColorPreset() {
-            const sel = document.getElementById("cfgTextColorPreset");
-            if (sel) syncCustomTextColor(sel.value);
-        }
 
         function hexToRgbTuple(hex, fallback) {
             const m = String(hex || "").trim().match(/^#?([0-9a-fA-F]{6})$/);
@@ -1393,8 +1224,8 @@
         function applyBoxThemeVariables(cardHex, inputHex, cardOpPct, inputOpPct) {
             const [cr, cg, cb] = hexToRgbTuple(cardHex, [16, 11, 34]);
             const [ir, ig, ib] = hexToRgbTuple(inputHex, [11, 7, 28]);
-            const cAlpha = Math.max(0.12, Math.min(0.99, (parseInt(cardOpPct) || 34) / 100));
-            const iAlpha = Math.max(0.12, Math.min(0.99, (parseInt(inputOpPct) || 42) / 100));
+            const cAlpha = Math.max(0.12, Math.min(0.99, (parseInt(cardOpPct) || 72) / 100));
+            const iAlpha = Math.max(0.12, Math.min(0.99, (parseInt(inputOpPct) || 76) / 100));
             const root = document.documentElement;
             root.style.setProperty("--card-r", cr);
             root.style.setProperty("--card-g", cg);
@@ -1407,9 +1238,9 @@
         }
 
         function applyGlassTransparentPreset() {
-            const cardOp = 26;
-            const inputOp = 34;
-            const ov = 28;
+            const cardOp = 36;
+            const inputOp = 42;
+            const ov = 35;
             document.getElementById("cfgCardOpacity").value = cardOp;
             document.getElementById("cardOpacityValLabel").textContent = cardOp + "%";
             document.getElementById("cfgInputOpacity").value = inputOp;
@@ -1421,7 +1252,7 @@
             taskConfig.bgOverlay = ov;
             applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, cardOp, inputOp);
             applyGlobalAppearance();
-            showToast("Đã bật chế độ trong suốt ngắm nền!", "success");
+            showToast("Đã bật chế độ trong suốt các mục để làm nổi nền!", "success");
         }
 
         function previewBgUrlLive() {
@@ -1549,12 +1380,6 @@
         }
 
         function switchPublicTab(tab) {
-            document.body.classList.remove("view-wallpaper-mode");
-            const peekText = document.getElementById("wallpaperPeekText");
-            const peekIcon = document.getElementById("wallpaperPeekIcon");
-            if (peekText) peekText.textContent = "Ngắm Nền";
-            if (peekIcon) peekIcon.className = "fas fa-eye";
-
             if (detailCountdownTimer) { clearInterval(detailCountdownTimer); detailCountdownTimer = null; }
             const views = {
                 scripts: "viewScripts", detail: "viewItemDetail", getkey: "viewGetKey",
@@ -1620,8 +1445,6 @@
         }
 
         function applyGlobalAppearance() {
-            applyBrandingAndFavicon();
-
             const bar = document.getElementById("marqueeBarWrap");
             const badge = document.getElementById("marqueeTagBadge");
             const txt = document.getElementById("marqueeDisplay");
@@ -1632,16 +1455,14 @@
             const speed = Math.max(8, Math.min(60, parseInt(taskConfig.marqueeSpeed) || 24));
             txt.style.animationDuration = speed + "s";
 
-            const colorMap = { white: "#ffffff", gold: "#ffd166", cyan: "#2cf5ff", mint: "#2ef2b8" };
-            txt.style.color = colorMap[taskConfig.marqueeStyle] || "#ffffff";
-
-            applyTextColorTheme(taskConfig.textColor || "#ffffff");
+            const colorMap = { white: "#f6edff", gold: "#ffbe0b", cyan: "#00f2fe", mint: "#00f5a0" };
+            txt.style.color = colorMap[taskConfig.marqueeStyle] || "#f6edff";
 
             applyBoxThemeVariables(
                 taskConfig.cardColor || "#100b22",
                 taskConfig.inputColor || "#0b071c",
-                taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 34,
-                taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 42
+                taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 72,
+                taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 76
             );
 
             const mediaBox = document.getElementById("globalMediaBg");
@@ -1650,7 +1471,7 @@
             const grid = document.getElementById("defaultGridBg");
             const bgMode = taskConfig.bgMode || "default";
             const bgUrl = (taskConfig.bgUrl || "").trim();
-            const op = Math.max(10, Math.min(90, parseInt(taskConfig.bgOverlay) || 36)) / 100;
+            const op = Math.max(15, Math.min(92, parseInt(taskConfig.bgOverlay) || 45)) / 100;
 
             if (bgMode === "default" || !bgUrl) {
                 fallbackToRgbBgOnError();
@@ -1696,33 +1517,25 @@
 
         function saveAppearanceToFirebase() {
             if (!isAdminLogged) return;
-            const siteName = (document.getElementById("cfgSiteNameInput").value || "DuyAh VNX").trim();
-            const siteSub = (document.getElementById("cfgSiteSubInput").value || "Script Hub • Auto Key • APK Store").trim();
-            const siteAvatarUrl = (document.getElementById("cfgSiteAvatarUrlInput").value || DEFAULT_THUMB).trim();
-            const siteFaviconUrl = document.getElementById("cfgSiteFaviconUrlInput").value.trim();
-            const showVerifiedTick = document.getElementById("cfgShowVerifiedTick").checked;
             const marqueeEnabled = document.getElementById("cfgMarqueeEnabled").checked;
             const announcement = document.getElementById("cfgAnnouncementText").value.trim();
             const marqueeBadge = document.getElementById("cfgMarqueeBadge").value.trim() || "Thông Báo";
             const marqueeSpeed = parseInt(document.getElementById("cfgMarqueeSpeed").value) || 24;
             const marqueeStyle = document.getElementById("cfgMarqueeStyle").value;
-            const textColor = (document.getElementById("cfgTextColorHex").value || "#ffffff").trim();
             const bgMode = document.getElementById("cfgBgMode").value;
             const bgUrl = document.getElementById("cfgBgUrl").value.trim();
-            const bgOverlay = parseInt(document.getElementById("cfgBgOverlay").value) || 36;
-            const cardOpacity = parseInt(document.getElementById("cfgCardOpacity").value) || 34;
-            const inputOpacity = parseInt(document.getElementById("cfgInputOpacity").value) || 42;
+            const bgOverlay = parseInt(document.getElementById("cfgBgOverlay").value) || 45;
+            const cardOpacity = parseInt(document.getElementById("cfgCardOpacity").value) || 72;
+            const inputOpacity = parseInt(document.getElementById("cfgInputOpacity").value) || 76;
 
             taskConfig = Object.assign(taskConfig, {
-                siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
-                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor,
+                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle,
                 bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity
             });
             applyGlobalAppearance();
 
             db.ref("settings/getkey").update({
-                siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
-                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor,
+                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle,
                 bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity
             }).then(() => showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success"));
         }
@@ -1861,7 +1674,7 @@
                         <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:200px;">
                             <img src="${thumb}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_THUMB}'" style="width:58px; height:38px; object-fit:cover; border-radius:8px; flex-shrink:0;">
                             <div style="min-width:0;">
-                                <div style="font-weight:800; font-size:0.88rem; color:var(--text-main);">
+                                <div style="font-weight:800; font-size:0.88rem; color:#fff;">
                                     ${sc.title} <span class="mono" style="color:var(--cyber-cyan); font-size:0.72rem;">(${sc.version || 'v1.0'})</span>
                                     ${isMaint ? '<span class="badge badge-banned" style="margin-left:4px;">ĐÃ DỪNG</span>' : ''}
                                 </div>
@@ -1996,7 +1809,7 @@
                         <div class="script-quick-box"><span class="script-code-text">${rawVal}</span></div>
                         <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
                             <button class="btn btn-gold" onclick="openExternalScriptUrl('${sc.id}', '${encodeURIComponent(rawVal)}')"><i class="fas fa-external-link-alt"></i> MỞ LINK / VƯỢT LINK NGAY</button>
-                            <button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\'")}', 'Đã copy link!')">Copy Link</button>
+                            <button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\\'")}', 'Đã copy link!')">Copy Link</button>
                         </div>`;
                 } else {
                     actionZone.innerHTML = `
@@ -2290,20 +2103,17 @@
         function closeBillModal() { document.getElementById("billPreviewModal").style.display = "none"; }
         function copyFormattedBillFromModal() {
             if (!activeBillKeyObj) return;
-            copyTextSafe(`🔑 KEY: ${activeBillKeyObj.license_key}
-📅 Tạo: ${formatDateTimeVN(activeBillKeyObj.created_at)}
-⏳ Hết hạn: ${formatDateTimeVN(activeBillKeyObj.expires_at)}
-⏱️ Gói: ${getDurationLabel(activeBillKeyObj.duration)}`, "Đã copy Bill Key!");
+            copyTextSafe(`🔑 KEY: ${activeBillKeyObj.license_key}\n📅 Tạo: ${formatDateTimeVN(activeBillKeyObj.created_at)}\n⏳ Hết hạn: ${formatDateTimeVN(activeBillKeyObj.expires_at)}\n⏱️ Gói: ${getDurationLabel(activeBillKeyObj.duration)}`, "Đã copy Bill Key!");
         }
         function copyOnlyKeyFromModal() { if (activeBillKeyObj) copyTextSafe(activeBillKeyObj.license_key, "Đã copy mã key!"); }
 
         function runPublicCheckKey() {
             const raw = document.getElementById("checkKeyInput").value.trim().toUpperCase();
             const box = document.getElementById("checkKeyResultBox"); box.style.display = "block";
-            if (!raw) return box.innerHTML = `<div style="color:#ffd6e0; font-weight:700;">Vui lòng nhập mã key!</div>`;
+            if (!raw) return box.innerHTML = `<div style="color:#ff6b8b; font-weight:700;">Vui lòng nhập mã key!</div>`;
             db.ref("keys").orderByChild("license_key").equalTo(raw).once("value").then(snap => {
                 let found = null; snap.forEach(c => found = c.val());
-                if (!found) return box.innerHTML = `<div style="color:#ffd6e0; font-weight:700;">Key không tồn tại!</div>`;
+                if (!found) return box.innerHTML = `<div style="color:#ff8aa8; font-weight:700;">Key không tồn tại!</div>`;
                 activeBillKeyObj = found;
                 const st = getKeyStatusObj(found);
                 box.innerHTML = `<div class="device-row"><div><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
@@ -2320,24 +2130,16 @@
             if (sub === "scripts") renderAdminScriptsList();
             if (sub === "apks") renderAdminApksList();
             if (sub === "appearance") {
-                document.getElementById("cfgSiteNameInput").value = taskConfig.siteName || "DuyAh VNX";
-                document.getElementById("cfgSiteSubInput").value = taskConfig.siteSub || "Script Hub • Auto Key • APK Store";
-                document.getElementById("cfgSiteAvatarUrlInput").value = taskConfig.siteAvatarUrl || DEFAULT_THUMB;
-                document.getElementById("cfgSiteFaviconUrlInput").value = taskConfig.siteFaviconUrl || "";
-                document.getElementById("cfgShowVerifiedTick").checked = taskConfig.showVerifiedTick !== false;
                 document.getElementById("cfgMarqueeEnabled").checked = taskConfig.marqueeEnabled !== false;
                 document.getElementById("cfgAnnouncementText").value = taskConfig.announcement || "";
                 document.getElementById("cfgMarqueeBadge").value = taskConfig.marqueeBadge || "Thông Báo";
                 document.getElementById("cfgMarqueeSpeed").value = taskConfig.marqueeSpeed || 24;
                 document.getElementById("cfgMarqueeStyle").value = taskConfig.marqueeStyle || "white";
-                const tCol = taskConfig.textColor || "#ffffff";
-                document.getElementById("cfgTextColorPicker").value = tCol;
-                document.getElementById("cfgTextColorHex").value = tCol;
                 document.getElementById("cfgBgMode").value = taskConfig.bgMode || "default";
                 document.getElementById("cfgBgUrl").value = taskConfig.bgUrl || "";
-                const ov = taskConfig.bgOverlay !== undefined ? taskConfig.bgOverlay : 36;
-                const cOp = taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 34;
-                const iOp = taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 42;
+                const ov = taskConfig.bgOverlay !== undefined ? taskConfig.bgOverlay : 45;
+                const cOp = taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 72;
+                const iOp = taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 76;
                 document.getElementById("cfgBgOverlay").value = ov;
                 document.getElementById("bgOverlayValLabel").textContent = ov + "%";
                 document.getElementById("cfgCardOpacity").value = cOp;
@@ -2562,8 +2364,7 @@
                 const c = generateKeyCode(); list.push(c);
                 await db.ref("keys").push({ license_key: c, status: "unused", duration: dur, devices: devs, note: "Bulk", created_at: now.toISOString(), expires_at });
             }
-            copyTextSafe(list.join("
-"), `Đã tạo & copy ${count} key!`);
+            copyTextSafe(list.join("\n"), `Đã tạo & copy ${count} key!`);
         }
 
         function exportSystemBackupJson() {
@@ -2709,4 +2510,4 @@
         });
     </script>
 </body>
-</html>
+</html>v

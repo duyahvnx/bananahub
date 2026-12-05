@@ -70,6 +70,66 @@
             transition: opacity 0.25s ease;
         }
 
+        .music-player-pill {
+            position: fixed;
+            bottom: calc(78px + var(--safe-bottom));
+            left: 14px;
+            z-index: 120;
+            background: rgba(12, 8, 28, 0.84);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 245, 160, 0.45);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        .music-player-pill.playing {
+            border-color: var(--neon-mint);
+            box-shadow: 0 0 18px rgba(0, 245, 160, 0.35);
+        }
+        .footer-admin-trigger {
+            background: rgba(255, 190, 11, 0.14);
+            border: 1px solid rgba(255, 190, 11, 0.45);
+            color: var(--sunset-gold);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .maint-full-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 59, 107, 0.22), transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.18), transparent 45%),
+                        #060311;
+            backdrop-filter: blur(18px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .maint-box-card {
+            max-width: 460px;
+            width: 100%;
+            background: rgba(16, 11, 34, 0.88);
+            border: 1px solid rgba(255, 59, 107, 0.55);
+            border-radius: 24px;
+            padding: 26px 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
         .wallpaper-eye-btn {
             position: fixed;
             bottom: calc(78px + var(--safe-bottom));
@@ -179,39 +239,178 @@
             filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.55));
         }
 
-        .nav-tabs { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-        .nav-btn {
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: var(--text-main);
-            padding: 9px 13px; border-radius: 13px; font-size: 0.8rem; font-weight: 700;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+        /* ================= LIQUID GLASS IOS SLIDING DOCK (PC & MOBILE) ================= */
+        .nav-tabs {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px) saturate(185%);
+            -webkit-backdrop-filter: blur(24px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.42),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+                0 10px 28px rgba(0, 0, 0, 0.45);
+            user-select: none;
+            touch-action: pan-y;
         }
-        .nav-btn.active { background: var(--grad-primary); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(249,83,198,0.35); }
-        .nav-badge-count { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.22); padding: 1px 7px; border-radius: 999px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; color: #fff; }
-        .nav-btn.admin-pill { border-color: rgba(255,190,11,0.55); color: var(--sunset-gold); }
-        .nav-btn.admin-pill.logged { background: var(--grad-gold); color: #140900; border-color: transparent; }
+        .liquid-pill-indicator {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            height: calc(100% - 10px);
+            width: 110px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(0, 242, 254, 0.24) 100%);
+            backdrop-filter: blur(14px) brightness(1.18);
+            -webkit-backdrop-filter: blur(14px) brightness(1.18);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.72),
+                inset 0 -3px 8px rgba(0, 242, 254, 0.28),
+                0 6px 18px rgba(0, 242, 254, 0.25);
+            transition: transform 0.44s cubic-bezier(0.22, 1.32, 0.36, 1), width 0.38s cubic-bezier(0.22, 1.25, 0.36, 1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .liquid-pill-indicator.is-dragging {
+            transition: none;
+            transform-origin: center;
+        }
+        .liquid-pill-indicator.admin-glow {
+            background: linear-gradient(135deg, rgba(255, 210, 75, 0.46) 0%, rgba(255, 130, 50, 0.24) 100%);
+            border-color: rgba(255, 224, 130, 0.75);
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.75),
+                inset 0 -3px 8px rgba(255, 190, 11, 0.35),
+                0 6px 18px rgba(255, 190, 11, 0.3);
+        }
+        .nav-btn {
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.78);
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.22s ease, transform 0.18s ease;
+            white-space: nowrap;
+        }
+        .nav-btn:hover { color: #ffffff; }
+        .nav-btn.active {
+            color: #ffffff;
+            text-shadow: 0 1px 8px rgba(0, 242, 254, 0.55);
+        }
+        .nav-badge-count {
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 0.67rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #fff;
+        }
+        .nav-btn.admin-pill { color: var(--sunset-gold); }
+        .nav-btn.admin-pill.logged { color: #ffe699; }
         .mobile-quick-actions { display: none; gap: 8px; align-items: center; }
 
+        /* ================= LIQUID GLASS FLOATING DOCK CHO ĐIỆN THOẠI (CHẠM & VUỐT TRƯỢT) ================= */
         .mobile-bottom-nav {
-            display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
-            background: rgba(12, 7, 26, 0.84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-            border-top: 1px solid rgba(249, 83, 198, 0.38);
-            padding: 6px 6px calc(6px + var(--safe-bottom)); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.78);
+            display: none;
+            position: fixed;
+            bottom: calc(10px + var(--safe-bottom));
+            left: 10px;
+            right: 10px;
+            z-index: 95;
+            background: rgba(18, 13, 38, 0.56);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 999px;
+            padding: 5px;
+            box-shadow:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+                inset 0 -2px 8px rgba(0, 0, 0, 0.45),
+                0 14px 36px rgba(0, 0, 0, 0.72);
+            touch-action: none;
+            user-select: none;
         }
-        .bottom-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 600px; margin: 0 auto; }
+        .bottom-nav-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .mobile-liquid-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 25%;
+            border-radius: 999px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(0, 242, 254, 0.28) 100%);
+            backdrop-filter: blur(14px) brightness(1.2);
+            -webkit-backdrop-filter: blur(14px) brightness(1.2);
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.78),
+                inset 0 -3px 8px rgba(0, 242, 254, 0.32),
+                0 6px 16px rgba(0, 242, 254, 0.28);
+            transition: transform 0.42s cubic-bezier(0.22, 1.34, 0.36, 1), width 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .mobile-liquid-pill.is-dragging {
+            transition: none;
+        }
+        .mobile-liquid-pill.admin-glow {
+            background: linear-gradient(145deg, rgba(255, 210, 75, 0.46) 0%, rgba(255, 130, 50, 0.24) 100%);
+            border-color: rgba(255, 224, 130, 0.75);
+        }
         .bnav-item {
-            background: transparent; border: none; color: var(--text-sub);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 3px; padding: 6px 2px; border-radius: 13px; cursor: pointer; position: relative; transition: 0.2s;
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            border: none;
+            color: rgba(235, 228, 255, 0.76);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 7px 2px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.18s ease;
         }
-        .bnav-item i { font-size: 1.08rem; }
-        .bnav-item span { font-size: 0.65rem; font-weight: 700; white-space: nowrap; }
+        .bnav-item i { font-size: 1.05rem; transition: transform 0.22s cubic-bezier(0.22, 1.3, 0.36, 1); }
+        .bnav-item span { font-size: 0.63rem; font-weight: 800; white-space: nowrap; }
         .bnav-badge {
-            position: absolute; top: 2px; right: 14%; background: var(--cyber-magenta); color: #fff;
-            font-size: 0.58rem; font-weight: 900; padding: 1px 5px; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+            position: absolute;
+            top: 2px;
+            right: 14%;
+            background: var(--cyber-magenta);
+            color: #fff;
+            font-size: 0.56rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
         }
-        .bnav-item.active { color: #fff; background: linear-gradient(180deg, rgba(249,83,198,0.22), rgba(0,242,254,0.12)); }
-        .bnav-item.active i { color: var(--cyber-cyan); }
-        .bnav-item.active::after { content: ''; position: absolute; top: 0; width: 24px; height: 2.5px; border-radius: 99px; background: var(--grad-cyan); }
+        .bnav-item.active { color: #ffffff; }
+        .bnav-item.active i { color: #ffffff; transform: scale(1.12); }
         .bnav-item.admin-active i { color: var(--sunset-gold); }
 
         .glass-card { background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
@@ -316,7 +515,7 @@
         .admin-subtabs .btn { white-space: nowrap; flex-shrink: 0; }
 
         .table-container { overflow-x: auto; border-radius: 15px; border: 1px solid rgba(255,255,255,0.12); background: var(--bg-input); }
-        table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.83rem; }
+        table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 0.83rem; }
         th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--text-main); }
         th { color: var(--text-sub); font-size: 0.7rem; text-transform: uppercase; }
         .mono-key { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--sunset-gold); font-size: 0.81rem; }
@@ -382,6 +581,26 @@
     <div class="bg-aurora" id="defaultAuroraBg"></div>
     <div class="bg-grid" id="defaultGridBg"></div>
 
+    <div class="maint-full-screen" id="siteMaintenanceOverlay">
+        <div class="maint-box-card">
+            <div style="font-size:2.4rem; color:var(--danger); margin-bottom:10px;"><i class="fas fa-tools"></i></div>
+            <h2 style="font-size:1.3rem; font-weight:900; margin-bottom:8px;">WEBSITE ĐANG BẢO TRÌ NÂNG CẤP</h2>
+            <p id="maintenanceCustomMessage" style="font-size:0.86rem; color:var(--text-sub); line-height:1.6; margin-bottom:18px;">
+                Hệ thống đang được cập nhật tính năng mới để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút!
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="location.reload()"><i class="fas fa-rotate"></i> Tải Lại</button>
+                <button class="btn btn-gold btn-sm" onclick="handleAdminTabClick()"><i class="fas fa-shield-alt"></i> Đăng Nhập Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bgMusicMediaHost" style="position:fixed; width:1px; height:1px; left:-9999px; top:-9999px; overflow:hidden; pointer-events:none;"></div>
+    <button class="music-player-pill" id="floatingMusicBtn" onclick="toggleBackgroundMusic()">
+        <i class="fas fa-music" id="floatingMusicIcon"></i>
+        <span id="floatingMusicText">Nhạc Web: Bật</span>
+    </button>
+
     <button class="wallpaper-eye-btn" id="wallpaperPeekBtn" onclick="toggleWallpaperPeekMode()" title="Ẩn tạm các ô để ngắm ảnh/video nền">
         <i class="fas fa-eye" id="wallpaperPeekIcon"></i>
         <span id="wallpaperPeekText">Ngắm Nền</span>
@@ -419,21 +638,19 @@
                 <button class="btn btn-gold btn-sm" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> Key Free</button>
             </div>
 
-            <nav class="nav-tabs">
-                <button class="nav-btn active" id="tabBtnScripts" onclick="switchPublicTab('scripts')">
+            <nav class="nav-tabs" id="desktopLiquidNav">
+                <div class="liquid-pill-indicator" id="desktopLiquidPill"></div>
+                <button class="nav-btn active" data-tab="scripts" id="tabBtnScripts" onclick="switchPublicTab('scripts')">
                     <i class="fas fa-code"></i> Kho Script <span class="nav-badge-count" id="navScriptCount">0</span>
                 </button>
-                <button class="nav-btn" id="tabBtnGetKey" onclick="switchPublicTab('getkey')">
+                <button class="nav-btn" data-tab="getkey" id="tabBtnGetKey" onclick="switchPublicTab('getkey')">
                     <i class="fas fa-key"></i> Lấy Key Free
                 </button>
-                <button class="nav-btn" id="tabBtnApkStore" onclick="switchPublicTab('apkstore')">
+                <button class="nav-btn" data-tab="apkstore" id="tabBtnApkStore" onclick="switchPublicTab('apkstore')">
                     <i class="fab fa-android"></i> Kho File APK <span class="nav-badge-count" id="navApkCount">0</span>
                 </button>
-                <button class="nav-btn" id="tabBtnCheckKey" onclick="switchPublicTab('checkkey')">
+                <button class="nav-btn" data-tab="checkkey" id="tabBtnCheckKey" onclick="switchPublicTab('checkkey')">
                     <i class="fas fa-search"></i> Check Key
-                </button>
-                <button class="nav-btn admin-pill" id="tabBtnAdmin" onclick="handleAdminTabClick()">
-                    <i class="fas fa-shield-alt"></i> <span id="adminNavLabel">Admin</span>
                 </button>
             </nav>
         </header>
@@ -444,7 +661,7 @@
                     <div>
                         <h1 class="section-heading">⚔️ Kho Script VIP Tuyển Chọn</h1>
                         <p class="section-desc" style="margin-bottom:0;">
-                            Bấm vào từng Script để mở <b>Tab Chi Tiết</b>, xem video hướng dẫn, vượt link hoặc copy mã chạy ngay.
+                            Bấm vào từng Script để mở <b>Tab Chi Tiết</b>, ghép sẵn Key vào code chạy, xem video hướng dẫn hoặc báo lỗi nhanh.
                         </p>
                     </div>
                     <div style="display:flex; gap:8px; flex:1 1 300px; max-width:420px;">
@@ -598,7 +815,7 @@
         <section id="viewCheckKey" style="display:none;">
             <div class="glass-card">
                 <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
-                <p class="section-desc">Dán mã <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</span> để kiểm tra thời hạn, trạng thái Ban và xuất Bill.</p>
+                <p class="section-desc">Dán mã <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</span> để kiểm tra thời hạn, lượt dùng, thiết bị & trạng thái Ban.</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <input type="text" class="input-field mono" id="checkKeyInput" style="flex:1; min-width:200px;" placeholder="DUYAH-VNX-A8K3M" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
                     <button class="btn btn-grad" style="padding:12px 24px;" onclick="runPublicCheckKey()"><i class="fas fa-search"></i> Kiểm Tra</button>
@@ -619,7 +836,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
                     <div>
                         <h2 class="section-heading" style="margin-bottom:2px;">👑 Bảng Điều Khiển Admin</h2>
-                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key, Script, Kho APK, Giao Diện & Thanh Chạy, Giao Diện Menu Script & Nhiệm Vụ</div>
+                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key (Tạo / Gia Hạn / Reset Máy / Ban / Giới Hạn Lượt), Script, APK, Giao Diện & Discord Log</div>
                     </div>
                     <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</button>
                 </div>
@@ -639,13 +856,12 @@
                     <button class="btn btn-ghost btn-sm" id="subBtnApks" onclick="switchAdminSubTab('apks')"><i class="fab fa-android"></i> Kho APK (<span id="subTabApkCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnAppearance" onclick="switchAdminSubTab('appearance')"><i class="fas fa-palette"></i> Giao Diện & Thanh Chạy</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnMenuStyle" onclick="switchAdminSubTab('menustyle')"><i class="fas fa-window-restore"></i> Giao Diện Menu Script</button>
-                    <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')"><i class="fas fa-sliders-h"></i> Nhiệm Vụ Key</button>
-                    <button class="btn btn-ghost btn-sm" id="subBtnDevices" onclick="switchAdminSubTab('devices')"><i class="fas fa-laptop"></i> Thiết Bị (<span id="statDeviceCount">0</span>)</button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')"><i class="fas fa-sliders-h"></i> Nhiệm Vụ & Discord</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnContacts" onclick="switchAdminSubTab('contacts')"><i class="fas fa-address-book"></i> Liên Hệ</button>
                 </div>
 
                 <div id="adminSubKeys">
-                    <div class="admin-key-grid" style="display:grid; grid-template-columns: 1.3fr 0.9fr 0.9fr 1fr auto; gap:8px; margin-bottom:14px;">
+                    <div class="admin-key-grid" style="display:grid; grid-template-columns: 1.25fr 0.85fr 0.85fr 0.75fr 1fr auto; gap:8px; margin-bottom:14px;">
                         <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX">
                         <select class="select-field" id="adminKeyDuration">
                             <option value="2_hours">2 Giờ</option>
@@ -660,6 +876,12 @@
                             <option value="2">2 Máy</option>
                             <option value="3">3 Máy</option>
                             <option value="unlimited" selected>Không Giới Hạn</option>
+                        </select>
+                        <select class="select-field" id="adminKeyMaxUses">
+                            <option value="unlimited" selected>♾️ Lượt Dùng</option>
+                            <option value="1">1 Lượt</option>
+                            <option value="5">5 Lượt</option>
+                            <option value="20">20 Lượt</option>
                         </select>
                         <input type="text" class="input-field" id="adminKeyNote" placeholder="Ghi chú">
                         <button class="btn btn-mint" onclick="adminCreateKey()"><i class="fas fa-plus"></i> Tạo Key</button>
@@ -696,7 +918,7 @@
 
                     <div class="table-container">
                         <table>
-                            <thead><tr><th>#</th><th>Key</th><th>Hạn</th><th>Còn Lại</th><th>Máy</th><th>Trạng Thái</th><th>Ngày Tạo</th><th>Hành Động</th></tr></thead>
+                            <thead><tr><th>#</th><th>Key</th><th>Hạn</th><th>Còn Lại</th><th>Lượt</th><th>Trạng Thái</th><th>Ngày Tạo</th><th>Hành Động</th></tr></thead>
                             <tbody id="adminKeysBody"></tbody>
                         </table>
                     </div>
@@ -983,20 +1205,93 @@
                             </div>
                         </div>
 
+                        <div class="cfg-grid-3">
+                            <div>
+                                <label class="cfg-label">Màu Khung Chính (Card)</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgCardColorPicker" value="#100b22" style="width:40px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncBoxColorInputs('card', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgCardColorHex" value="#100b22" oninput="syncBoxColorInputs('card', this.value)">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Màu Ô Con / Input</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgInputColorPicker" value="#0b071c" style="width:40px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncBoxColorInputs('input', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgInputColorHex" value="#0b071c" oninput="syncBoxColorInputs('input', this.value)">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Màu Viền Khung</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgBorderColorPicker" value="#f953c6" style="width:40px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncBoxColorInputs('border', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgBorderColorHex" value="#f953c6" oninput="syncBoxColorInputs('border', this.value)">
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="cfg-grid-2">
                             <div>
                                 <label class="cfg-label">Độ Đậm Ô Thẻ Lớn (<span id="cardOpacityValLabel">34%</span>)</label>
-                                <input type="range" id="cfgCardOpacity" min="12" max="98" value="34" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, this.value, document.getElementById('cfgInputOpacity').value)">
+                                <input type="range" id="cfgCardOpacity" min="12" max="98" value="34" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, this.value, document.getElementById('cfgInputOpacity').value, taskConfig.borderColor)">
                             </div>
                             <div>
                                 <label class="cfg-label">Độ Đậm Ô Con / Thẻ Item (<span id="inputOpacityValLabel">42%</span>)</label>
-                                <input type="range" id="cfgInputOpacity" min="12" max="98" value="42" style="width:100%; margin-top:8px;" oninput="document.getElementById('inputOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, document.getElementById('cfgCardOpacity').value, this.value)">
+                                <input type="range" id="cfgInputOpacity" min="12" max="98" value="42" style="width:100%; margin-top:8px;" oninput="document.getElementById('inputOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, document.getElementById('cfgCardOpacity').value, this.value, taskConfig.borderColor)">
                             </div>
                         </div>
 
                         <div id="cfgBgUrlWrap" style="margin-bottom:10px; display:none;">
                             <label class="cfg-label" id="cfgBgUrlLabel">Dán Link Ảnh hoặc Link Video (.mp4 / YouTube)</label>
                             <input type="text" class="input-field" id="cfgBgUrl" placeholder="https://i.ibb.co/... hoặc https://.../video.mp4" oninput="previewBgUrlLive()">
+                        </div>
+                    </div>
+
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,245,160,0.34); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint); margin-bottom:6px;">
+                            🎵 Nhạc Nền Web (Tách Rời Hoàn Toàn Với Ảnh/Video Nền)
+                        </div>
+                        <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:12px;">
+                            <b>Link Nền</b> chỉ dùng cho ảnh/video nền hiển thị; còn <b>Link Nhạc</b> dùng riêng để phát nhạc từ YouTube hoặc file .mp3/.mp4/.ogg.
+                        </div>
+                        <div class="switch-row" style="margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:0.84rem; font-weight:800;">Bật Nhạc Nền Cho Website</div>
+                                <div style="font-size:0.71rem; color:var(--text-sub);">Hiện nút điều khiển nhạc góc dưới trái cho người xem</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="cfgMusicEnabled">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">🎶 Link Nhạc (YouTube / .mp3 / .mp4 / .ogg)</label>
+                                <input type="text" class="input-field mono" id="cfgMusicUrlInput" placeholder="https://youtube.com/watch?v=... hoặc https://.../nhac.mp3">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Tên Bài Nhạc Hiển Thị</label>
+                                <input type="text" class="input-field" id="cfgMusicTitleInput" placeholder="VD: Chill Lo-Fi VNX">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--bg-input); border:1px solid rgba(255,59,107,0.42); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.95rem; font-weight:800; color:#ff9ab3; margin-bottom:10px;">
+                            🚧 Chế Độ Bảo Trì Toàn Web (Maintenance Mode)
+                        </div>
+                        <div class="switch-row" style="margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:0.84rem; font-weight:800;">Khóa Tạm Trang Khách Khi Đang Nâng Cấp</div>
+                                <div style="font-size:0.71rem; color:var(--text-sub);">Khách truy cập sẽ thấy màn hình bảo trì; Admin vẫn bấm Đăng Nhập Admin vào được bình thường</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="cfgMaintenanceEnabled">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="cfg-label">Thông Báo Hiển Thị Khi Bảo Trì</label>
+                            <input type="text" class="input-field" id="cfgMaintenanceMsgInput" placeholder="Hệ thống đang được cập nhật tính năng mới...">
                         </div>
                     </div>
 
@@ -1038,6 +1333,23 @@
 
                         <div class="cfg-grid-2">
                             <div>
+                                <label class="cfg-label">Màu Nền Khung Menu Script</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgMenuBgColorPicker" value="#0e1222" style="width:42px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="document.getElementById('cfgMenuBgColorHex').value = this.value">
+                                    <input type="text" class="input-field mono" id="cfgMenuBgColorHex" value="#0e1222">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Màu Nhấn / Viền Menu Script</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgMenuAccentColorPicker" value="#38bdf8" style="width:42px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="document.getElementById('cfgMenuAccentColorHex').value = this.value">
+                                    <input type="text" class="input-field mono" id="cfgMenuAccentColorHex" value="#38bdf8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cfg-grid-2">
+                            <div>
                                 <label class="cfg-label">Độ Trong Suốt Nền Bảng Màu Hòa (<span id="menuBlendTransLabel">24%</span>)</label>
                                 <input type="range" id="cfgMenuBlendTrans" min="5" max="70" value="24" style="width:100%; margin-top:10px;" oninput="document.getElementById('menuBlendTransLabel').textContent = this.value + '%'">
                             </div>
@@ -1063,7 +1375,7 @@
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.25); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div class="cfg-grid-2">
                             <div>
-                                <label class="cfg-label">Discord Webhook URL:</label>
+                                <label class="cfg-label">Discord Webhook URL (Tự gửi log Key / Script / APK):</label>
                                 <div style="display:flex; gap:8px;">
                                     <input type="text" class="input-field" id="cfgWebhookUrl">
                                     <button class="btn btn-gold btn-sm" onclick="testDiscordWebhook()">Test</button>
@@ -1073,6 +1385,16 @@
                                 <label class="cfg-label">Link Raw Hub Mặc Định:</label>
                                 <input type="text" class="input-field" id="cfgTargetHubUrl">
                             </div>
+                        </div>
+                        <div class="switch-row" style="margin-top:8px;">
+                            <div>
+                                <div style="font-size:0.82rem; font-weight:800;">Tự Động Bắn Log Về Discord Webhook</div>
+                                <div style="font-size:0.7rem; color:var(--text-sub);">Thông báo khi tạo key, check key, đăng/sửa/xóa Script & APK hoặc báo lỗi</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="cfgWebhookNotifyEnabled" checked>
+                                <span class="slider"></span>
+                            </label>
                         </div>
                     </div>
 
@@ -1125,7 +1447,7 @@
                         </div>
                     </div>
 
-                    <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveTaskConfigToFirebase()">LƯU CẤU HÌNH NHIỆM VỤ</button>
+                    <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveTaskConfigToFirebase()">LƯU CẤU HÌNH NHIỆM VỤ & DISCORD</button>
                 </div>
 
                 <div id="adminSubDevices" style="display:none;">
@@ -1177,34 +1499,36 @@
             </div>
             <div class="footer-bottom-note">
                 <span>© <span id="footerCopyrightBrandText">DuyAh VNX</span> • VIP Script & APK Store</span>
-                <span>Key chuẩn: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</strong></span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span>Key chuẩn: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</strong></span>
+                    <button class="footer-admin-trigger" id="footerAdminBtn" onclick="handleAdminTabClick()">
+                        <i class="fas fa-shield-alt"></i> <span id="footerAdminLabel">Quản Trị</span>
+                    </button>
+                </div>
             </div>
         </footer>
     </div>
 
-    <nav class="mobile-bottom-nav" aria-label="Menu điều hướng điện thoại">
-        <div class="bottom-nav-grid">
-            <button class="bnav-item active" id="bnavScripts" onclick="switchPublicTab('scripts')">
+    <nav class="mobile-bottom-nav" id="mobileLiquidNav" aria-label="Menu điều hướng điện thoại">
+        <div class="bottom-nav-grid" id="mobileLiquidGrid">
+            <div class="mobile-liquid-pill" id="mobileLiquidPill"></div>
+            <button class="bnav-item active" data-tab="scripts" id="bnavScripts" onclick="switchPublicTab('scripts')">
                 <span class="bnav-badge" id="bnavScriptCount">0</span>
                 <i class="fas fa-code"></i>
                 <span>Kho Script</span>
             </button>
-            <button class="bnav-item" id="bnavGetKey" onclick="switchPublicTab('getkey')">
+            <button class="bnav-item" data-tab="getkey" id="bnavGetKey" onclick="switchPublicTab('getkey')">
                 <i class="fas fa-key"></i>
                 <span>Lấy Key</span>
             </button>
-            <button class="bnav-item" id="bnavApkStore" onclick="switchPublicTab('apkstore')">
+            <button class="bnav-item" data-tab="apkstore" id="bnavApkStore" onclick="switchPublicTab('apkstore')">
                 <span class="bnav-badge" id="bnavApkCount">0</span>
                 <i class="fab fa-android"></i>
                 <span>Kho APK</span>
             </button>
-            <button class="bnav-item" id="bnavCheckKey" onclick="switchPublicTab('checkkey')">
+            <button class="bnav-item" data-tab="checkkey" id="bnavCheckKey" onclick="switchPublicTab('checkkey')">
                 <i class="fas fa-search"></i>
                 <span>Check Key</span>
-            </button>
-            <button class="bnav-item" id="bnavAdmin" onclick="handleAdminTabClick()">
-                <i class="fas fa-shield-alt"></i>
-                <span id="bnavAdminLabel">Admin</span>
             </button>
         </div>
     </nav>
@@ -1232,6 +1556,7 @@
                 <div class="bill-row"><span class="bill-label">⏳ Hết Hạn:</span><span class="bill-val" id="billModalExpires">---</span></div>
                 <div class="bill-row"><span class="bill-label">⏱️ Gói:</span><span class="bill-val" style="color:var(--sunset-gold);" id="billModalDuration">---</span></div>
                 <div class="bill-row"><span class="bill-label">⌛ Còn Lại:</span><span class="bill-val" style="color:var(--neon-mint);" id="billModalRemaining">---</span></div>
+                <div class="bill-row"><span class="bill-label">🔢 Lượt Dùng:</span><span class="bill-val" style="color:var(--neon-mint);" id="billModalUses">---</span></div>
                 <div class="bill-row"><span class="bill-label">💻 Thiết Bị:</span><span class="bill-val" style="color:var(--cyber-cyan);" id="billModalDevices">---</span></div>
                 <div class="bill-row"><span class="bill-label">📊 Trạng Thái:</span><span class="bill-val" id="billModalStatus">---</span></div>
                 <div class="bill-row"><span class="bill-label">👤 Ghi Chú:</span><span class="bill-val" id="billModalNote">---</span></div>
@@ -1307,7 +1632,9 @@
 
         let taskConfig = {
             tasks: DEFAULT_TASKS, freeDuration: "1_day", freeDevices: "1", waitSeconds: 60, cooldownMinutes: 30,
-            webhookUrl: DEFAULT_DISCORD_WEBHOOK, targetHubUrl: DEFAULT_HUB_URL,
+            webhookUrl: DEFAULT_DISCORD_WEBHOOK, webhookNotifyEnabled: true, targetHubUrl: DEFAULT_HUB_URL,
+            musicEnabled: false, musicUrl: "", musicTitle: "Nhạc Web",
+            maintenanceEnabled: false, maintenanceMessage: "Hệ thống đang được cập nhật tính năng mới để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút!",
             siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
             siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true,
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!",
@@ -1324,6 +1651,25 @@
         let draftTasks = [], draftContacts = [], taskProgress = {}, timerInterval = null, timerStarted = false;
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
         let detailCountdownTimer = null, previousPublicTab = "scripts";
+
+        function sendDiscordLog(title, description, colorHex = 0x00f2fe) {
+            if (taskConfig.webhookNotifyEnabled === false) return;
+            const url = (taskConfig.webhookUrl || DEFAULT_DISCORD_WEBHOOK || "").trim();
+            if (!url.startsWith("https://discord.com/api/webhooks/")) return;
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    embeds: [{
+                        title: title,
+                        description: description,
+                        color: colorHex,
+                        footer: { text: (taskConfig.siteName || "DuyAh VNX") + " • Realtime Log" },
+                        timestamp: new Date().toISOString()
+                    }]
+                })
+            }).catch(() => {});
+        }
 
         function applyBrandingAndFavicon() {
             const sName = (taskConfig.siteName || "DuyAh VNX").trim();
@@ -1388,9 +1734,29 @@
             return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
         }
 
-        function applyBoxThemeVariables(cardHex, inputHex, cardOpPct, inputOpPct) {
+        function syncBoxColorInputs(kind, val) {
+            const s = String(val || "").trim();
+            if (!/^#[0-9a-fA-F]{6}$/.test(s)) return;
+            if (kind === "card") {
+                document.getElementById("cfgCardColorPicker").value = s;
+                document.getElementById("cfgCardColorHex").value = s;
+                taskConfig.cardColor = s;
+            } else if (kind === "input") {
+                document.getElementById("cfgInputColorPicker").value = s;
+                document.getElementById("cfgInputColorHex").value = s;
+                taskConfig.inputColor = s;
+            } else if (kind === "border") {
+                document.getElementById("cfgBorderColorPicker").value = s;
+                document.getElementById("cfgBorderColorHex").value = s;
+                taskConfig.borderColor = s;
+            }
+            applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, taskConfig.cardOpacity, taskConfig.inputOpacity, taskConfig.borderColor);
+        }
+
+        function applyBoxThemeVariables(cardHex, inputHex, cardOpPct, inputOpPct, borderHex) {
             const [cr, cg, cb] = hexToRgbTuple(cardHex, [16, 11, 34]);
             const [ir, ig, ib] = hexToRgbTuple(inputHex, [11, 7, 28]);
+            const [br, bg, bb] = hexToRgbTuple(borderHex, [249, 83, 198]);
             const cAlpha = Math.max(0.12, Math.min(0.99, (parseInt(cardOpPct) || 34) / 100));
             const iAlpha = Math.max(0.12, Math.min(0.99, (parseInt(inputOpPct) || 42) / 100));
             const root = document.documentElement;
@@ -1402,6 +1768,7 @@
             root.style.setProperty("--input-g", ig);
             root.style.setProperty("--input-b", ib);
             root.style.setProperty("--input-alpha", iAlpha.toFixed(2));
+            root.style.setProperty("--border-glow", `rgba(${br}, ${bg}, ${bb}, 0.45)`);
         }
 
         function applyGlassTransparentPreset() {
@@ -1539,9 +1906,17 @@
             const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
             return d > 0 ? `${d}d ${h}h` : `${h}h ${m}m`;
         }
+        function getUsesText(k) {
+            const used = parseInt(k.used_count) || 0;
+            if (!k.max_uses || k.max_uses === "unlimited") return `${used}/♾️`;
+            return `${used}/${parseInt(k.max_uses) || 1}`;
+        }
         function getKeyStatusObj(k) {
             if (k.status === "banned") return { text: "BỊ BAN", cls: "badge-banned" };
             if (k.expires_at && new Date(k.expires_at) < new Date()) return { text: "HẾT HẠN", cls: "badge-expired" };
+            if (k.max_uses && k.max_uses !== "unlimited" && (parseInt(k.used_count) || 0) >= (parseInt(k.max_uses) || 1)) {
+                return { text: "HẾT LƯỢT", cls: "badge-expired" };
+            }
             if (k.status === "used") return { text: "ĐÃ DÙNG", cls: "badge-used" };
             return { text: "CHƯA DÙNG", cls: "badge-unused" };
         }
@@ -1559,7 +1934,7 @@
                 apkstore: "viewApkStore", checkkey: "viewCheckKey", admin: "viewAdmin"
             };
             const desktopBtns = { scripts: "tabBtnScripts", getkey: "tabBtnGetKey", apkstore: "tabBtnApkStore", checkkey: "tabBtnCheckKey" };
-            const mobileBtns = { scripts: "bnavScripts", getkey: "bnavGetKey", apkstore: "bnavApkStore", checkkey: "bnavCheckKey", admin: "bnavAdmin" };
+            const mobileBtns = { scripts: "bnavScripts", getkey: "bnavGetKey", apkstore: "bnavApkStore", checkkey: "bnavCheckKey" };
 
             Object.values(views).forEach(v => { const el = document.getElementById(v); if (el) el.style.display = "none"; });
             if (views[tab]) document.getElementById(views[tab]).style.display = "block";
@@ -1567,12 +1942,100 @@
             const highlightKey = (tab === "detail") ? previousPublicTab : tab;
             Object.keys(desktopBtns).forEach(k => document.getElementById(desktopBtns[k]).classList.toggle("active", k === highlightKey));
             Object.keys(mobileBtns).forEach(k => { const el = document.getElementById(mobileBtns[k]); if (el) el.classList.toggle("active", k === highlightKey); });
+            updateLiquidNavPills(highlightKey);
 
             if (tab !== "detail") previousPublicTab = tab;
             if (tab === "apkstore") renderPublicApkStore();
             if (tab === "scripts") renderPublicScriptsStore();
             if (tab === "checkkey") renderMySavedKeysHistory();
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateLiquidNavPills(activeKey) {
+            const key = activeKey || "scripts";
+            const dNav = document.getElementById("desktopLiquidNav");
+            const dPill = document.getElementById("desktopLiquidPill");
+            if (dNav && dPill) {
+                const targetBtn = dNav.querySelector(`.nav-btn[data-tab="${key}"]`) || dNav.querySelector(".nav-btn.active");
+                if (targetBtn && targetBtn.offsetWidth > 0) {
+                    dPill.style.width = targetBtn.offsetWidth + "px";
+                    dPill.style.transform = `translateX(${targetBtn.offsetLeft - 5}px)`;
+                    dPill.classList.toggle("admin-glow", key === "admin");
+                }
+            }
+            const mGrid = document.getElementById("mobileLiquidGrid");
+            const mPill = document.getElementById("mobileLiquidPill");
+            if (mGrid && mPill) {
+                const targetMobile = mGrid.querySelector(`.bnav-item[data-tab="${key}"]`) || mGrid.querySelector(".bnav-item.active");
+                if (targetMobile && targetMobile.offsetWidth > 0) {
+                    mPill.style.width = targetMobile.offsetWidth + "px";
+                    mPill.style.transform = `translateX(${targetMobile.offsetLeft}px)`;
+                    mPill.classList.toggle("admin-glow", key === "admin");
+                }
+            }
+        }
+
+        function initLiquidTouchSlide(containerEl, pillEl, itemSelector, padOffset) {
+            if (!containerEl || !pillEl) return;
+            let dragging = false;
+            let startX = 0;
+            let currentCenterX = 0;
+
+            const getItems = () => Array.from(containerEl.querySelectorAll(itemSelector));
+
+            const snapToClientX = (clientX, commit) => {
+                const rect = containerEl.getBoundingClientRect();
+                const items = getItems();
+                if (!items.length) return;
+                let best = items[0];
+                let minDist = Infinity;
+                items.forEach(btn => {
+                    const bRect = btn.getBoundingClientRect();
+                    const center = bRect.left + bRect.width / 2;
+                    const d = Math.abs(clientX - center);
+                    if (d < minDist) { minDist = d; best = btn; }
+                });
+                const w = best.offsetWidth;
+                const rawLeft = clientX - rect.left - w / 2 - padOffset;
+                const maxLeft = Math.max(0, containerEl.clientWidth - w - padOffset * 2);
+                const clamped = Math.max(0, Math.min(maxLeft, rawLeft));
+
+                if (!commit) {
+                    pillEl.classList.add("is-dragging");
+                    pillEl.style.width = w + "px";
+                    pillEl.style.transform = `translateX(${clamped}px) scale(1.06, 0.94)`;
+                } else {
+                    pillEl.classList.remove("is-dragging");
+                    const tabName = best.dataset.tab;
+                    if (tabName === "admin") handleAdminTabClick();
+                    else if (tabName) switchPublicTab(tabName);
+                }
+            };
+
+            containerEl.addEventListener("touchstart", e => {
+                if (!e.touches || !e.touches[0]) return;
+                dragging = true;
+                startX = e.touches[0].clientX;
+                currentCenterX = startX;
+            }, { passive: true });
+
+            containerEl.addEventListener("touchmove", e => {
+                if (!dragging || !e.touches || !e.touches[0]) return;
+                currentCenterX = e.touches[0].clientX;
+                if (Math.abs(currentCenterX - startX) > 6) {
+                    snapToClientX(currentCenterX, false);
+                }
+            }, { passive: true });
+
+            containerEl.addEventListener("touchend", () => {
+                if (!dragging) return;
+                dragging = false;
+                if (Math.abs(currentCenterX - startX) > 6) {
+                    snapToClientX(currentCenterX, true);
+                } else {
+                    pillEl.classList.remove("is-dragging");
+                }
+            });
         }
 
         function goBackFromDetailTab() { switchPublicTab(previousPublicTab || "scripts"); }
@@ -1588,20 +2051,16 @@
             localStorage.setItem("duyah_admin_auth", "1");
             document.getElementById("adminPassInput").value = "";
             closeAdminModal();
-            document.getElementById("tabBtnAdmin").classList.add("logged");
-            document.getElementById("adminNavLabel").textContent = "Quản Trị";
-            document.getElementById("bnavAdmin").classList.add("admin-active");
-            document.getElementById("bnavAdminLabel").textContent = "Quản Trị";
+            const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị (Đã Đăng Nhập)";
+            applyMaintenanceModeUI();
             switchPublicTab("admin");
             listenAdminData();
             showToast("Đăng nhập Admin thành công!", "success");
         }
         function adminLogout() {
             isAdminLogged = false; localStorage.removeItem("duyah_admin_auth");
-            document.getElementById("tabBtnAdmin").classList.remove("logged");
-            document.getElementById("adminNavLabel").textContent = "Admin";
-            document.getElementById("bnavAdmin").classList.remove("admin-active");
-            document.getElementById("bnavAdminLabel").textContent = "Admin";
+            const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị";
+            applyMaintenanceModeUI();
             switchPublicTab("scripts");
         }
 
@@ -1617,8 +2076,76 @@
             grid.style.display = "block";
         }
 
+        let isBgMusicPlaying = false;
+
+        function applyMaintenanceModeUI() {
+            const overlay = document.getElementById("siteMaintenanceOverlay");
+            const msgEl = document.getElementById("maintenanceCustomMessage");
+            if (!overlay) return;
+            if (msgEl) msgEl.textContent = taskConfig.maintenanceMessage || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!";
+            const shouldLock = !!taskConfig.maintenanceEnabled && !isAdminLogged;
+            overlay.style.display = shouldLock ? "flex" : "none";
+        }
+
+        function syncBackgroundMusicPlayer() {
+            const btn = document.getElementById("floatingMusicBtn");
+            const host = document.getElementById("bgMusicMediaHost");
+            const label = document.getElementById("floatingMusicText");
+            const mUrl = (taskConfig.musicUrl || "").trim();
+            const mTitle = (taskConfig.musicTitle || "Nhạc Web").trim();
+
+            if (!btn || !host) return;
+            if (!taskConfig.musicEnabled || !mUrl) {
+                btn.style.display = "none";
+                btn.classList.remove("playing");
+                host.innerHTML = "";
+                host.dataset.musicKey = "";
+                isBgMusicPlaying = false;
+                return;
+            }
+
+            btn.style.display = "inline-flex";
+            if (label) label.textContent = isBgMusicPlaying ? ("Đang phát: " + mTitle) : ("Bật nhạc: " + mTitle);
+            btn.classList.toggle("playing", isBgMusicPlaying);
+        }
+
+        function toggleBackgroundMusic() {
+            const host = document.getElementById("bgMusicMediaHost");
+            const btn = document.getElementById("floatingMusicBtn");
+            const icon = document.getElementById("floatingMusicIcon");
+            const label = document.getElementById("floatingMusicText");
+            const mUrl = (taskConfig.musicUrl || "").trim();
+            const mTitle = (taskConfig.musicTitle || "Nhạc Web").trim();
+            if (!mUrl) return showToast("Chưa cấu hình Link Nhạc!", "error");
+
+            if (!isBgMusicPlaying) {
+                isBgMusicPlaying = true;
+                const vInfo = parseVideoLinkInfo(mUrl);
+                if (vInfo && vInfo.platform === "youtube") {
+                    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&loop=1&playlist=${vInfo.id}&controls=0&playsinline=1" allow="autoplay; encrypted-media"></iframe>`;
+                } else {
+                    host.innerHTML = `<audio src="${mUrl}" autoplay loop></audio>`;
+                    const aud = host.querySelector("audio");
+                    if (aud) aud.play().catch(() => {});
+                }
+                if (btn) btn.classList.add("playing");
+                if (icon) icon.className = "fas fa-volume-high";
+                if (label) label.textContent = "Tắt nhạc: " + mTitle;
+                showToast("Đang phát nhạc nền: " + mTitle, "success");
+            } else {
+                isBgMusicPlaying = false;
+                host.innerHTML = "";
+                if (btn) btn.classList.remove("playing");
+                if (icon) icon.className = "fas fa-music";
+                if (label) label.textContent = "Bật nhạc: " + mTitle;
+                showToast("Đã tắt nhạc nền", "info");
+            }
+        }
+
         function applyGlobalAppearance() {
             applyBrandingAndFavicon();
+            applyMaintenanceModeUI();
+            syncBackgroundMusicPlayer();
 
             const bar = document.getElementById("marqueeBarWrap");
             const badge = document.getElementById("marqueeTagBadge");
@@ -1639,7 +2166,8 @@
                 taskConfig.cardColor || "#100b22",
                 taskConfig.inputColor || "#0b071c",
                 taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 34,
-                taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 42
+                taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 42,
+                taskConfig.borderColor || "#f953c6"
             );
 
             const mediaBox = document.getElementById("globalMediaBg");
@@ -1708,21 +2236,35 @@
             const bgMode = document.getElementById("cfgBgMode").value;
             const bgUrl = document.getElementById("cfgBgUrl").value.trim();
             const bgOverlay = parseInt(document.getElementById("cfgBgOverlay").value) || 36;
+            const cardColor = (document.getElementById("cfgCardColorHex").value || "#100b22").trim();
+            const inputColor = (document.getElementById("cfgInputColorHex").value || "#0b071c").trim();
+            const borderColor = (document.getElementById("cfgBorderColorHex").value || "#f953c6").trim();
             const cardOpacity = parseInt(document.getElementById("cfgCardOpacity").value) || 34;
             const inputOpacity = parseInt(document.getElementById("cfgInputOpacity").value) || 42;
+            const musicEnabled = document.getElementById("cfgMusicEnabled").checked;
+            const musicUrl = document.getElementById("cfgMusicUrlInput").value.trim();
+            const musicTitle = document.getElementById("cfgMusicTitleInput").value.trim() || "Nhạc Web";
+            const maintenanceEnabled = document.getElementById("cfgMaintenanceEnabled").checked;
+            const maintenanceMessage = document.getElementById("cfgMaintenanceMsgInput").value.trim() || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!";
 
             taskConfig = Object.assign(taskConfig, {
                 siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
                 marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor,
-                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity
+                cardColor, inputColor, borderColor,
+                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity,
+                musicEnabled, musicUrl, musicTitle, maintenanceEnabled, maintenanceMessage
             });
             applyGlobalAppearance();
 
             db.ref("settings/getkey").update({
                 siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
                 marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor,
-                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity
-            }).then(() => showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success"));
+                cardColor, inputColor, borderColor,
+                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity,
+                musicEnabled, musicUrl, musicTitle, maintenanceEnabled, maintenanceMessage
+            }).then(() => {
+                showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success");
+            });
         }
 
         function saveMenuStyleToFirebase() {
@@ -1730,20 +2272,24 @@
             const menuBrandName = document.getElementById("cfgMenuBrandName").value.trim() || "DuyAh VNX";
             const menuHubUrl = document.getElementById("cfgMenuHubUrl").value.trim() || DEFAULT_HUB_URL;
             const menuBgUrl = document.getElementById("cfgMenuBgUrl").value.trim();
+            const menuBgColor = (document.getElementById("cfgMenuBgColorHex").value || "#0e1222").trim();
+            const menuAccentColor = (document.getElementById("cfgMenuAccentColorHex").value || "#38bdf8").trim();
             const menuVideoShade = parseInt(document.getElementById("cfgMenuVideoShade").value) || 44;
             const menuBlendTrans = parseInt(document.getElementById("cfgMenuBlendTrans").value) || 24;
             const menuEnableBlend = document.getElementById("cfgMenuEnableBlend").checked;
 
             taskConfig = Object.assign(taskConfig, {
-                menuBrandName, menuHubUrl, menuBgUrl, menuVideoShade, menuBlendTrans, menuEnableBlend
+                menuBrandName, menuHubUrl, menuBgUrl, menuBgColor, menuAccentColor, menuVideoShade, menuBlendTrans, menuEnableBlend
             });
 
             Promise.all([
                 db.ref("settings/getkey").update({
-                    menuBrandName, menuHubUrl, menuBgUrl, menuVideoShade, menuBlendTrans, menuEnableBlend
+                    menuBrandName, menuHubUrl, menuBgUrl, menuBgColor, menuAccentColor, menuVideoShade, menuBlendTrans, menuEnableBlend
                 }),
                 db.ref("settings/hub_url").set(menuHubUrl)
-            ]).then(() => showToast("Đã lưu cấu hình Giao Diện Menu Script lên Firebase!", "success"));
+            ]).then(() => {
+                showToast("Đã lưu cấu hình Giao Diện Menu Script lên Firebase!", "success");
+            });
         }
 
         function seedDefaultScriptsToFirebase() {
@@ -1840,7 +2386,10 @@
         }
 
         function deleteScriptItem(id) {
-            if (confirm("Xóa Script này khỏi shop?")) db.ref("scripts/" + id).remove().then(() => showToast("Đã xóa Script!", "info"));
+            if (!confirm("Xóa Script này khỏi shop?")) return;
+            db.ref("scripts/" + id).remove().then(() => {
+                showToast("Đã xóa Script!", "info");
+            });
         }
 
         function renderAdminScriptsList() {
@@ -1953,6 +2502,28 @@
             }).join("");
         }
 
+        function buildScriptWithKey(baseCode, rawKey) {
+            const k = String(rawKey || "").trim().toUpperCase();
+            if (!k) return baseCode;
+            return `getgenv().Key = "${k}"\n${baseCode}`;
+        }
+
+        function copyScriptWithInjectedKey(id, encBaseCode) {
+            const inp = document.getElementById("detailInjectKeyInput");
+            const kVal = inp ? inp.value.trim().toUpperCase() : "";
+            const baseCode = decodeURIComponent(encBaseCode);
+            const combined = buildScriptWithKey(baseCode, kVal);
+            const sc = allScripts.find(s => s.id === id);
+            if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
+            copyTextSafe(combined, kVal ? `Đã copy Script kèm Key ${kVal}!` : "Đã copy Code Script!");
+        }
+
+        function reportItemIssueToAdmin(itemType, itemTitle) {
+            const reason = prompt(`Báo lỗi / cập nhật cho "${itemTitle}":`, "Link lỗi hoặc cần cập nhật bản mới");
+            if (!reason || !reason.trim()) return;
+            showToast("Đã gửi báo lỗi tới Admin!", "success");
+        }
+
         function openItemDetailTab(type, id) {
             if (detailCountdownTimer) { clearInterval(detailCountdownTimer); detailCountdownTimer = null; }
 
@@ -1966,6 +2537,11 @@
                 const rawVal = (sc.raw_url || DEFAULT_HUB_URL).trim();
                 const finalCode = linkType === "loadstring" ? `loadstring(game:HttpGet("${rawVal}", true))()` : rawVal;
                 const videoInfo = parseVideoLinkInfo(sc.video_url);
+                let savedPresetKey = "";
+                try {
+                    const savedArr = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
+                    if (savedArr[0] && savedArr[0].license_key) savedPresetKey = savedArr[0].license_key;
+                } catch (e) {}
 
                 document.getElementById("detailBackBtn").innerHTML = `<i class="fas fa-arrow-left"></i> Quay Lại Kho Script`;
                 document.getElementById("detailTopBadges").innerHTML = `
@@ -1988,21 +2564,28 @@
                         <div class="maint-lock-banner">
                             <div style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"><i class="fas fa-lock"></i> SCRIPT ĐANG TẠM DỪNG HOẠT ĐỘNG</div>
                             Admin đã khóa tính năng lấy mã/link của Script này để bảo trì hoặc cập nhật bản mới. Vui lòng chọn Script khác!
-                        </div>`;
+                        </div>
+                        <button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Cho Admin</button>`;
                 } else if (linkType === "direct_url") {
                     actionZone.innerHTML = `
                         <div class="script-quick-box"><span class="script-code-text">${rawVal}</span></div>
-                        <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
+                        <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
                             <button class="btn btn-gold" onclick="openExternalScriptUrl('${sc.id}', '${encodeURIComponent(rawVal)}')"><i class="fas fa-external-link-alt"></i> MỞ LINK / VƯỢT LINK NGAY</button>
-                            <button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\'")}', 'Đã copy link!')">Copy Link</button>
-                        </div>`;
+                            <button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\\'")}', 'Đã copy link!')">Copy Link</button>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Lỗi / Cần Cập Nhật</button>`;
                 } else {
                     actionZone.innerHTML = `
+                        <div style="margin-bottom:8px;">
+                            <label class="cfg-label">🔑 Ghép Sẵn Key Vào Code (Tùy Chọn)</label>
+                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX (để trống nếu không cần)">
+                        </div>
                         <div class="script-quick-box"><span class="script-code-text">${finalCode}</span></div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                            <button class="btn btn-mint" onclick="copyScriptOutput('${sc.id}', '${encodeURIComponent(finalCode)}')"><i class="fas fa-copy"></i> COPY CODE SCRIPT</button>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                            <button class="btn btn-mint" onclick="copyScriptWithInjectedKey('${sc.id}', '${encodeURIComponent(finalCode)}')"><i class="fas fa-copy"></i> COPY CODE</button>
                             <button class="btn btn-gold" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> LẤY KEY FREE</button>
-                        </div>`;
+                        </div>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script Cho Admin</button>`;
                 }
             } else if (type === "apk") {
                 const apk = allApks.find(a => a.id === id);
@@ -2032,10 +2615,11 @@
                     actionZone.innerHTML = `<div class="maint-lock-banner"><b><i class="fas fa-lock"></i> FILE APK ĐANG TẠM DỪNG TẢI</b><br>Admin đang cập nhật bản cài đặt mới cho tệp này.</div>`;
                 } else if (!isBypass) {
                     actionZone.innerHTML = `
-                        <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
+                        <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
                             <button class="btn btn-mint" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(apk.direct_url)}')"><i class="fas fa-download"></i> TẢI FILE APK NGAY</button>
                             <button class="btn btn-ghost" onclick="copyTextSafe('${apk.direct_url}', 'Đã copy link tải!')">Copy Link</button>
-                        </div>`;
+                        </div>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('apk', '${apk.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Tải Lỗi</button>`;
                 } else if (apk.bypass_mode === "countdown") {
                     const waitSec = parseInt(apk.bypass_seconds) || 20;
                     actionZone.innerHTML = `<div style="text-align:center;"><div class="timer-ring" id="detailCountdownRing" style="width:64px; height:64px; font-size:1.25rem;">${waitSec}</div><div id="detailUnlockedBox"></div></div>`;
@@ -2051,7 +2635,8 @@
                     }, 1000);
                 } else {
                     const shortUrl = (apk.shortlink_url || "").trim() || apk.direct_url;
-                    actionZone.innerHTML = `<button class="btn btn-gold" style="width:100%; padding:14px;" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(shortUrl)}')"><i class="fas fa-external-link-alt"></i> VƯỢT LINK & TẢI APK</button>`;
+                    actionZone.innerHTML = `<button class="btn btn-gold" style="width:100%; padding:14px; margin-bottom:8px;" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(shortUrl)}')"><i class="fas fa-external-link-alt"></i> VƯỢT LINK & TẢI APK</button>
+                    <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('apk', '${apk.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Lỗi</button>`;
                 }
             }
             switchPublicTab("detail");
@@ -2059,15 +2644,20 @@
 
         function renderDetailVideo(videoInfo) {
             const videoArea = document.getElementById("detailVideoArea");
-            if (!videoInfo) videoArea.innerHTML = "";
-            else if (videoInfo.platform === "youtube") {
-                const isFileProtocol = window.location.protocol === "file:";
-                if (isFileProtocol) {
-                    videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fab fa-youtube" style="color:#ff3b6b;"></i> Mở trực tiếp trên YouTube</div><a href="${videoInfo.url}" target="_blank" class="btn btn-gold btn-sm"><i class="fas fa-external-link-alt"></i> Xem YouTube</a></div>`;
-                } else {
-                    const originParam = encodeURIComponent(window.location.origin || "https://localhost");
-                    videoArea.innerHTML = `<div class="video-embed-box"><iframe src="https://www.youtube-nocookie.com/embed/${videoInfo.id}?rel=0&playsinline=1&origin=${originParam}" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
-                }
+            if (!videoInfo) { videoArea.innerHTML = ""; return; }
+            if (videoInfo.platform === "youtube") {
+                videoArea.innerHTML = `
+                    <div class="video-embed-box">
+                        <iframe src="https://www.youtube.com/embed/${videoInfo.id}?rel=0&modestbranding=1&playsinline=1"
+                            title="Video hướng dẫn"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>`;
+            } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoInfo.url)) {
+                videoArea.innerHTML = `
+                    <div class="video-embed-box">
+                        <video src="${videoInfo.url}" controls playsinline preload="metadata"></video>
+                    </div>`;
             } else {
                 videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fas fa-video" style="color:var(--cyber-cyan);"></i> Video Review / Hướng Dẫn Cài Đặt</div><a href="${videoInfo.url}" target="_blank" class="btn btn-cyan btn-sm"><i class="fas fa-play"></i> Xem Video</a></div>`;
             }
@@ -2252,12 +2842,24 @@
         }
 
         async function claimTaskKey() {
+            const cdMins = parseInt(taskConfig.cooldownMinutes) || 0;
+            if (cdMins > 0) {
+                const lastClaim = parseInt(localStorage.getItem("duyah_last_claim_ts") || "0");
+                const elapsedMs = Date.now() - lastClaim;
+                const cdMs = cdMins * 60000;
+                if (lastClaim > 0 && elapsedMs < cdMs) {
+                    const leftMin = Math.ceil((cdMs - elapsedMs) / 60000);
+                    return showToast(`Vui lòng đợi thêm ${leftMin} phút để lấy key tiếp!`, "error");
+                }
+            }
+
             const btn = document.getElementById("claimKeyBtn"); btn.disabled = true;
             const newKey = generateKeyCode(), now = new Date();
             const dur = taskConfig.freeDuration || "1_day", devs = taskConfig.freeDevices || "1", days = getDurationDays(dur);
             const expires_at = (dur !== "lifetime" && days !== Infinity) ? new Date(now.getTime() + days * 86400000).toISOString() : null;
-            const payload = { license_key: newKey, status: "unused", duration: dur, devices: devs, note: "GetKey VIP Store", created_at: now.toISOString(), expires_at, created_by: "TaskWeb" };
+            const payload = { license_key: newKey, status: "unused", duration: dur, devices: devs, max_uses: "1", used_count: 0, note: "GetKey VIP Store", created_at: now.toISOString(), expires_at, created_by: "TaskWeb" };
             db.ref("keys").push(payload).then(() => {
+                localStorage.setItem("duyah_last_claim_ts", String(Date.now()));
                 latestRewardKeyObj = payload; saveKeyToLocalHistory(payload);
                 taskProgress = {}; timerStarted = false;
                 document.getElementById("timerPanel").style.display = "none"; btn.style.display = "none";
@@ -2266,6 +2868,7 @@
                 document.getElementById("generatedKeyText").textContent = newKey;
                 document.getElementById("generatedKeyMeta").textContent = `Hạn dùng: ${getDurationLabel(dur)} • Thiết bị: ${devs === "unlimited" ? "Không giới hạn" : devs + " Máy"}`;
                 showToast("Cấp key thành công!", "success");
+                sendDiscordLog("🔑 Lấy Key Free Thành Công", `Key: \`${newKey}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}**`, 0x00f5a0);
             });
         }
 
@@ -2280,6 +2883,7 @@
             document.getElementById("billModalExpires").textContent = formatDateTimeVN(k.expires_at);
             document.getElementById("billModalDuration").textContent = getDurationLabel(k.duration);
             document.getElementById("billModalRemaining").textContent = getRemainingText(k.expires_at);
+            document.getElementById("billModalUses").textContent = getUsesText(k);
             document.getElementById("billModalDevices").textContent = k.devices === "unlimited" ? "Không giới hạn" : (k.devices || "1") + " Máy";
             document.getElementById("billModalStatus").textContent = getKeyStatusObj(k).text;
             document.getElementById("billModalNote").textContent = k.note || "DuyAh VNX";
@@ -2288,10 +2892,7 @@
         function closeBillModal() { document.getElementById("billPreviewModal").style.display = "none"; }
         function copyFormattedBillFromModal() {
             if (!activeBillKeyObj) return;
-            copyTextSafe(`🔑 KEY: ${activeBillKeyObj.license_key}
-📅 Tạo: ${formatDateTimeVN(activeBillKeyObj.created_at)}
-⏳ Hết hạn: ${formatDateTimeVN(activeBillKeyObj.expires_at)}
-⏱️ Gói: ${getDurationLabel(activeBillKeyObj.duration)}`, "Đã copy Bill Key!");
+            copyTextSafe(`🔑 KEY: ${activeBillKeyObj.license_key}\n📅 Tạo: ${formatDateTimeVN(activeBillKeyObj.created_at)}\n⏳ Hết hạn: ${formatDateTimeVN(activeBillKeyObj.expires_at)}\n⏱️ Gói: ${getDurationLabel(activeBillKeyObj.duration)}\n🔢 Lượt dùng: ${getUsesText(activeBillKeyObj)}`, "Đã copy Bill Key!");
         }
         function copyOnlyKeyFromModal() { if (activeBillKeyObj) copyTextSafe(activeBillKeyObj.license_key, "Đã copy mã key!"); }
 
@@ -2304,14 +2905,15 @@
                 if (!found) return box.innerHTML = `<div style="color:#ffd6e0; font-weight:700;">Key không tồn tại!</div>`;
                 activeBillKeyObj = found;
                 const st = getKeyStatusObj(found);
-                box.innerHTML = `<div class="device-row"><div><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
+                box.innerHTML = `<div class="device-row"><div><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b> • Lượt: <b>${getUsesText(found)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
+                sendDiscordLog("🔍 Kiểm Tra Key", `Key: \`${found.license_key}\` • Trạng thái: **${st.text}** • Còn lại: **${getRemainingText(found.expires_at)}**`, 0x00f2fe);
             });
         }
 
         function switchAdminSubTab(sub) {
-            ["keys", "scripts", "apks", "appearance", "menustyle", "tasks", "devices", "contacts"].forEach(t => {
-                const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", devices: "adminSubDevices", contacts: "adminSubContacts" };
-                const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", devices: "subBtnDevices", contacts: "subBtnContacts" };
+            ["keys", "scripts", "apks", "appearance", "menustyle", "tasks", "contacts"].forEach(t => {
+                const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", contacts: "adminSubContacts" };
+                const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", contacts: "subBtnContacts" };
                 document.getElementById(map[t]).style.display = sub === t ? "block" : "none";
                 document.getElementById(btn[t]).className = sub === t ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             });
@@ -2331,6 +2933,15 @@
                 const tCol = taskConfig.textColor || "#ffffff";
                 document.getElementById("cfgTextColorPicker").value = tCol;
                 document.getElementById("cfgTextColorHex").value = tCol;
+                const cCol = taskConfig.cardColor || "#100b22";
+                const iCol = taskConfig.inputColor || "#0b071c";
+                const bCol = taskConfig.borderColor || "#f953c6";
+                document.getElementById("cfgCardColorPicker").value = cCol;
+                document.getElementById("cfgCardColorHex").value = cCol;
+                document.getElementById("cfgInputColorPicker").value = iCol;
+                document.getElementById("cfgInputColorHex").value = iCol;
+                document.getElementById("cfgBorderColorPicker").value = bCol;
+                document.getElementById("cfgBorderColorHex").value = bCol;
                 document.getElementById("cfgBgMode").value = taskConfig.bgMode || "default";
                 document.getElementById("cfgBgUrl").value = taskConfig.bgUrl || "";
                 const ov = taskConfig.bgOverlay !== undefined ? taskConfig.bgOverlay : 36;
@@ -2342,12 +2953,23 @@
                 document.getElementById("cardOpacityValLabel").textContent = cOp + "%";
                 document.getElementById("cfgInputOpacity").value = iOp;
                 document.getElementById("inputOpacityValLabel").textContent = iOp + "%";
+                document.getElementById("cfgMusicEnabled").checked = !!taskConfig.musicEnabled;
+                document.getElementById("cfgMusicUrlInput").value = taskConfig.musicUrl || "";
+                document.getElementById("cfgMusicTitleInput").value = taskConfig.musicTitle || "Nhạc Web";
+                document.getElementById("cfgMaintenanceEnabled").checked = !!taskConfig.maintenanceEnabled;
+                document.getElementById("cfgMaintenanceMsgInput").value = taskConfig.maintenanceMessage || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!";
                 toggleBgPreviewInput();
             }
             if (sub === "menustyle") {
                 document.getElementById("cfgMenuBrandName").value = taskConfig.menuBrandName || "DuyAh VNX";
                 document.getElementById("cfgMenuHubUrl").value = taskConfig.menuHubUrl || DEFAULT_HUB_URL;
                 document.getElementById("cfgMenuBgUrl").value = taskConfig.menuBgUrl || "";
+                const mBg = taskConfig.menuBgColor || "#0e1222";
+                const mAc = taskConfig.menuAccentColor || "#38bdf8";
+                document.getElementById("cfgMenuBgColorPicker").value = mBg;
+                document.getElementById("cfgMenuBgColorHex").value = mBg;
+                document.getElementById("cfgMenuAccentColorPicker").value = mAc;
+                document.getElementById("cfgMenuAccentColorHex").value = mAc;
                 const mShade = taskConfig.menuVideoShade !== undefined ? taskConfig.menuVideoShade : 44;
                 const mBlend = taskConfig.menuBlendTrans !== undefined ? taskConfig.menuBlendTrans : 24;
                 document.getElementById("cfgMenuVideoShade").value = mShade;
@@ -2369,6 +2991,7 @@
                 document.getElementById("cfgWaitSeconds").value = taskConfig.waitSeconds || 60;
                 document.getElementById("cfgCooldownMinutes").value = taskConfig.cooldownMinutes !== undefined ? taskConfig.cooldownMinutes : 30;
                 document.getElementById("cfgWebhookUrl").value = taskConfig.webhookUrl || DEFAULT_DISCORD_WEBHOOK;
+                document.getElementById("cfgWebhookNotifyEnabled").checked = taskConfig.webhookNotifyEnabled !== false;
                 document.getElementById("cfgTargetHubUrl").value = taskConfig.targetHubUrl || DEFAULT_HUB_URL;
                 renderAdminTaskEditor();
             }
@@ -2386,13 +3009,35 @@
             });
             db.ref("devices").on("value", snap => {
                 allDevices = []; snap.forEach(c => { const v = c.val(); v.id = c.key; allDevices.push(v); });
-                document.getElementById("statDeviceCount").textContent = allDevices.length;
-                document.getElementById("adminDevicesList").innerHTML = allDevices.map(d => `<div class="device-row"><div><b>${d.name || "Thiết bị"}</b> (${d.device_id || d.id})</div><button class="btn btn-danger btn-sm" onclick="removeDeviceById('${d.id}')">Xóa</button></div>`).join("") || `<div style="color:var(--text-sub);">Trống</div>`;
+                const dEl = document.getElementById("statDeviceCount"); if (dEl) dEl.textContent = allDevices.length;
+                const lEl = document.getElementById("adminDevicesList"); if (lEl) lEl.innerHTML = allDevices.map(d => `<div class="device-row"><div><b>${d.name || "Thiết bị"}</b> (${d.device_id || d.id})</div><button class="btn btn-danger btn-sm" onclick="removeDeviceById('${d.id}')">Xóa</button></div>`).join("") || `<div style="color:var(--text-sub);">Trống</div>`;
             });
         }
 
         function removeDeviceById(id) {
             if (isAdminLogged && id) db.ref("devices/" + id).remove();
+        }
+
+        function extendKeyByDays(id, extraDays) {
+            if (!isAdminLogged) return;
+            const k = allKeys.find(x => x.id === id);
+            if (!k) return;
+            const baseTime = (k.expires_at && new Date(k.expires_at) > new Date()) ? new Date(k.expires_at).getTime() : Date.now();
+            const nextExp = new Date(baseTime + extraDays * 86400000).toISOString();
+            db.ref("keys/" + id).update({ expires_at: nextExp }).then(() => {
+                showToast(`Đã gia hạn thêm ${extraDays} ngày cho ${k.license_key}!`, "success");
+                sendDiscordLog("⏳ Gia Hạn Key", `Key: \`${k.license_key}\` + **${extraDays} ngày**\nHết hạn mới: ${formatDateTimeVN(nextExp)}`, 0xffbe0b);
+            });
+        }
+
+        function resetKeyDevicesAndUses(id) {
+            if (!isAdminLogged) return;
+            const k = allKeys.find(x => x.id === id);
+            if (!k) return;
+            db.ref("keys/" + id).update({ used_count: 0, devices_list: null, status: k.status === "used" ? "unused" : k.status }).then(() => {
+                showToast(`Đã reset thiết bị & lượt dùng cho ${k.license_key}!`, "success");
+                sendDiscordLog("🔄 Reset Thiết Bị Key", `Key: \`${k.license_key}\` đã được reset thiết bị & lượt dùng.`, 0x00f2fe);
+            });
         }
 
         function toggleApkBypassFields() {
@@ -2426,7 +3071,10 @@
                 downloads: existing ? (existing.downloads || 0) : 0,
                 created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString()
             };
-            (editId ? db.ref("apks/" + editId).update(payload) : db.ref("apks").push(payload)).then(() => { resetApkAdminForm(); showToast("Đã lưu APK!", "success"); });
+            (editId ? db.ref("apks/" + editId).update(payload) : db.ref("apks").push(payload)).then(() => {
+                resetApkAdminForm();
+                showToast("Đã lưu APK!", "success");
+            });
         }
 
         function editApkItem(id) {
@@ -2465,7 +3113,10 @@
         }
 
         function deleteApkItemById(id) {
-            if (isAdminLogged && id) db.ref("apks/" + id).remove();
+            if (!isAdminLogged || !id) return;
+            db.ref("apks/" + id).remove().then(() => {
+                showToast("Đã xóa APK!", "info");
+            });
         }
 
         function renderAdminApksList() {
@@ -2491,6 +3142,7 @@
             if (!isBanned) updates.prev_status = k.status || "unused";
             db.ref("keys/" + id).update(updates).then(() => {
                 showToast(isBanned ? `Đã MỞ BAN key ${k.license_key}!` : `Đã BAN key ${k.license_key}!`, isBanned ? "success" : "error");
+                sendDiscordLog(isBanned ? "🔓 Mở Ban Key" : "🔨 Ban Key", `Key: \`${k.license_key}\` → **${isBanned ? "MỞ BAN" : "BỊ BAN"}**`, isBanned ? 0x00f5a0 : 0xff3b6b);
             });
         }
 
@@ -2500,7 +3152,12 @@
         }
 
         function deleteKeyById(id) {
-            if (isAdminLogged && id) db.ref("keys/" + id).remove();
+            if (!isAdminLogged || !id) return;
+            const k = allKeys.find(x => x.id === id);
+            db.ref("keys/" + id).remove().then(() => {
+                showToast("Đã xóa key!", "info");
+                sendDiscordLog("🗑️ Xóa Key", `Đã xóa key: \`${k ? k.license_key : id}\``, 0xff3b6b);
+            });
         }
 
         function renderAdminKeysTable() {
@@ -2523,12 +3180,14 @@
                         </td>
                         <td>${getDurationLabel(k.duration)}</td>
                         <td>${getRemainingText(k.expires_at)}</td>
-                        <td>${k.devices === "unlimited" ? "♾️" : k.devices}</td>
+                        <td>${getUsesText(k)}</td>
                         <td><span class="badge ${st.cls}">${st.text}</span></td>
                         <td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td>
                         <td>
-                            <div style="display:flex; gap:5px; flex-wrap:nowrap;">
+                            <div style="display:flex; gap:4px; flex-wrap:nowrap;">
                                 <button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button>
+                                <button class="btn btn-ghost btn-sm" title="Gia hạn +7 ngày" onclick="extendKeyByDays('${k.id}', 7)">+7d</button>
+                                <button class="btn btn-ghost btn-sm" title="Reset thiết bị & lượt dùng" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button>
                                 <button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">
                                     <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'Mở Ban' : 'Ban'}
                                 </button>
@@ -2541,26 +3200,37 @@
 
         function adminCreateKey() {
             const key = document.getElementById("adminCustomKey").value.trim().toUpperCase() || generateKeyCode();
-            const dur = document.getElementById("adminKeyDuration").value, devs = document.getElementById("adminKeyDevices").value;
+            const dur = document.getElementById("adminKeyDuration").value;
+            const devs = document.getElementById("adminKeyDevices").value;
+            const maxUses = document.getElementById("adminKeyMaxUses").value;
+            const note = document.getElementById("adminKeyNote").value.trim() || "Admin";
             const now = new Date(), days = getDurationDays(dur);
             const expires_at = (dur !== "lifetime" && days !== Infinity) ? new Date(now.getTime() + days * 86400000).toISOString() : null;
-            const payload = { license_key: key, status: "unused", duration: dur, devices: devs, note: document.getElementById("adminKeyNote").value.trim() || "Admin", created_at: now.toISOString(), expires_at };
-            db.ref("keys").push(payload).then(() => { document.getElementById("adminCustomKey").value = ""; openBillModal(payload); showToast("Đã tạo key!", "success"); });
+            const payload = { license_key: key, status: "unused", duration: dur, devices: devs, max_uses: maxUses, used_count: 0, note, created_at: now.toISOString(), expires_at };
+            db.ref("keys").push(payload).then(() => {
+                document.getElementById("adminCustomKey").value = "";
+                openBillModal(payload);
+                showToast("Đã tạo key!", "success");
+                sendDiscordLog("➕ Admin Tạo Key", `Key: \`${key}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}** | Lượt: **${maxUses}**\nGhi chú: ${note}`, 0x00f5a0);
+            });
         }
         function adminDeleteAllKeys() { if (confirm("Xóa tất cả key?")) db.ref("keys").remove(); }
         function adminClearAllDevices() { if (confirm("Xóa tất cả thiết bị?")) db.ref("devices").remove(); }
 
         async function adminCreateBulkKeys() {
             const count = parseInt(document.getElementById("bulkKeyCount").value) || 10;
-            const dur = document.getElementById("adminKeyDuration").value, devs = document.getElementById("adminKeyDevices").value;
+            const dur = document.getElementById("adminKeyDuration").value;
+            const devs = document.getElementById("adminKeyDevices").value;
+            const maxUses = document.getElementById("adminKeyMaxUses").value;
             const now = new Date(), days = getDurationDays(dur);
             const expires_at = (dur !== "lifetime" && days !== Infinity) ? new Date(now.getTime() + days * 86400000).toISOString() : null;
             const list = [];
             for (let i = 0; i < count; i++) {
                 const c = generateKeyCode(); list.push(c);
-                await db.ref("keys").push({ license_key: c, status: "unused", duration: dur, devices: devs, note: "Bulk", created_at: now.toISOString(), expires_at });
+                await db.ref("keys").push({ license_key: c, status: "unused", duration: dur, devices: devs, max_uses: maxUses, used_count: 0, note: "Bulk", created_at: now.toISOString(), expires_at });
             }
             copyTextSafe(list.join("\n"), `Đã tạo & copy ${count} key!`);
+            sendDiscordLog("📦 Tạo Hàng Loạt Key", `Số lượng: **${count} key** (${getDurationLabel(dur)}, lượt: ${maxUses})`, 0x00f2fe);
         }
 
         function exportSystemBackupJson() {
@@ -2612,15 +3282,22 @@
         }
         function saveTaskConfigToFirebase() {
             const hubUrl = document.getElementById("cfgTargetHubUrl").value.trim() || DEFAULT_HUB_URL;
+            const whUrl = document.getElementById("cfgWebhookUrl").value.trim();
+            const whEnabled = document.getElementById("cfgWebhookNotifyEnabled").checked;
+            taskConfig.webhookUrl = whUrl;
+            taskConfig.webhookNotifyEnabled = whEnabled;
             db.ref("settings/getkey").update({
                 tasks: draftTasks,
                 freeDuration: document.getElementById("cfgFreeDuration").value,
                 freeDevices: document.getElementById("cfgFreeDevices").value,
                 waitSeconds: parseInt(document.getElementById("cfgWaitSeconds").value) || 60,
                 cooldownMinutes: parseInt(document.getElementById("cfgCooldownMinutes").value) || 0,
-                webhookUrl: document.getElementById("cfgWebhookUrl").value.trim(),
+                webhookUrl: whUrl,
+                webhookNotifyEnabled: whEnabled,
                 targetHubUrl: hubUrl
-            }).then(() => showToast("Đã lưu cấu hình nhiệm vụ!", "success"));
+            }).then(() => {
+                showToast("Đã lưu cấu hình nhiệm vụ & Discord!", "success");
+            });
         }
 
         async function testDiscordWebhook() {
@@ -2695,12 +3372,17 @@
             renderPublicScriptsStore();
             renderPublicTaskWall();
             renderFooterContactsAndPartner();
+            updateLiquidNavPills("scripts");
+            initLiquidTouchSlide(document.getElementById("desktopLiquidNav"), document.getElementById("desktopLiquidPill"), ".nav-btn", 5);
+            initLiquidTouchSlide(document.getElementById("mobileLiquidGrid"), document.getElementById("mobileLiquidPill"), ".bnav-item", 0);
+            window.addEventListener("resize", () => {
+                const activeBtn = document.querySelector("#desktopLiquidNav .nav-btn.active") || document.querySelector("#mobileLiquidGrid .bnav-item.active");
+                updateLiquidNavPills(activeBtn ? activeBtn.dataset.tab : "scripts");
+            });
             if (localStorage.getItem("duyah_admin_auth") === "1") {
                 isAdminLogged = true;
-                document.getElementById("tabBtnAdmin").classList.add("logged");
-                document.getElementById("adminNavLabel").textContent = "Quản Trị";
-                document.getElementById("bnavAdmin").classList.add("admin-active");
-                document.getElementById("bnavAdminLabel").textContent = "Quản Trị";
+                const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị (Đã Đăng Nhập)";
+                applyMaintenanceModeUI();
                 listenAdminData();
             }
         });

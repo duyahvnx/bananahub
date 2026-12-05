@@ -25,7 +25,9 @@
             --border-glow: rgba(249, 83, 198, 0.38);
             --border-cyan: rgba(0, 242, 254, 0.38);
             --text-main: #ffffff;
-            --text-sub: #d6cbf2;
+            --text-sub: #e2d9ff;
+            --text-heading: #ffffff;
+            --text-tab: #ffffff;
             --sunset-gold: #ffbe0b;
             --cyber-magenta: #f953c6;
             --cyber-cyan: #00f2fe;
@@ -70,29 +72,6 @@
             transition: opacity 0.25s ease;
         }
 
-        .music-player-pill {
-            position: fixed;
-            bottom: calc(78px + var(--safe-bottom));
-            left: 14px;
-            z-index: 120;
-            background: rgba(12, 8, 28, 0.84);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(0, 245, 160, 0.45);
-            color: #fff;
-            padding: 8px 12px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            gap: 7px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-        }
-        .music-player-pill.playing {
-            border-color: var(--neon-mint);
-            box-shadow: 0 0 18px rgba(0, 245, 160, 0.35);
-        }
         .footer-admin-trigger {
             background: rgba(255, 190, 11, 0.14);
             border: 1px solid rgba(255, 190, 11, 0.45);
@@ -220,7 +199,7 @@
         }
         .brand-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
         .online-dot { position: absolute; bottom: -2px; right: -2px; width: 12px; height: 12px; border-radius: 50%; background: var(--neon-mint); border: 2px solid var(--bg-deep); }
-        .brand-title { font-size: 1.24rem; font-weight: 900; color: var(--text-main); }
+        .brand-title { font-size: 1.24rem; font-weight: 900; color: var(--text-heading); }
         .brand-sub { font-size: 0.67rem; color: var(--text-sub); font-weight: 700; text-transform: uppercase; }
 
         .tick-xanh-badge {
@@ -294,7 +273,7 @@
             z-index: 2;
             background: transparent;
             border: none;
-            color: rgba(255, 255, 255, 0.78);
+            color: var(--text-tab); opacity: 0.85;
             padding: 9px 14px;
             border-radius: 999px;
             font-size: 0.8rem;
@@ -308,7 +287,8 @@
         }
         .nav-btn:hover { color: #ffffff; }
         .nav-btn.active {
-            color: #ffffff;
+            color: var(--text-tab);
+            opacity: 1;
             text-shadow: 0 1px 8px rgba(0, 242, 254, 0.55);
         }
         .nav-badge-count {
@@ -384,7 +364,7 @@
             z-index: 2;
             background: transparent;
             border: none;
-            color: rgba(235, 228, 255, 0.76);
+            color: var(--text-tab); opacity: 0.82;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -409,13 +389,13 @@
             border-radius: 999px;
             font-family: 'JetBrains Mono', monospace;
         }
-        .bnav-item.active { color: #ffffff; }
+        .bnav-item.active { color: var(--text-tab); opacity: 1; }
         .bnav-item.active i { color: #ffffff; transform: scale(1.12); }
         .bnav-item.admin-active i { color: var(--sunset-gold); }
 
         .glass-card { background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
         .glass-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 7s linear infinite; }
-        .section-heading { font-size: 1.32rem; font-weight: 900; margin-bottom: 6px; color: var(--text-main); }
+        .section-heading { font-size: 1.32rem; font-weight: 900; margin-bottom: 6px; color: var(--text-heading); }
         .section-desc { color: var(--text-sub); font-size: 0.84rem; margin-bottom: 16px; line-height: 1.5; }
 
         .hero-status-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; margin-bottom: 16px; }
@@ -427,7 +407,7 @@
         .apk-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
         .apk-cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
         .apk-cats::-webkit-scrollbar { display: none; }
-        .cat-chip { padding: 8px 13px; border-radius: 11px; font-size: 0.76rem; font-weight: 700; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); color: var(--text-sub); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+        .cat-chip { padding: 8px 13px; border-radius: 11px; font-size: 0.76rem; font-weight: 700; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); color: var(--text-tab); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
         .cat-chip.active { background: var(--grad-primary); border-color: transparent; color: #fff; }
 
         .apk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
@@ -448,7 +428,7 @@
         .apk-meta-bottom { position: absolute; bottom: 8px; left: 11px; right: 11px; z-index: 3; display: flex; justify-content: space-between; font-size: 0.71rem; font-family: 'JetBrains Mono', monospace; color: var(--cyber-cyan); }
         .apk-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
         .apk-cat-tag { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; color: var(--cyber-magenta); }
-        .apk-title { font-size: 1rem; font-weight: 800; color: var(--text-main); margin: 3px 0 5px; cursor: pointer; }
+        .apk-title { font-size: 1rem; font-weight: 800; color: var(--text-heading); margin: 3px 0 5px; cursor: pointer; }
         .apk-desc-short { font-size: 0.78rem; color: var(--text-sub); line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .apk-actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); }
 
@@ -596,10 +576,6 @@
     </div>
 
     <div id="bgMusicMediaHost" style="position:fixed; width:1px; height:1px; left:-9999px; top:-9999px; overflow:hidden; pointer-events:none;"></div>
-    <button class="music-player-pill" id="floatingMusicBtn" onclick="toggleBackgroundMusic()">
-        <i class="fas fa-music" id="floatingMusicIcon"></i>
-        <span id="floatingMusicText">Nhạc Web: Bật</span>
-    </button>
 
     <button class="wallpaper-eye-btn" id="wallpaperPeekBtn" onclick="toggleWallpaperPeekMode()" title="Ẩn tạm các ô để ngắm ảnh/video nền">
         <i class="fas fa-eye" id="wallpaperPeekIcon"></i>
@@ -1157,21 +1133,35 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="cfg-grid-2">
+                        <div class="cfg-grid-2" style="margin-top:6px;">
                             <div>
-                                <label class="cfg-label">Màu Chữ Toàn Web</label>
-                                <select class="select-field" id="cfgTextColorPreset" onchange="previewTextColorPreset()">
-                                    <option value="#ffffff">Trắng Sáng Mặc Định</option>
-                                    <option value="#fff1a8">Kem Vàng Dễ Nhìn</option>
-                                    <option value="#b8f8ff">Xanh Ngọc Dịu Mắt</option>
-                                    <option value="#ffd6f0">Hồng Phấn Anime</option>
-                                </select>
+                                <label class="cfg-label">Màu Chữ Tiêu Đề / Tên Web / Tên Script</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgHeadingColorPicker" value="#ffffff" style="width:42px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncSpecificTextColor('heading', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgHeadingColorHex" value="#ffffff" oninput="syncSpecificTextColor('heading', this.value)">
+                                </div>
                             </div>
                             <div>
-                                <label class="cfg-label">Hoặc Chọn Mã Màu Chữ Tùy Ý</label>
-                                <div style="display:flex; gap:8px; align-items:center;">
-                                    <input type="color" id="cfgTextColorPicker" value="#ffffff" style="width:44px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncCustomTextColor(this.value)">
-                                    <input type="text" class="input-field mono" id="cfgTextColorHex" value="#ffffff" oninput="syncCustomTextColor(this.value)">
+                                <label class="cfg-label">Màu Chữ Các Tab (Kho Script, Lấy Key, APK, Danh Mục)</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgTabColorPicker" value="#ffffff" style="width:42px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncSpecificTextColor('tab', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgTabColorHex" value="#ffffff" oninput="syncSpecificTextColor('tab', this.value)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Màu Chữ Nội Dung Chính</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgTextColorPicker" value="#ffffff" style="width:42px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncSpecificTextColor('main', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgTextColorHex" value="#ffffff" oninput="syncSpecificTextColor('main', this.value)">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Màu Chữ Phụ & Mô Tả Nhỏ</label>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="color" id="cfgSubTextColorPicker" value="#e2d9ff" style="width:42px; height:38px; border:none; background:transparent; cursor:pointer;" oninput="syncSpecificTextColor('sub', this.value)">
+                                    <input type="text" class="input-field mono" id="cfgSubTextColorHex" value="#e2d9ff" oninput="syncSpecificTextColor('sub', this.value)">
                                 </div>
                             </div>
                         </div>
@@ -1255,11 +1245,11 @@
                         </div>
                         <div class="switch-row" style="margin-bottom:10px;">
                             <div>
-                                <div style="font-size:0.84rem; font-weight:800;">Bật Nhạc Nền Cho Website</div>
-                                <div style="font-size:0.71rem; color:var(--text-sub);">Hiện nút điều khiển nhạc góc dưới trái cho người xem</div>
+                                <div style="font-size:0.84rem; font-weight:800;">Tự Động Phát Nhạc Mặc Định Khi Vào Web</div>
+                                <div style="font-size:0.71rem; color:var(--text-sub);">Nhạc tự chạy ngầm ngay khi mở trang (không hiện nút bật/tắt rườm rà)</div>
                             </div>
                             <label class="switch">
-                                <input type="checkbox" id="cfgMusicEnabled">
+                                <input type="checkbox" id="cfgMusicEnabled" checked>
                                 <span class="slider"></span>
                             </label>
                         </div>
@@ -1705,26 +1695,40 @@
             if (text) text.textContent = active ? "Hiện Mục" : "Ngắm Nền";
         }
 
-        function applyTextColorTheme(hexColor) {
-            const c = /^#[0-9a-fA-F]{6}$/.test(String(hexColor || "").trim()) ? hexColor.trim() : "#ffffff";
-            document.documentElement.style.setProperty("--text-main", c);
-        }
-
-        function syncCustomTextColor(val) {
+        function validHexOr(val, fb) {
             const s = String(val || "").trim();
-            if (/^#[0-9a-fA-F]{6}$/.test(s)) {
-                const picker = document.getElementById("cfgTextColorPicker");
-                const hexInp = document.getElementById("cfgTextColorHex");
-                if (picker) picker.value = s;
-                if (hexInp) hexInp.value = s;
-                taskConfig.textColor = s;
-                applyTextColorTheme(s);
-            }
+            return /^#[0-9a-fA-F]{6}$/.test(s) ? s : fb;
         }
 
-        function previewTextColorPreset() {
-            const sel = document.getElementById("cfgTextColorPreset");
-            if (sel) syncCustomTextColor(sel.value);
+        function applyTextColorTheme(mainHex, headingHex, tabHex, subHex) {
+            const root = document.documentElement;
+            root.style.setProperty("--text-main", validHexOr(mainHex, "#ffffff"));
+            root.style.setProperty("--text-heading", validHexOr(headingHex, validHexOr(mainHex, "#ffffff")));
+            root.style.setProperty("--text-tab", validHexOr(tabHex, validHexOr(mainHex, "#ffffff")));
+            root.style.setProperty("--text-sub", validHexOr(subHex, "#e2d9ff"));
+        }
+
+        function syncSpecificTextColor(kind, val) {
+            const s = String(val || "").trim();
+            if (!/^#[0-9a-fA-F]{6}$/.test(s)) return;
+            if (kind === "main") {
+                document.getElementById("cfgTextColorPicker").value = s;
+                document.getElementById("cfgTextColorHex").value = s;
+                taskConfig.textColor = s;
+            } else if (kind === "heading") {
+                document.getElementById("cfgHeadingColorPicker").value = s;
+                document.getElementById("cfgHeadingColorHex").value = s;
+                taskConfig.headingColor = s;
+            } else if (kind === "tab") {
+                document.getElementById("cfgTabColorPicker").value = s;
+                document.getElementById("cfgTabColorHex").value = s;
+                taskConfig.tabColor = s;
+            } else if (kind === "sub") {
+                document.getElementById("cfgSubTextColorPicker").value = s;
+                document.getElementById("cfgSubTextColorHex").value = s;
+                taskConfig.subTextColor = s;
+            }
+            applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
         }
 
         function hexToRgbTuple(hex, fallback) {
@@ -2076,7 +2080,7 @@
             grid.style.display = "block";
         }
 
-        let isBgMusicPlaying = false;
+        let activeMusicUrlLoaded = "";
 
         function applyMaintenanceModeUI() {
             const overlay = document.getElementById("siteMaintenanceOverlay");
@@ -2088,59 +2092,45 @@
         }
 
         function syncBackgroundMusicPlayer() {
-            const btn = document.getElementById("floatingMusicBtn");
             const host = document.getElementById("bgMusicMediaHost");
-            const label = document.getElementById("floatingMusicText");
             const mUrl = (taskConfig.musicUrl || "").trim();
-            const mTitle = (taskConfig.musicTitle || "Nhạc Web").trim();
+            const enabled = taskConfig.musicEnabled !== false && !!mUrl;
+            if (!host) return;
 
-            if (!btn || !host) return;
-            if (!taskConfig.musicEnabled || !mUrl) {
-                btn.style.display = "none";
-                btn.classList.remove("playing");
+            if (!enabled) {
                 host.innerHTML = "";
-                host.dataset.musicKey = "";
-                isBgMusicPlaying = false;
+                activeMusicUrlLoaded = "";
                 return;
             }
 
-            btn.style.display = "inline-flex";
-            if (label) label.textContent = isBgMusicPlaying ? ("Đang phát: " + mTitle) : ("Bật nhạc: " + mTitle);
-            btn.classList.toggle("playing", isBgMusicPlaying);
-        }
+            if (activeMusicUrlLoaded === mUrl) return;
+            activeMusicUrlLoaded = mUrl;
 
-        function toggleBackgroundMusic() {
-            const host = document.getElementById("bgMusicMediaHost");
-            const btn = document.getElementById("floatingMusicBtn");
-            const icon = document.getElementById("floatingMusicIcon");
-            const label = document.getElementById("floatingMusicText");
-            const mUrl = (taskConfig.musicUrl || "").trim();
-            const mTitle = (taskConfig.musicTitle || "Nhạc Web").trim();
-            if (!mUrl) return showToast("Chưa cấu hình Link Nhạc!", "error");
-
-            if (!isBgMusicPlaying) {
-                isBgMusicPlaying = true;
-                const vInfo = parseVideoLinkInfo(mUrl);
-                if (vInfo && vInfo.platform === "youtube") {
-                    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&loop=1&playlist=${vInfo.id}&controls=0&playsinline=1" allow="autoplay; encrypted-media"></iframe>`;
-                } else {
-                    host.innerHTML = `<audio src="${mUrl}" autoplay loop></audio>`;
-                    const aud = host.querySelector("audio");
-                    if (aud) aud.play().catch(() => {});
-                }
-                if (btn) btn.classList.add("playing");
-                if (icon) icon.className = "fas fa-volume-high";
-                if (label) label.textContent = "Tắt nhạc: " + mTitle;
-                showToast("Đang phát nhạc nền: " + mTitle, "success");
+            const vInfo = parseVideoLinkInfo(mUrl);
+            if (vInfo && vInfo.platform === "youtube") {
+                host.innerHTML = `<iframe id="bgMusicYtFrame" src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&loop=1&playlist=${vInfo.id}&controls=0&playsinline=1&enablejsapi=1" allow="autoplay; encrypted-media"></iframe>`;
             } else {
-                isBgMusicPlaying = false;
-                host.innerHTML = "";
-                if (btn) btn.classList.remove("playing");
-                if (icon) icon.className = "fas fa-music";
-                if (label) label.textContent = "Bật nhạc: " + mTitle;
-                showToast("Đã tắt nhạc nền", "info");
+                host.innerHTML = `<audio id="bgMusicAudioEl" src="${mUrl}" autoplay loop preload="auto"></audio>`;
+                const aud = document.getElementById("bgMusicAudioEl");
+                if (aud) aud.play().catch(() => {});
             }
         }
+
+        function unlockAutoplayMusicOnFirstGesture() {
+            const aud = document.getElementById("bgMusicAudioEl");
+            if (aud && aud.paused) {
+                aud.play().catch(() => {});
+            }
+            const yt = document.getElementById("bgMusicYtFrame");
+            if (yt && yt.contentWindow) {
+                try {
+                    yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+                } catch (e) {}
+            }
+        }
+        ["pointerdown", "touchstart", "keydown"].forEach(evt => {
+            window.addEventListener(evt, unlockAutoplayMusicOnFirstGesture, { once: true, passive: true });
+        });
 
         function applyGlobalAppearance() {
             applyBrandingAndFavicon();
@@ -2160,7 +2150,7 @@
             const colorMap = { white: "#ffffff", gold: "#ffd166", cyan: "#2cf5ff", mint: "#2ef2b8" };
             txt.style.color = colorMap[taskConfig.marqueeStyle] || "#ffffff";
 
-            applyTextColorTheme(taskConfig.textColor || "#ffffff");
+            applyTextColorTheme(taskConfig.textColor || "#ffffff", taskConfig.headingColor || "#ffffff", taskConfig.tabColor || "#ffffff", taskConfig.subTextColor || "#e2d9ff");
 
             applyBoxThemeVariables(
                 taskConfig.cardColor || "#100b22",
@@ -2233,6 +2223,9 @@
             const marqueeSpeed = parseInt(document.getElementById("cfgMarqueeSpeed").value) || 24;
             const marqueeStyle = document.getElementById("cfgMarqueeStyle").value;
             const textColor = (document.getElementById("cfgTextColorHex").value || "#ffffff").trim();
+            const headingColor = (document.getElementById("cfgHeadingColorHex").value || "#ffffff").trim();
+            const tabColor = (document.getElementById("cfgTabColorHex").value || "#ffffff").trim();
+            const subTextColor = (document.getElementById("cfgSubTextColorHex").value || "#e2d9ff").trim();
             const bgMode = document.getElementById("cfgBgMode").value;
             const bgUrl = document.getElementById("cfgBgUrl").value.trim();
             const bgOverlay = parseInt(document.getElementById("cfgBgOverlay").value) || 36;
@@ -2249,7 +2242,7 @@
 
             taskConfig = Object.assign(taskConfig, {
                 siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
-                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor,
+                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor, headingColor, tabColor, subTextColor,
                 cardColor, inputColor, borderColor,
                 bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity,
                 musicEnabled, musicUrl, musicTitle, maintenanceEnabled, maintenanceMessage
@@ -2258,7 +2251,7 @@
 
             db.ref("settings/getkey").update({
                 siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
-                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor,
+                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor, headingColor, tabColor, subTextColor,
                 cardColor, inputColor, borderColor,
                 bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity,
                 musicEnabled, musicUrl, musicTitle, maintenanceEnabled, maintenanceMessage
@@ -2931,8 +2924,17 @@
                 document.getElementById("cfgMarqueeSpeed").value = taskConfig.marqueeSpeed || 24;
                 document.getElementById("cfgMarqueeStyle").value = taskConfig.marqueeStyle || "white";
                 const tCol = taskConfig.textColor || "#ffffff";
+                const hCol = taskConfig.headingColor || "#ffffff";
+                const tbCol = taskConfig.tabColor || "#ffffff";
+                const sCol = taskConfig.subTextColor || "#e2d9ff";
                 document.getElementById("cfgTextColorPicker").value = tCol;
                 document.getElementById("cfgTextColorHex").value = tCol;
+                document.getElementById("cfgHeadingColorPicker").value = hCol;
+                document.getElementById("cfgHeadingColorHex").value = hCol;
+                document.getElementById("cfgTabColorPicker").value = tbCol;
+                document.getElementById("cfgTabColorHex").value = tbCol;
+                document.getElementById("cfgSubTextColorPicker").value = sCol;
+                document.getElementById("cfgSubTextColorHex").value = sCol;
                 const cCol = taskConfig.cardColor || "#100b22";
                 const iCol = taskConfig.inputColor || "#0b071c";
                 const bCol = taskConfig.borderColor || "#f953c6";
@@ -2953,7 +2955,7 @@
                 document.getElementById("cardOpacityValLabel").textContent = cOp + "%";
                 document.getElementById("cfgInputOpacity").value = iOp;
                 document.getElementById("inputOpacityValLabel").textContent = iOp + "%";
-                document.getElementById("cfgMusicEnabled").checked = !!taskConfig.musicEnabled;
+                document.getElementById("cfgMusicEnabled").checked = taskConfig.musicEnabled !== false;
                 document.getElementById("cfgMusicUrlInput").value = taskConfig.musicUrl || "";
                 document.getElementById("cfgMusicTitleInput").value = taskConfig.musicTitle || "Nhạc Web";
                 document.getElementById("cfgMaintenanceEnabled").checked = !!taskConfig.maintenanceEnabled;

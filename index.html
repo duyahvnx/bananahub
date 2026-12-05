@@ -11,8 +11,16 @@
     <style>
         :root {
             --bg-deep: #060311;
-            --bg-card: rgba(16, 11, 34, 0.88);
-            --bg-input: rgba(11, 7, 28, 0.92);
+            --card-r: 16;
+            --card-g: 11;
+            --card-b: 34;
+            --card-alpha: 0.72;
+            --input-r: 11;
+            --input-g: 7;
+            --input-b: 28;
+            --input-alpha: 0.76;
+            --bg-card: rgba(var(--card-r), var(--card-g), var(--card-b), var(--card-alpha));
+            --bg-input: rgba(var(--input-r), var(--input-g), var(--input-b), var(--input-alpha));
             --border-glow: rgba(249, 83, 198, 0.35);
             --border-cyan: rgba(0, 242, 254, 0.35);
             --text-main: #ffffff;
@@ -23,6 +31,7 @@
             --neon-mint: #00f5a0;
             --danger: #ff3b6b;
             --grad-primary: linear-gradient(135deg, #ff5e7e 0%, #c850c0 50%, #4158d0 100%);
+            --grad-rgb: linear-gradient(90deg, #ff3b6b, #ffbe0b, #00f5a0, #00f2fe, #a855f7, #ff3b6b);
             --grad-gold: linear-gradient(135deg, #ffbe0b 0%, #ff6a3d 100%);
             --grad-mint: linear-gradient(135deg, #00f5a0 0%, #00d9f5 100%);
             --grad-cyan: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
@@ -48,7 +57,6 @@
             min-height: 100vh;
         }
 
-        /* ================= NỀN ĐỘNG TOÀN WEB (SYNC FIREBASE) ================= */
         .global-media-bg {
             position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; display: none;
         }
@@ -60,13 +68,19 @@
             height: 56.25vw; min-height: 100vh; transform: translate(-50%, -50%); border: none; pointer-events: none;
         }
         .global-media-overlay {
-            position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgba(6, 3, 17, 0.72); display: none;
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; background: rgba(6, 3, 17, 0.45); display: none;
         }
         .bg-aurora {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
-            background: radial-gradient(circle at 12% 16%, rgba(255,94,126,0.22), transparent 42%),
-                        radial-gradient(circle at 88% 15%, rgba(0,242,254,0.2), transparent 45%),
-                        radial-gradient(circle at 50% 90%, rgba(200,80,192,0.24), transparent 52%);
+            background:
+                radial-gradient(circle at 12% 16%, rgba(255,59,107,0.22), transparent 42%),
+                radial-gradient(circle at 88% 15%, rgba(0,242,254,0.22), transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(0,245,160,0.18), transparent 52%);
+            animation: rgbAuroraPulse 12s linear infinite;
+        }
+        @keyframes rgbAuroraPulse {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
         }
         .bg-grid {
             position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -75,15 +89,15 @@
             background-size: 38px 38px;
         }
 
-        /* ================= THANH CHẠY THÔNG BÁO ================= */
         .marquee-bar {
             position: sticky; top: 0; z-index: 40;
-            background: linear-gradient(90deg, rgba(22,10,44,0.95), rgba(37,16,66,0.95), rgba(13,33,56,0.95));
+            background: rgba(14, 9, 32, 0.88);
             backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.12);
             padding: 8px 12px; display: flex; align-items: center; gap: 10px; overflow: hidden;
         }
         .marquee-tag {
-            background: var(--grad-primary); color: #fff; font-size: 0.68rem; font-weight: 900;
+            background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 6s linear infinite;
+            color: #070312; font-size: 0.68rem; font-weight: 900;
             padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
         }
         .marquee-track { flex: 1; overflow: hidden; white-space: nowrap; }
@@ -93,16 +107,24 @@
         }
         .marquee-bar:hover .marquee-content { animation-play-state: paused; }
         @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-        /* ================= HEADER & LAYOUT ================= */
         .wrapper { position: relative; z-index: 2; width: 100%; max-width: 1220px; margin: 0 auto; padding: 14px 14px 92px; }
         .navbar {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glow);
-            border-radius: 22px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 12px 38px rgba(0,0,0,0.5);
+            background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-glow);
+            border-radius: 22px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 12px 38px rgba(0,0,0,0.45);
         }
         .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
-        .brand-avatar { width: 44px; height: 44px; border-radius: 14px; padding: 2px; background: var(--grad-primary); position: relative; flex-shrink: 0; }
+        .brand-avatar {
+            width: 44px; height: 44px; border-radius: 14px; padding: 2px;
+            background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 6s linear infinite;
+            position: relative; flex-shrink: 0;
+        }
         .brand-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
         .online-dot { position: absolute; bottom: -2px; right: -2px; width: 12px; height: 12px; border-radius: 50%; background: var(--neon-mint); border: 2px solid var(--bg-deep); }
         .brand-title { font-size: 1.24rem; font-weight: 900; background: linear-gradient(135deg, #ff85a1, #f953c6, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -125,10 +147,9 @@
         .nav-btn.admin-pill.logged { background: var(--grad-gold); color: #140900; border-color: transparent; }
         .mobile-quick-actions { display: none; gap: 8px; align-items: center; }
 
-        /* ================= THANH ĐIỀU HƯỚNG DƯỚI CÙNG CHO ĐIỆN THOẠI ================= */
         .mobile-bottom-nav {
             display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
-            background: rgba(12, 7, 26, 0.95); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            background: rgba(12, 7, 26, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid rgba(249, 83, 198, 0.38);
             padding: 6px 6px calc(6px + var(--safe-bottom)); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.78);
         }
@@ -149,9 +170,8 @@
         .bnav-item.active::after { content: ''; position: absolute; top: 0; width: 24px; height: 2.5px; border-radius: 99px; background: var(--grad-cyan); }
         .bnav-item.admin-active i { color: var(--sunset-gold); }
 
-        /* ================= CARDS & SECTIONS ================= */
-        .glass-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
-        .glass-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-primary); }
+        .glass-card { background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
+        .glass-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 7s linear infinite; }
         .section-heading { font-size: 1.32rem; font-weight: 900; margin-bottom: 6px; background: linear-gradient(135deg, #ff85a1, #f953c6, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .section-desc { color: var(--text-sub); font-size: 0.84rem; margin-bottom: 16px; line-height: 1.5; }
 
@@ -285,12 +305,12 @@
         .toast.success { border-color: var(--neon-mint); border-left-color: var(--neon-mint); }
         .toast.error { border-color: var(--danger); border-left-color: var(--danger); }
 
-        .site-dark-footer { margin-top: 22px; background: rgba(5, 3, 12, 0.92); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 20px; }
+        .site-dark-footer { margin-top: 22px; background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 20px; }
         .footer-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
         .footer-heading { font-size: 0.9rem; font-weight: 900; color: #fff; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
         .footer-copy { font-size: 0.79rem; color: var(--text-sub); line-height: 1.55; }
         .contact-icons-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-        .contact-icon-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 12px; background: #0d081c; border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 800; }
+        .contact-icon-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 12px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.14); color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 800; }
         .contact-icon-circle { width: 23px; height: 23px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; }
         .footer-bottom-note { padding-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.73rem; color: var(--text-sub); }
 
@@ -313,13 +333,11 @@
     </style>
 </head>
 <body>
-    <!-- NỀN ĐỘNG TOÀN WEB (ẢNH / VIDEO DO ADMIN CÀI ĐẶT) -->
     <div class="global-media-bg" id="globalMediaBg"></div>
     <div class="global-media-overlay" id="globalMediaOverlay"></div>
     <div class="bg-aurora" id="defaultAuroraBg"></div>
     <div class="bg-grid" id="defaultGridBg"></div>
 
-    <!-- THANH THÔNG BÁO CHẠY CHỮ -->
     <div class="marquee-bar" id="marqueeBarWrap">
         <span class="marquee-tag" id="marqueeTagBadge"><i class="fas fa-bullhorn"></i> Thông Báo</span>
         <div class="marquee-track">
@@ -328,7 +346,6 @@
     </div>
 
     <div class="wrapper">
-        <!-- HEADER -->
         <header class="navbar">
             <div class="brand" onclick="switchPublicTab('scripts')">
                 <div class="brand-avatar">
@@ -367,7 +384,6 @@
             </nav>
         </header>
 
-        <!-- ==================== TAB 1: KHO SCRIPT ==================== -->
         <main id="viewScripts">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
@@ -422,7 +438,6 @@
             </div>
         </main>
 
-        <!-- ==================== TAB CHI TIẾT SẢN PHẨM (SCRIPT / APK) ==================== -->
         <section id="viewItemDetail" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.09);">
@@ -456,7 +471,6 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 2: LẤY KEY FREE ==================== -->
         <section id="viewGetKey" style="display:none;">
             <div class="glass-card">
                 <h2 class="section-heading">🔑 Lấy Key Tự Động (DUYAH-VNX-XXXXX)</h2>
@@ -501,7 +515,6 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 3: KHO FILE APK ==================== -->
         <section id="viewApkStore" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
@@ -528,7 +541,6 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 4: CHECK KEY & LỊCH SỬ KEY ==================== -->
         <section id="viewCheckKey" style="display:none;">
             <div class="glass-card">
                 <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
@@ -548,13 +560,12 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 5: ADMIN ==================== -->
         <section id="viewAdmin" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
                     <div>
                         <h2 class="section-heading" style="margin-bottom:2px;">👑 Bảng Điều Khiển Admin</h2>
-                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key (Tạo / Ban / Bill), Đăng Script, Kho APK, Giao Diện Nền & Nhiệm Vụ</div>
+                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key, Script, Kho APK, Giao Diện & Thanh Chạy, Giao Diện Menu Script & Nhiệm Vụ</div>
                     </div>
                     <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</button>
                 </div>
@@ -573,12 +584,12 @@
                     <button class="btn btn-ghost btn-sm" id="subBtnScripts" onclick="switchAdminSubTab('scripts')"><i class="fas fa-code"></i> Script (<span id="subTabScriptCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnApks" onclick="switchAdminSubTab('apks')"><i class="fab fa-android"></i> Kho APK (<span id="subTabApkCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnAppearance" onclick="switchAdminSubTab('appearance')"><i class="fas fa-palette"></i> Giao Diện & Thanh Chạy</button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnMenuStyle" onclick="switchAdminSubTab('menustyle')"><i class="fas fa-window-restore"></i> Giao Diện Menu Script</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')"><i class="fas fa-sliders-h"></i> Nhiệm Vụ Key</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnDevices" onclick="switchAdminSubTab('devices')"><i class="fas fa-laptop"></i> Thiết Bị (<span id="statDeviceCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnContacts" onclick="switchAdminSubTab('contacts')"><i class="fas fa-address-book"></i> Liên Hệ</button>
                 </div>
 
-                <!-- SUBTAB 1: QUẢN LÝ KEY (CÓ BAN / MỞ BAN KEY) -->
                 <div id="adminSubKeys">
                     <div class="admin-key-grid" style="display:grid; grid-template-columns: 1.3fr 0.9fr 0.9fr 1fr auto; gap:8px; margin-bottom:14px;">
                         <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX">
@@ -637,7 +648,6 @@
                     </div>
                 </div>
 
-                <!-- SUBTAB 2: ĐĂNG & SỬA & DỪNG HOẠT ĐỘNG SCRIPT -->
                 <div id="adminSubScripts" style="display:none;">
                     <div class="admin-apk-layout">
                         <div style="background:var(--bg-input); border:1px solid rgba(249,83,198,0.34); border-radius:18px; padding:16px;">
@@ -721,7 +731,6 @@
                     </div>
                 </div>
 
-                <!-- SUBTAB 3: KHO APK -->
                 <div id="adminSubApks" style="display:none;">
                     <div class="admin-apk-layout">
                         <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.25); border-radius:18px; padding:16px;">
@@ -798,11 +807,10 @@
                     </div>
                 </div>
 
-                <!-- SUBTAB 4: GIAO DIỆN NỀN WEB & THANH CHẠY CHỮ -->
                 <div id="adminSubAppearance" style="display:none;">
                     <div style="background:var(--bg-input); border:1px solid rgba(249,83,198,0.3); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-magenta); margin-bottom:12px;">
-                            📢 Tùy Chỉnh Thanh Thông Báo Chạy Chữ (Marquee)
+                            📢 Thanh Thông Báo Chạy Chữ (Marquee)
                         </div>
                         <div class="switch-row" style="margin-bottom:12px;">
                             <div>
@@ -840,11 +848,16 @@
                     </div>
 
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.3); border-radius:18px; padding:16px; margin-bottom:16px;">
-                        <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:6px;">
-                            🌌 Ảnh Nền & Video Nền Toàn Trang Web (Đồng Bộ Tất Cả Người Dùng)
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                            <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);">
+                                🌌 Ảnh Nền, Video Nền & Làm Trong Suốt Các Mục
+                            </div>
+                            <button class="btn btn-cyan btn-sm" onclick="applyGlassTransparentPreset()">
+                                <i class="fas fa-droplet"></i> Làm Trong Suốt Các Mục (Nổi Nền)
+                            </button>
                         </div>
                         <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:12px;">
-                            Khi Admin lưu tại đây, toàn bộ người dùng đang mở web sẽ tự động đổi hình nền hoặc video nền theo thời gian thực.
+                            Giảm độ đậm các ô xuống khoảng <b>32% - 45%</b> để ảnh nền hoặc video nền hiển thị rõ ràng bên dưới các mục như ảnh mẫu.
                         </div>
 
                         <div class="cfg-grid-2">
@@ -857,14 +870,25 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="cfg-label">Độ Tối Lớp Phủ (<span id="bgOverlayValLabel">70%</span> - giúp chữ luôn rõ)</label>
-                                <input type="range" id="cfgBgOverlay" min="20" max="92" value="70" style="width:100%; margin-top:10px;" oninput="document.getElementById('bgOverlayValLabel').textContent = this.value + '%'">
+                                <label class="cfg-label">Độ Tối Lớp Phủ Nền (<span id="bgOverlayValLabel">45%</span>)</label>
+                                <input type="range" id="cfgBgOverlay" min="15" max="92" value="45" style="width:100%; margin-top:10px;" oninput="document.getElementById('bgOverlayValLabel').textContent = this.value + '%'; applyGlobalAppearance()">
+                            </div>
+                        </div>
+
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Độ Đậm Ô Thẻ Lớn (<span id="cardOpacityValLabel">72%</span>)</label>
+                                <input type="range" id="cfgCardOpacity" min="15" max="98" value="72" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, this.value, document.getElementById('cfgInputOpacity').value)">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Độ Đậm Ô Con / Thẻ Item (<span id="inputOpacityValLabel">76%</span>)</label>
+                                <input type="range" id="cfgInputOpacity" min="15" max="98" value="76" style="width:100%; margin-top:8px;" oninput="document.getElementById('inputOpacityValLabel').textContent = this.value + '%'; applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, document.getElementById('cfgCardOpacity').value, this.value)">
                             </div>
                         </div>
 
                         <div id="cfgBgUrlWrap" style="margin-bottom:10px; display:none;">
                             <label class="cfg-label" id="cfgBgUrlLabel">Dán Link Ảnh hoặc Link Video (.mp4 / YouTube)</label>
-                            <input type="text" class="input-field" id="cfgBgUrl" placeholder="https://i.ibb.co/... hoặc https://.../video.mp4">
+                            <input type="text" class="input-field" id="cfgBgUrl" placeholder="https://i.ibb.co/... hoặc https://.../video.mp4" oninput="previewBgUrlLive()">
                         </div>
                     </div>
 
@@ -873,7 +897,60 @@
                     </button>
                 </div>
 
-                <!-- SUBTAB 5: NHIỆM VỤ & WEBHOOK -->
+                <div id="adminSubMenuStyle" style="display:none;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(167,139,250,0.36); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.95rem; font-weight:800; color:#c4b5fd; margin-bottom:6px;">
+                            🪟 Cấu Hình Giao Diện Menu Script (Đồng Bộ Cho Script)
+                        </div>
+                        <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:12px;">
+                            Tùy chỉnh tên thương hiệu, link raw/hub, link video/ảnh nền menu và độ mờ nền để script đọc trực tiếp từ Firebase.
+                        </div>
+
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Tên Thương Hiệu Trên Menu</label>
+                                <input type="text" class="input-field" id="cfgMenuBrandName" placeholder="DuyAh VNX">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Link Raw Hub / Script Chính</label>
+                                <input type="text" class="input-field mono" id="cfgMenuHubUrl" placeholder="https://raw.githubusercontent.com/...">
+                            </div>
+                        </div>
+
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Link Video (.mp4 / .webm / rbxassetid://) hoặc Ảnh Nền Menu</label>
+                                <input type="text" class="input-field mono" id="cfgMenuBgUrl" placeholder="Để trống = dùng bảng màu hòa nhẹ dần">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Độ Tối Lớp Phủ Video Menu (<span id="menuVideoShadeLabel">44%</span>)</label>
+                                <input type="range" id="cfgMenuVideoShade" min="15" max="85" value="44" style="width:100%; margin-top:10px;" oninput="document.getElementById('menuVideoShadeLabel').textContent = this.value + '%'">
+                            </div>
+                        </div>
+
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Độ Trong Suốt Nền Bảng Màu Hòa (<span id="menuBlendTransLabel">24%</span>)</label>
+                                <input type="range" id="cfgMenuBlendTrans" min="5" max="70" value="24" style="width:100%; margin-top:10px;" oninput="document.getElementById('menuBlendTransLabel').textContent = this.value + '%'">
+                            </div>
+                            <div class="switch-row" style="margin-top:4px;">
+                                <div>
+                                    <div style="font-size:0.82rem; font-weight:800;">Bảng Màu Hòa Nhẹ Dần</div>
+                                    <div style="font-size:0.7rem; color:var(--text-sub);">Áp dụng khi không có link video nền</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgMenuEnableBlend" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveMenuStyleToFirebase()">
+                        <i class="fas fa-save"></i> LƯU GIAO DIỆN MENU SCRIPT LÊN FIREBASE
+                    </button>
+                </div>
+
                 <div id="adminSubTasks" style="display:none;">
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.22); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div class="cfg-grid-2">
@@ -943,7 +1020,6 @@
                     <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveTaskConfigToFirebase()">LƯU CẤU HÌNH NHIỆM VỤ</button>
                 </div>
 
-                <!-- SUBTAB 6: THIẾT BỊ -->
                 <div id="adminSubDevices" style="display:none;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <span style="font-size:0.85rem; color:var(--text-sub);">Danh sách thiết bị đã kích hoạt key:</span>
@@ -952,7 +1028,6 @@
                     <div id="adminDevicesList"></div>
                 </div>
 
-                <!-- SUBTAB 7: LIÊN HỆ -->
                 <div id="adminSubContacts" style="display:none;">
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.28); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.92rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:10px;">🔗 Thêm Kênh Liên Hệ</div>
@@ -980,7 +1055,6 @@
             </div>
         </section>
 
-        <!-- FOOTER -->
         <footer class="site-dark-footer">
             <div class="footer-top-grid">
                 <div>
@@ -1000,7 +1074,6 @@
         </footer>
     </div>
 
-    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG CHO ĐIỆN THOẠI -->
     <nav class="mobile-bottom-nav" aria-label="Menu điều hướng điện thoại">
         <div class="bottom-nav-grid">
             <button class="bnav-item active" id="bnavScripts" onclick="switchPublicTab('scripts')">
@@ -1028,7 +1101,6 @@
         </div>
     </nav>
 
-    <!-- MODAL ĐĂNG NHẬP ADMIN -->
     <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this) closeAdminModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🔐 Đăng Nhập Quản Trị</h3>
@@ -1040,7 +1112,6 @@
         </div>
     </div>
 
-    <!-- MODAL BILL KEY -->
     <div class="modal-backdrop" id="billPreviewModal" onclick="if(event.target===this) closeBillModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🧾 Hóa Đơn License Key</h3>
@@ -1131,7 +1202,10 @@
             webhookUrl: DEFAULT_DISCORD_WEBHOOK, targetHubUrl: DEFAULT_HUB_URL,
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!",
             marqueeEnabled: true, marqueeBadge: "Thông Báo", marqueeSpeed: 24, marqueeStyle: "white",
-            bgMode: "default", bgUrl: "", bgOverlay: 70,
+            cardColor: "#100b22", inputColor: "#0b071c", cardOpacity: 72, inputOpacity: 76,
+            bgMode: "default", bgUrl: "", bgOverlay: 45,
+            menuBrandName: "DuyAh VNX", menuHubUrl: DEFAULT_HUB_URL, menuBgUrl: "",
+            menuVideoShade: 44, menuBlendTrans: 24, menuEnableBlend: true,
             contacts: DEFAULT_CONTACTS.slice(), contactInfo: "", partnerInfo: ""
         };
 
@@ -1139,6 +1213,56 @@
         let draftTasks = [], draftContacts = [], taskProgress = {}, timerInterval = null, timerStarted = false;
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
         let detailCountdownTimer = null, previousPublicTab = "scripts";
+
+        function hexToRgbTuple(hex, fallback) {
+            const m = String(hex || "").trim().match(/^#?([0-9a-fA-F]{6})$/);
+            if (!m) return fallback;
+            const n = parseInt(m[1], 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+
+        function applyBoxThemeVariables(cardHex, inputHex, cardOpPct, inputOpPct) {
+            const [cr, cg, cb] = hexToRgbTuple(cardHex, [16, 11, 34]);
+            const [ir, ig, ib] = hexToRgbTuple(inputHex, [11, 7, 28]);
+            const cAlpha = Math.max(0.12, Math.min(0.99, (parseInt(cardOpPct) || 72) / 100));
+            const iAlpha = Math.max(0.12, Math.min(0.99, (parseInt(inputOpPct) || 76) / 100));
+            const root = document.documentElement;
+            root.style.setProperty("--card-r", cr);
+            root.style.setProperty("--card-g", cg);
+            root.style.setProperty("--card-b", cb);
+            root.style.setProperty("--card-alpha", cAlpha.toFixed(2));
+            root.style.setProperty("--input-r", ir);
+            root.style.setProperty("--input-g", ig);
+            root.style.setProperty("--input-b", ib);
+            root.style.setProperty("--input-alpha", iAlpha.toFixed(2));
+        }
+
+        function applyGlassTransparentPreset() {
+            const cardOp = 36;
+            const inputOp = 42;
+            const ov = 35;
+            document.getElementById("cfgCardOpacity").value = cardOp;
+            document.getElementById("cardOpacityValLabel").textContent = cardOp + "%";
+            document.getElementById("cfgInputOpacity").value = inputOp;
+            document.getElementById("inputOpacityValLabel").textContent = inputOp + "%";
+            document.getElementById("cfgBgOverlay").value = ov;
+            document.getElementById("bgOverlayValLabel").textContent = ov + "%";
+            taskConfig.cardOpacity = cardOp;
+            taskConfig.inputOpacity = inputOp;
+            taskConfig.bgOverlay = ov;
+            applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, cardOp, inputOp);
+            applyGlobalAppearance();
+            showToast("Đã bật chế độ trong suốt các mục để làm nổi nền!", "success");
+        }
+
+        function previewBgUrlLive() {
+            const mode = document.getElementById("cfgBgMode").value;
+            const url = document.getElementById("cfgBgUrl").value.trim();
+            if (!url) return;
+            taskConfig.bgMode = mode;
+            taskConfig.bgUrl = url;
+            applyGlobalAppearance();
+        }
 
         function getTaskIconHtml(iconKey) {
             const map = {
@@ -1308,6 +1432,18 @@
             switchPublicTab("scripts");
         }
 
+        function fallbackToRgbBgOnError() {
+            const mediaBox = document.getElementById("globalMediaBg");
+            const overlay = document.getElementById("globalMediaOverlay");
+            const aurora = document.getElementById("defaultAuroraBg");
+            const grid = document.getElementById("defaultGridBg");
+            mediaBox.style.display = "none";
+            mediaBox.innerHTML = "";
+            overlay.style.display = "none";
+            aurora.style.display = "block";
+            grid.style.display = "block";
+        }
+
         function applyGlobalAppearance() {
             const bar = document.getElementById("marqueeBarWrap");
             const badge = document.getElementById("marqueeTagBadge");
@@ -1322,17 +1458,24 @@
             const colorMap = { white: "#f6edff", gold: "#ffbe0b", cyan: "#00f2fe", mint: "#00f5a0" };
             txt.style.color = colorMap[taskConfig.marqueeStyle] || "#f6edff";
 
+            applyBoxThemeVariables(
+                taskConfig.cardColor || "#100b22",
+                taskConfig.inputColor || "#0b071c",
+                taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 72,
+                taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 76
+            );
+
             const mediaBox = document.getElementById("globalMediaBg");
             const overlay = document.getElementById("globalMediaOverlay");
             const aurora = document.getElementById("defaultAuroraBg");
             const grid = document.getElementById("defaultGridBg");
             const bgMode = taskConfig.bgMode || "default";
             const bgUrl = (taskConfig.bgUrl || "").trim();
-            const op = Math.max(20, Math.min(92, parseInt(taskConfig.bgOverlay) || 70)) / 100;
+            const op = Math.max(15, Math.min(92, parseInt(taskConfig.bgOverlay) || 45)) / 100;
 
             if (bgMode === "default" || !bgUrl) {
-                mediaBox.style.display = "none"; mediaBox.innerHTML = ""; overlay.style.display = "none";
-                aurora.style.display = "block"; grid.style.display = "block"; return;
+                fallbackToRgbBgOnError();
+                return;
             }
 
             aurora.style.display = "none"; grid.style.display = "none";
@@ -1343,16 +1486,22 @@
                 const imgSrc = normalizeImgUrl(bgUrl);
                 if (mediaBox.dataset.currentSrc !== "img:" + imgSrc) {
                     mediaBox.dataset.currentSrc = "img:" + imgSrc;
-                    mediaBox.innerHTML = `<img src="${imgSrc}" referrerpolicy="no-referrer" alt="Background">`;
+                    mediaBox.innerHTML = `<img src="${imgSrc}" referrerpolicy="no-referrer" onerror="fallbackToRgbBgOnError()" alt="Background">`;
                 }
             } else if (bgMode === "video") {
                 const vInfo = parseVideoLinkInfo(bgUrl);
                 if (mediaBox.dataset.currentSrc !== "vid:" + bgUrl) {
                     mediaBox.dataset.currentSrc = "vid:" + bgUrl;
                     if (vInfo && vInfo.platform === "youtube") {
-                        mediaBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&mute=1&loop=1&playlist=${vInfo.id}&controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; fullscreen"></iframe>`;
+                        const isFileProtocol = window.location.protocol === "file:";
+                        if (isFileProtocol) {
+                            fallbackToRgbBgOnError();
+                            return;
+                        }
+                        const originParam = encodeURIComponent(window.location.origin || "https://localhost");
+                        mediaBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vInfo.id}?autoplay=1&mute=1&loop=1&playlist=${vInfo.id}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&origin=${originParam}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
                     } else {
-                        mediaBox.innerHTML = `<video src="${bgUrl}" autoplay muted loop playsinline></video>`;
+                        mediaBox.innerHTML = `<video src="${bgUrl}" autoplay muted loop playsinline onerror="fallbackToRgbBgOnError()"></video>`;
                     }
                 }
             }
@@ -1362,27 +1511,56 @@
             const mode = document.getElementById("cfgBgMode").value;
             document.getElementById("cfgBgUrlWrap").style.display = mode === "default" ? "none" : "block";
             document.getElementById("cfgBgUrlLabel").textContent = mode === "video"
-                ? "Dán Link Video Nền (.mp4 hoặc link YouTube)"
+                ? "Dán Link Video Nền (.mp4 / .webm hoặc link YouTube)"
                 : "Dán Link Ảnh Nền (i.ibb.co, imgur, drive...)";
         }
 
         function saveAppearanceToFirebase() {
             if (!isAdminLogged) return;
+            const marqueeEnabled = document.getElementById("cfgMarqueeEnabled").checked;
+            const announcement = document.getElementById("cfgAnnouncementText").value.trim();
+            const marqueeBadge = document.getElementById("cfgMarqueeBadge").value.trim() || "Thông Báo";
+            const marqueeSpeed = parseInt(document.getElementById("cfgMarqueeSpeed").value) || 24;
+            const marqueeStyle = document.getElementById("cfgMarqueeStyle").value;
+            const bgMode = document.getElementById("cfgBgMode").value;
+            const bgUrl = document.getElementById("cfgBgUrl").value.trim();
+            const bgOverlay = parseInt(document.getElementById("cfgBgOverlay").value) || 45;
+            const cardOpacity = parseInt(document.getElementById("cfgCardOpacity").value) || 72;
+            const inputOpacity = parseInt(document.getElementById("cfgInputOpacity").value) || 76;
+
+            taskConfig = Object.assign(taskConfig, {
+                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle,
+                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity
+            });
+            applyGlobalAppearance();
+
             db.ref("settings/getkey").update({
-                marqueeEnabled: document.getElementById("cfgMarqueeEnabled").checked,
-                announcement: document.getElementById("cfgAnnouncementText").value.trim(),
-                marqueeBadge: document.getElementById("cfgMarqueeBadge").value.trim() || "Thông Báo",
-                marqueeSpeed: parseInt(document.getElementById("cfgMarqueeSpeed").value) || 24,
-                marqueeStyle: document.getElementById("cfgMarqueeStyle").value,
-                bgMode: document.getElementById("cfgBgMode").value,
-                bgUrl: document.getElementById("cfgBgUrl").value.trim(),
-                bgOverlay: parseInt(document.getElementById("cfgBgOverlay").value) || 70
+                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle,
+                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity
             }).then(() => showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success"));
         }
 
-        /* ==============================================================
-           KHO SCRIPT & CHI TIẾT
-           ============================================================== */
+        function saveMenuStyleToFirebase() {
+            if (!isAdminLogged) return;
+            const menuBrandName = document.getElementById("cfgMenuBrandName").value.trim() || "DuyAh VNX";
+            const menuHubUrl = document.getElementById("cfgMenuHubUrl").value.trim() || DEFAULT_HUB_URL;
+            const menuBgUrl = document.getElementById("cfgMenuBgUrl").value.trim();
+            const menuVideoShade = parseInt(document.getElementById("cfgMenuVideoShade").value) || 44;
+            const menuBlendTrans = parseInt(document.getElementById("cfgMenuBlendTrans").value) || 24;
+            const menuEnableBlend = document.getElementById("cfgMenuEnableBlend").checked;
+
+            taskConfig = Object.assign(taskConfig, {
+                menuBrandName, menuHubUrl, menuBgUrl, menuVideoShade, menuBlendTrans, menuEnableBlend
+            });
+
+            Promise.all([
+                db.ref("settings/getkey").update({
+                    menuBrandName, menuHubUrl, menuBgUrl, menuVideoShade, menuBlendTrans, menuEnableBlend
+                }),
+                db.ref("settings/hub_url").set(menuHubUrl)
+            ]).then(() => showToast("Đã lưu cấu hình Giao Diện Menu Script lên Firebase!", "success"));
+        }
+
         function seedDefaultScriptsToFirebase() {
             if (!isAdminLogged) return;
             Promise.all(DEFAULT_SCRIPTS_SEED.map(item => db.ref("scripts").push(Object.assign({ created_at: new Date().toISOString() }, item))))
@@ -1697,8 +1875,17 @@
         function renderDetailVideo(videoInfo) {
             const videoArea = document.getElementById("detailVideoArea");
             if (!videoInfo) videoArea.innerHTML = "";
-            else if (videoInfo.platform === "youtube") videoArea.innerHTML = `<div class="video-embed-box"><iframe src="https://www.youtube.com/embed/${videoInfo.id}?rel=0" allowfullscreen></iframe></div>`;
-            else videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fas fa-video" style="color:var(--cyber-cyan);"></i> Video Review / Hướng Dẫn Cài Đặt</div><a href="${videoInfo.url}" target="_blank" class="btn btn-cyan btn-sm"><i class="fas fa-play"></i> Xem Video</a></div>`;
+            else if (videoInfo.platform === "youtube") {
+                const isFileProtocol = window.location.protocol === "file:";
+                if (isFileProtocol) {
+                    videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fab fa-youtube" style="color:#ff3b6b;"></i> Mở trực tiếp trên YouTube</div><a href="${videoInfo.url}" target="_blank" class="btn btn-gold btn-sm"><i class="fas fa-external-link-alt"></i> Xem YouTube</a></div>`;
+                } else {
+                    const originParam = encodeURIComponent(window.location.origin || "https://localhost");
+                    videoArea.innerHTML = `<div class="video-embed-box"><iframe src="https://www.youtube-nocookie.com/embed/${videoInfo.id}?rel=0&playsinline=1&origin=${originParam}" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+                }
+            } else {
+                videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fas fa-video" style="color:var(--cyber-cyan);"></i> Video Review / Hướng Dẫn Cài Đặt</div><a href="${videoInfo.url}" target="_blank" class="btn btn-cyan btn-sm"><i class="fas fa-play"></i> Xem Video</a></div>`;
+            }
         }
 
         function copyScriptOutput(id, enc) {
@@ -1775,9 +1962,6 @@
             window.open(decodeURIComponent(encUrl), "_blank");
         }
 
-        /* ==============================================================
-           LẤY KEY FREE & CHECK KEY
-           ============================================================== */
         function renderPublicTaskWall() {
             const tasks = taskConfig.tasks || DEFAULT_TASKS;
             let doneCount = 0;
@@ -1852,17 +2036,34 @@
                 box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-sub);">Chưa có key nào được lưu trên trình duyệt này.</div>`;
                 return;
             }
-            box.innerHTML = list.map(k => `
+            box.innerHTML = list.map((k, idx) => `
                 <div class="device-row">
                     <div>
                         <span class="mono-key">${k.license_key}</span>
                         <div style="font-size:0.72rem; color:var(--text-sub);">Gói: ${getDurationLabel(k.duration)} • Tạo lúc: ${formatDateTimeVN(k.created_at)}</div>
                     </div>
                     <div style="display:flex; gap:6px;">
-                        <button class="btn btn-mint btn-sm" onclick="copyTextSafe('${k.license_key}', 'Đã copy key!')">Copy</button>
-                        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('checkKeyInput').value='${k.license_key}'; runPublicCheckKey();">Kiểm Tra</button>
+                        <button class="btn btn-mint btn-sm" onclick="copyHistoryKeyByIndex(${idx})">Copy</button>
+                        <button class="btn btn-ghost btn-sm" onclick="checkHistoryKeyByIndex(${idx})">Kiểm Tra</button>
                     </div>
                 </div>`).join("");
+        }
+
+        function copyHistoryKeyByIndex(idx) {
+            try {
+                const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
+                if (list[idx]) copyTextSafe(list[idx].license_key, "Đã copy key!");
+            } catch (e) {}
+        }
+
+        function checkHistoryKeyByIndex(idx) {
+            try {
+                const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
+                if (list[idx]) {
+                    document.getElementById("checkKeyInput").value = list[idx].license_key;
+                    runPublicCheckKey();
+                }
+            } catch (e) {}
         }
 
         async function claimTaskKey() {
@@ -1887,6 +2088,7 @@
         function copyLatestBill() { if (latestRewardKeyObj) { openBillModal(latestRewardKeyObj); copyFormattedBillFromModal(); } }
 
         function openBillModal(k) {
+            if (!k) return;
             activeBillKeyObj = k;
             document.getElementById("billModalKey").textContent = k.license_key;
             document.getElementById("billModalCreated").textContent = formatDateTimeVN(k.created_at);
@@ -1918,13 +2120,10 @@
             });
         }
 
-        /* ==============================================================
-           ADMIN CRUD & BAN KEY
-           ============================================================== */
         function switchAdminSubTab(sub) {
-            ["keys", "scripts", "apks", "appearance", "tasks", "devices", "contacts"].forEach(t => {
-                const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", tasks: "adminSubTasks", devices: "adminSubDevices", contacts: "adminSubContacts" };
-                const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", tasks: "subBtnTasks", devices: "subBtnDevices", contacts: "subBtnContacts" };
+            ["keys", "scripts", "apks", "appearance", "menustyle", "tasks", "devices", "contacts"].forEach(t => {
+                const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", devices: "adminSubDevices", contacts: "adminSubContacts" };
+                const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", devices: "subBtnDevices", contacts: "subBtnContacts" };
                 document.getElementById(map[t]).style.display = sub === t ? "block" : "none";
                 document.getElementById(btn[t]).className = sub === t ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             });
@@ -1938,10 +2137,28 @@
                 document.getElementById("cfgMarqueeStyle").value = taskConfig.marqueeStyle || "white";
                 document.getElementById("cfgBgMode").value = taskConfig.bgMode || "default";
                 document.getElementById("cfgBgUrl").value = taskConfig.bgUrl || "";
-                const ov = taskConfig.bgOverlay !== undefined ? taskConfig.bgOverlay : 70;
+                const ov = taskConfig.bgOverlay !== undefined ? taskConfig.bgOverlay : 45;
+                const cOp = taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 72;
+                const iOp = taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 76;
                 document.getElementById("cfgBgOverlay").value = ov;
                 document.getElementById("bgOverlayValLabel").textContent = ov + "%";
+                document.getElementById("cfgCardOpacity").value = cOp;
+                document.getElementById("cardOpacityValLabel").textContent = cOp + "%";
+                document.getElementById("cfgInputOpacity").value = iOp;
+                document.getElementById("inputOpacityValLabel").textContent = iOp + "%";
                 toggleBgPreviewInput();
+            }
+            if (sub === "menustyle") {
+                document.getElementById("cfgMenuBrandName").value = taskConfig.menuBrandName || "DuyAh VNX";
+                document.getElementById("cfgMenuHubUrl").value = taskConfig.menuHubUrl || DEFAULT_HUB_URL;
+                document.getElementById("cfgMenuBgUrl").value = taskConfig.menuBgUrl || "";
+                const mShade = taskConfig.menuVideoShade !== undefined ? taskConfig.menuVideoShade : 44;
+                const mBlend = taskConfig.menuBlendTrans !== undefined ? taskConfig.menuBlendTrans : 24;
+                document.getElementById("cfgMenuVideoShade").value = mShade;
+                document.getElementById("menuVideoShadeLabel").textContent = mShade + "%";
+                document.getElementById("cfgMenuBlendTrans").value = mBlend;
+                document.getElementById("menuBlendTransLabel").textContent = mBlend + "%";
+                document.getElementById("cfgMenuEnableBlend").checked = taskConfig.menuEnableBlend !== false;
             }
             if (sub === "contacts") {
                 draftContacts = JSON.parse(JSON.stringify(Array.isArray(taskConfig.contacts) ? taskConfig.contacts : DEFAULT_CONTACTS));
@@ -1974,8 +2191,12 @@
             db.ref("devices").on("value", snap => {
                 allDevices = []; snap.forEach(c => { const v = c.val(); v.id = c.key; allDevices.push(v); });
                 document.getElementById("statDeviceCount").textContent = allDevices.length;
-                document.getElementById("adminDevicesList").innerHTML = allDevices.map(d => `<div class="device-row"><div><b>${d.name || "Thiết bị"}</b> (${d.device_id || d.id})</div><button class="btn btn-danger btn-sm" onclick="db.ref('devices/${d.id}').remove()">Xóa</button></div>`).join("") || `<div style="color:var(--text-sub);">Trống</div>`;
+                document.getElementById("adminDevicesList").innerHTML = allDevices.map(d => `<div class="device-row"><div><b>${d.name || "Thiết bị"}</b> (${d.device_id || d.id})</div><button class="btn btn-danger btn-sm" onclick="removeDeviceById('${d.id}')">Xóa</button></div>`).join("") || `<div style="color:var(--text-sub);">Trống</div>`;
             });
+        }
+
+        function removeDeviceById(id) {
+            if (isAdminLogged && id) db.ref("devices/" + id).remove();
         }
 
         function toggleApkBypassFields() {
@@ -2047,6 +2268,10 @@
             document.getElementById("cancelEditApkBtn").style.display = "none";
         }
 
+        function deleteApkItemById(id) {
+            if (isAdminLogged && id) db.ref("apks/" + id).remove();
+        }
+
         function renderAdminApksList() {
             const box = document.getElementById("adminApksListContainer");
             if (!box) return;
@@ -2055,7 +2280,7 @@
                     <div><b>${apk.title}</b> (${apk.version || 'v1.0'})</div>
                     <div style="display:flex; gap:6px;">
                         <button class="btn btn-cyan btn-sm" onclick="editApkItem('${apk.id}')">Sửa</button>
-                        <button class="btn btn-danger btn-sm" onclick="db.ref('apks/${apk.id}').remove()">Xóa</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteApkItemById('${apk.id}')">Xóa</button>
                     </div>
                 </div>`).join("") || `<div style="color:var(--text-sub); text-align:center; padding:20px;">Chưa có APK nào.</div>`;
         }
@@ -2071,6 +2296,15 @@
             db.ref("keys/" + id).update(updates).then(() => {
                 showToast(isBanned ? `Đã MỞ BAN key ${k.license_key}!` : `Đã BAN key ${k.license_key}!`, isBanned ? "success" : "error");
             });
+        }
+
+        function openBillByKeyId(id) {
+            const item = allKeys.find(x => x.id === id);
+            if (item) openBillModal(item);
+        }
+
+        function deleteKeyById(id) {
+            if (isAdminLogged && id) db.ref("keys/" + id).remove();
         }
 
         function renderAdminKeysTable() {
@@ -2098,11 +2332,11 @@
                         <td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td>
                         <td>
                             <div style="display:flex; gap:5px; flex-wrap:nowrap;">
-                                <button class="btn btn-cyan btn-sm" onclick="openBillModal(allKeys.find(x=>x.id==='${k.id}'))">Bill</button>
+                                <button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button>
                                 <button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">
                                     <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'Mở Ban' : 'Ban'}
                                 </button>
-                                <button class="btn btn-danger btn-sm" onclick="db.ref('keys/${k.id}').remove()">Xóa</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button>
                             </div>
                         </td>
                     </tr>`;
@@ -2163,8 +2397,12 @@
                             <div style="font-size:0.72rem; color:var(--cyber-cyan); word-break:break-all;">${t.url}</div>
                         </div>
                     </div>
-                    <button class="btn btn-danger btn-sm" onclick="draftTasks.splice(${i},1); renderAdminTaskEditor();">Xóa</button>
+                    <button class="btn btn-danger btn-sm" onclick="removeDraftTaskByIndex(${i})">Xóa</button>
                 </div>`).join("");
+        }
+        function removeDraftTaskByIndex(i) {
+            draftTasks.splice(i, 1);
+            renderAdminTaskEditor();
         }
         function addTaskToConfig() {
             const title = document.getElementById("newTaskTitleInput").value.trim();
@@ -2203,7 +2441,11 @@
             if (taskConfig.partnerInfo) document.getElementById("displayPartnerInfoText").textContent = taskConfig.partnerInfo;
         }
         function renderAdminContactsEditor() {
-            document.getElementById("adminContactsListBox").innerHTML = draftContacts.map((c, i) => `<div class="device-row"><div><b>${c.label || c.app}</b> • ${c.url}</div><button class="btn btn-danger btn-sm" onclick="draftContacts.splice(${i},1); renderAdminContactsEditor();">Xóa</button></div>`).join("");
+            document.getElementById("adminContactsListBox").innerHTML = draftContacts.map((c, i) => `<div class="device-row"><div><b>${c.label || c.app}</b> • ${c.url}</div><button class="btn btn-danger btn-sm" onclick="removeDraftContactByIndex(${i})">Xóa</button></div>`).join("");
+        }
+        function removeDraftContactByIndex(i) {
+            draftContacts.splice(i, 1);
+            renderAdminContactsEditor();
         }
         function addAdminContactItem() {
             const app = document.getElementById("newContactAppSelect").value, label = document.getElementById("newContactLabelInput").value.trim();
@@ -2220,9 +2462,6 @@
             db.ref("settings/getkey").update({ contacts: taskConfig.contacts, contactInfo: cInfo, partnerInfo: pInfo }).then(() => showToast("Đã lưu Liên Hệ & Hợp Tác!", "success"));
         }
 
-        /* ==============================================================
-           REALTIME FIREBASE SYNC
-           ============================================================== */
         db.ref("settings/getkey").on("value", snap => {
             const d = snap.val();
             if (d && typeof d === "object") taskConfig = Object.assign(taskConfig, d);

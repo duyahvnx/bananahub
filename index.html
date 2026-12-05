@@ -7,7 +7,7 @@
     <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://i.ibb.co/vvqb2ZNJ/images-1.jpg">
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Caveat:wght@700&family=JetBrains+Mono:wght@600;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -107,6 +107,27 @@
             border-radius: 24px;
             padding: 26px 22px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
+
+        :root {
+            --font-marquee: 'Be Vietnam Pro', sans-serif;
+            --border-fx-display: block;
+            --particles-fx-display: block;
+        }
+        .marquee-content {
+            font-family: var(--font-marquee);
+        }
+        body.no-border-fx .glass-card::before,
+        body.no-border-fx .marquee-tag,
+        body.no-border-fx .brand-avatar {
+            display: none !important;
+            animation: none !important;
+        }
+        body.no-particles-fx .ambient-particles-layer,
+        body.no-particles-fx .bg-aurora,
+        body.no-particles-fx .bg-grid {
+            display: none !important;
         }
 
         .wallpaper-eye-btn {
@@ -575,6 +596,7 @@
         </div>
     </div>
 
+    <div class="ambient-particles-layer" id="ambientParticlesLayer"></div>
     <div id="bgMusicMediaHost" style="position:fixed; width:1px; height:1px; left:-9999px; top:-9999px; overflow:hidden; pointer-events:none;"></div>
 
     <button class="wallpaper-eye-btn" id="wallpaperPeekBtn" onclick="toggleWallpaperPeekMode()" title="Ẩn tạm các ô để ngắm ảnh/video nền">
@@ -954,7 +976,7 @@
                             </div>
 
                             <div style="margin-bottom:10px;">
-                                <label class="cfg-label" id="scriptMainLinkLabel">Dán Link Raw Script (GitHub / Pastebin Raw) *</label>
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;"><label class="cfg-label" style="margin-bottom:0;" id="scriptMainLinkLabel">Dán Link Raw Script (GitHub / Pastebin Raw) *</label><button type="button" class="btn btn-cyan btn-sm" style="padding:3px 9px; font-size:0.68rem;" onclick="checkDeadLinkStatus('scriptRawUrlInput', 'scriptLinkCheckBadge')"><i class="fas fa-stethoscope"></i> Kiểm Tra Link</button></div><div id="scriptLinkCheckBadge" style="font-size:0.72rem; margin-bottom:5px;"></div>
                                 <textarea class="textarea-field mono" id="scriptRawUrlInput" style="min-height:68px;" placeholder="https://raw.githubusercontent.com/..."></textarea>
                             </div>
 
@@ -1016,7 +1038,7 @@
                                 <input type="text" class="input-field" id="apkThumbInput" placeholder="https://i.ibb.co/..." oninput="updateAdminImgPreview('apkThumbInput', 'apkThumbPreviewBox')">
                                 <div class="img-preview-box" id="apkThumbPreviewBox">Xem trước ảnh bìa APK</div>
                             </div>
-                            <div style="margin-bottom:10px;"><label class="cfg-label">🔗 Link Tải File APK Gốc *</label><input type="text" class="input-field" id="apkDirectUrlInput" placeholder="https://..."></div>
+                            <div style="margin-bottom:10px;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;"><label class="cfg-label" style="margin-bottom:0;">🔗 Link Tải File APK Gốc *</label><button type="button" class="btn btn-cyan btn-sm" style="padding:3px 9px; font-size:0.68rem;" onclick="checkDeadLinkStatus('apkDirectUrlInput', 'apkLinkCheckBadge')"><i class="fas fa-stethoscope"></i> Kiểm Tra Link</button></div><div id="apkLinkCheckBadge" style="font-size:0.72rem; margin-bottom:5px;"></div><input type="text" class="input-field" id="apkDirectUrlInput" placeholder="https://..."></div>
                             <div style="margin-bottom:12px;"><label class="cfg-label">🎬 Link Video YouTube / TikTok</label><input type="text" class="input-field" id="apkVideoUrlInput" placeholder="https://..."></div>
 
                             <div style="background:rgba(255,190,11,0.08); border:1px solid rgba(255,190,11,0.28); border-radius:14px; padding:12px; margin-bottom:12px;">
@@ -1282,6 +1304,72 @@
                         <div>
                             <label class="cfg-label">Thông Báo Hiển Thị Khi Bảo Trì</label>
                             <input type="text" class="input-field" id="cfgMaintenanceMsgInput" placeholder="Hệ thống đang được cập nhật tính năng mới...">
+                        </div>
+                    </div>
+
+                                        <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.34); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.95rem; font-weight:800; color:var(--sunset-gold); margin-bottom:12px;">
+                            ✍️ Phông Chữ Phong Phú, Độ Mờ Kính (Blur), Bo Góc & Hiệu Ứng Viền/Hạt
+                        </div>
+                        <div class="cfg-grid-3">
+                            <div>
+                                <label class="cfg-label">Font Tiêu Đề</label>
+                                <select class="select-field" id="cfgHeadingFontPreset" onchange="previewFontBlurFxLive()">
+                                    <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
+                                    <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
+                                    <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="decorative">Phá Cách / Trang Trí (Caveat)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Font Thanh Chạy Chữ</label>
+                                <select class="select-field" id="cfgMarqueeFontPreset" onchange="previewFontBlurFxLive()">
+                                    <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
+                                    <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
+                                    <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="decorative">Phá Cách / Trang Trí (Caveat)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Font Nội Dung</label>
+                                <select class="select-field" id="cfgBodyFontPreset" onchange="previewFontBlurFxLive()">
+                                    <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
+                                    <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
+                                    <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Độ Mờ Kính Blur (<span id="glassBlurValLabel">14px</span>)</label>
+                                <input type="range" id="cfgGlassBlur" min="0" max="36" value="14" style="width:100%; margin-top:8px;" oninput="document.getElementById('glassBlurValLabel').textContent = this.value + 'px'; previewFontBlurFxLive()">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Độ Bo Góc Khung Thẻ (<span id="cardRadiusValLabel">24px</span>)</label>
+                                <input type="range" id="cfgCardRadius" min="8" max="36" value="24" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardRadiusValLabel').textContent = this.value + 'px'; previewFontBlurFxLive()">
+                            </div>
+                        </div>
+                        <div class="cfg-grid-2" style="margin-bottom:0;">
+                            <div class="switch-row">
+                                <div>
+                                    <div style="font-size:0.82rem; font-weight:800;">Ánh Sáng Chạy Viền</div>
+                                    <div style="font-size:0.69rem; color:var(--text-sub);">Viền gradient quanh khung & thẻ</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgBorderFxEnabled" checked onchange="previewFontBlurFxLive()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <div style="font-size:0.82rem; font-weight:800;">Hạt Bay & Nền Động</div>
+                                    <div style="font-size:0.69rem; color:var(--text-sub);">Tắt nếu muốn nhẹ máy/đỡ tốn pin</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgParticlesFxEnabled" checked onchange="previewFontBlurFxLive()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
 
@@ -1758,6 +1846,7 @@
                 taskConfig.subTextColor = s;
             }
             applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
+            applyFontBlurAndFx();
         }
 
         function hexToRgbTuple(hex, fallback) {
@@ -1923,11 +2012,94 @@
             window.addEventListener(evt, unlockAutoplayMusicOnFirstGesture, { once: true, passive: true });
         });
 
+
+        function mapFontPresetToFamily(preset) {
+            if (preset === "tech") return "'JetBrains Mono', monospace";
+            if (preset === "rounded") return "'Nunito', 'Be Vietnam Pro', sans-serif";
+            if (preset === "decorative") return "'Caveat', 'Be Vietnam Pro', cursive";
+            return "'Be Vietnam Pro', sans-serif";
+        }
+
+        function buildParticlesIfNeeded() {
+            const layer = document.getElementById("ambientParticlesLayer");
+            if (!layer || layer.dataset.built === "1") return;
+            layer.dataset.built = "1";
+            let htmlOut = "";
+            for (let i = 0; i < 14; i++) {
+                const sz = 3 + (i % 4) * 2;
+                const leftPct = ((i * 7.3) % 98).toFixed(1);
+                const dur = (11 + (i % 6) * 3).toFixed(1);
+                const delay = -((i * 1.9) % 12).toFixed(1);
+                htmlOut += `<span class="fx-particle" style="width:${sz}px;height:${sz}px;left:${leftPct}%;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+            }
+            layer.innerHTML = htmlOut;
+        }
+
+        function applyFontBlurAndFx() {
+            const hFont = mapFontPresetToFamily(taskConfig.headingFont || "modern");
+            const mFont = mapFontPresetToFamily(taskConfig.marqueeFont || taskConfig.headingFont || "modern");
+            const bFont = mapFontPresetToFamily(taskConfig.bodyFont || "modern");
+            const blurPx = Math.max(0, Math.min(36, parseInt(taskConfig.glassBlur !== undefined ? taskConfig.glassBlur : 14) || 14));
+            const radPx = Math.max(8, Math.min(36, parseInt(taskConfig.cardRadius !== undefined ? taskConfig.cardRadius : 24) || 24));
+            const borderFxOn = taskConfig.borderFxEnabled !== false;
+            const particlesFxOn = taskConfig.particlesFxEnabled !== false;
+
+            document.documentElement.style.setProperty("--font-heading", hFont);
+            document.documentElement.style.setProperty("--font-marquee", mFont);
+            document.documentElement.style.setProperty("--font-body", bFont);
+            document.documentElement.style.setProperty("--glass-blur", blurPx + "px");
+            document.documentElement.style.setProperty("--card-radius", radPx + "px");
+
+            document.body.classList.toggle("no-border-fx", !borderFxOn);
+            document.body.classList.toggle("no-particles-fx", !particlesFxOn);
+            if (particlesFxOn) buildParticlesIfNeeded();
+        }
+
+        function previewFontBlurFxLive() {
+            taskConfig.headingFont = document.getElementById("cfgHeadingFontPreset").value;
+            taskConfig.marqueeFont = document.getElementById("cfgMarqueeFontPreset").value;
+            taskConfig.bodyFont = document.getElementById("cfgBodyFontPreset").value;
+            taskConfig.glassBlur = parseInt(document.getElementById("cfgGlassBlur").value) || 14;
+            taskConfig.cardRadius = parseInt(document.getElementById("cfgCardRadius").value) || 24;
+            taskConfig.borderFxEnabled = document.getElementById("cfgBorderFxEnabled").checked;
+            taskConfig.particlesFxEnabled = document.getElementById("cfgParticlesFxEnabled").checked;
+            applyFontBlurAndFx();
+        }
+
+        async function checkDeadLinkStatus(inputId, badgeId) {
+            const inp = document.getElementById(inputId);
+            const badge = document.getElementById(badgeId);
+            if (!inp || !badge) return;
+            let url = inp.value.trim();
+            if (!url) {
+                badge.innerHTML = `<span style="color:#ff9ab3;">⚠️ Chưa nhập đường link!</span>`;
+                return;
+            }
+            if (!url.startsWith("http") && !url.includes("loadstring(")) {
+                url = "https://" + url;
+                inp.value = url;
+            }
+            const rawMatch = url.match(/https?:\/\/[^\s"')]+/);
+            const targetUrl = rawMatch ? rawMatch[0] : "";
+            if (!targetUrl) {
+                badge.innerHTML = `<span style="color:var(--neon-mint);">✅ Đã nhận đoạn code Lua trực tiếp.</span>`;
+                return;
+            }
+            badge.innerHTML = `<span style="color:var(--cyber-cyan);">⏳ Đang kiểm tra link...</span>`;
+            try {
+                await fetch(targetUrl, { mode: "no-cors", cache: "no-store" });
+                badge.innerHTML = `<span style="color:var(--neon-mint);">✅ Link có thể truy cập (${targetUrl.slice(0, 48)}${targetUrl.length > 48 ? "..." : ""})</span>`;
+            } catch (e) {
+                badge.innerHTML = `<span style="color:#ff9ab3;">❌ Link lỗi hoặc bị chặn truy cập, hãy kiểm tra lại!</span>`;
+            }
+        }
+
         function applyGlobalAppearance() {
             applyBrandingAndFavicon();
             applyMaintenanceModeUI();
             syncBackgroundMusicPlayer();
             applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
+            applyFontBlurAndFx();
             applyFontBlurAndFx();
             applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, taskConfig.cardOpacity, taskConfig.inputOpacity, taskConfig.borderColor);
 
@@ -2473,7 +2645,7 @@
             document.getElementById("billModalUses").textContent = getUsesText(k);
             document.getElementById("billModalDevices").textContent = k.devices === "unlimited" ? "Không giới hạn" : (k.devices || "1") + " Máy";
             document.getElementById("billModalStatus").textContent = getKeyStatusObj(k).text;
-            document.getElementById("billModalNote").textContent = k.note || "DuyAh VNX";
+            document.getElementById("billModalNote").textContent = (k.note || "DuyAh VNX") + ((k.status === "banned" && k.ban_reason) ? " • Lý do ban: " + k.ban_reason : "");
             document.getElementById("billPreviewModal").style.display = "flex";
         }
         function closeBillModal() { document.getElementById("billPreviewModal").style.display = "none"; }
@@ -2544,7 +2716,10 @@
                 document.getElementById("cfgGlassBlur").value = gBlur; document.getElementById("glassBlurValLabel").textContent = gBlur + "px";
                 document.getElementById("cfgCardRadius").value = cRad; document.getElementById("cardRadiusValLabel").textContent = cRad + "px";
                 document.getElementById("cfgHeadingFontPreset").value = taskConfig.headingFont || "modern";
+                document.getElementById("cfgMarqueeFontPreset").value = taskConfig.marqueeFont || taskConfig.headingFont || "modern";
                 document.getElementById("cfgBodyFontPreset").value = taskConfig.bodyFont || "modern";
+                document.getElementById("cfgBorderFxEnabled").checked = taskConfig.borderFxEnabled !== false;
+                document.getElementById("cfgParticlesFxEnabled").checked = taskConfig.particlesFxEnabled !== false;
                 document.getElementById("cfgLightFxEnabled").checked = taskConfig.lightFxEnabled !== false;
                 document.getElementById("cfgMusicEnabled").checked = taskConfig.musicEnabled !== false;
                 document.getElementById("cfgMusicUrlInput").value = taskConfig.musicUrl || "";
@@ -2611,7 +2786,10 @@
                 cardOpacity: parseInt(document.getElementById("cfgCardOpacity").value) || 34,
                 inputOpacity: parseInt(document.getElementById("cfgInputOpacity").value) || 42,
                 headingFont: document.getElementById("cfgHeadingFontPreset").value,
+                marqueeFont: document.getElementById("cfgMarqueeFontPreset").value,
                 bodyFont: document.getElementById("cfgBodyFontPreset").value,
+                borderFxEnabled: document.getElementById("cfgBorderFxEnabled").checked,
+                particlesFxEnabled: document.getElementById("cfgParticlesFxEnabled").checked,
                 glassBlur: parseInt(document.getElementById("cfgGlassBlur").value) || 14,
                 cardRadius: parseInt(document.getElementById("cfgCardRadius").value) || 24,
                 lightFxEnabled: document.getElementById("cfgLightFxEnabled").checked,
@@ -2679,12 +2857,19 @@
             if (!isAdminLogged) return;
             const k = allKeys.find(x => x.id === id); if (!k) return;
             const isBanned = k.status === "banned";
+            let reason = "";
+            if (!isBanned) {
+                const inputReason = prompt(`Nhập lý do BAN key ${k.license_key} (có thể để trống):`, k.ban_reason || "Vi phạm / hết hạn / thu hồi");
+                if (inputReason === null) return;
+                reason = inputReason.trim();
+            }
             const nextStatus = isBanned ? (k.prev_status || "unused") : "banned";
-            const updates = { status: nextStatus };
+            const updates = { status: nextStatus, ban_reason: isBanned ? "" : reason };
             if (!isBanned) updates.prev_status = k.status || "unused";
             db.ref("keys/" + id).update(updates).then(() => {
                 showToast(isBanned ? `Đã MỞ BAN ${k.license_key}!` : `Đã BAN ${k.license_key}!`, isBanned ? "success" : "error");
-                sendDiscordKeyLog(isBanned ? "🔓 Mở Ban Key" : "🔨 Ban Key", `Key: \`${k.license_key}\` → **${isBanned ? "MỞ BAN" : "BỊ BAN"}**`, isBanned ? 0x00f5a0 : 0xff3b6b);
+                const detailLine = (!isBanned && reason) ? `\nLý do: **${reason}**` : "";
+                sendDiscordKeyLog(isBanned ? "🔓 Mở Ban Key" : "🔨 Ban Key", `Key: \`${k.license_key}\` → **${isBanned ? "MỞ BAN" : "BỊ BAN"}**${detailLine}`, isBanned ? 0x00f5a0 : 0xff3b6b);
             });
         }
 
@@ -2704,7 +2889,7 @@
             const list = allKeys.filter(k => (!kw || (k.license_key || "").toLowerCase().includes(kw) || (k.note || "").toLowerCase().includes(kw)) && (stFilter === "ALL" || k.status === stFilter));
             document.getElementById("adminKeysBody").innerHTML = list.map((k, i) => {
                 const st = getKeyStatusObj(k), isBanned = k.status === "banned";
-                return `<tr><td>${i + 1}</td><td><div class="mono-key">${k.license_key}</div>${k.note ? `<div style="font-size:0.68rem; color:var(--text-sub);">${k.note}</div>` : ''}</td><td>${getDurationLabel(k.duration)}</td><td>${getRemainingText(k.expires_at)}</td><td>${getUsesText(k)}</td><td><span class="badge ${st.cls}">${st.text}</span></td><td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td><td><div style="display:flex; gap:4px; flex-wrap:nowrap;"><button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button><button class="btn btn-ghost btn-sm" onclick="extendKeyByDays('${k.id}', 7)">+7d</button><button class="btn btn-ghost btn-sm" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button><button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">${isBanned ? 'Mở Ban' : 'Ban'}</button><button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button></div></td></tr>`;
+                return `<tr><td>${i + 1}</td><td><div class="mono-key">${k.license_key}</div>${k.note ? `<div style="font-size:0.68rem; color:var(--text-sub);">${k.note}</div>` : ''}${(k.status === 'banned' && k.ban_reason) ? `<div style="font-size:0.68rem; color:#ff9ab3;">Lý do: ${k.ban_reason}</div>` : ''}</td><td>${getDurationLabel(k.duration)}</td><td>${getRemainingText(k.expires_at)}</td><td>${getUsesText(k)}</td><td><span class="badge ${st.cls}">${st.text}</span></td><td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td><td><div style="display:flex; gap:4px; flex-wrap:nowrap;"><button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button><button class="btn btn-ghost btn-sm" onclick="extendKeyByDays('${k.id}', 7)">+7d</button><button class="btn btn-ghost btn-sm" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button><button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">${isBanned ? 'Mở Ban' : 'Ban'}</button><button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button></div></td></tr>`;
             }).join("") || `<tr><td colspan="8" style="text-align:center; padding:20px;">Không có key nào phù hợp</td></tr>`;
         }
 

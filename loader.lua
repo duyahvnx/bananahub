@@ -11,21 +11,23 @@ local okBoot, bootErr = pcall(function()
 	local SH = (type(shared) == "table" and shared) or G
 	local nowClock = os.clock()
 
-	-- Chặn chạy chồng nếu đã khởi chạy trong phiên hoặc bấm liên tiếp trong 4 giây
-	if G.DuyAh_Lock == true or SH.DuyAh_Lock == true then
+	-- Chỉ chặn nếu đã chạy thành công hub trong phiên này hoặc đang chạy ngay lúc này
+	if G.DuyAh_HubActive == true or SH.DuyAh_HubActive == true then
 		return
 	end
-	if G.DuyAh_LastBoot and (nowClock - G.DuyAh_LastBoot) < 4 then
+	if G.DuyAh_Booting == true and G.DuyAh_BootStart and (nowClock - G.DuyAh_BootStart) < 12 then
 		return
 	end
 
-	G.DuyAh_LastBoot = nowClock
-	G.DuyAh_Lock = true
-	SH.DuyAh_Lock = true
+	G.DuyAh_Booting = true
+	SH.DuyAh_Booting = true
+	G.DuyAh_BootStart = nowClock
 
-	local function releaseLock()
-		G.DuyAh_Lock = false
-		SH.DuyAh_Lock = false
+	local function resetBootState()
+		G.DuyAh_Booting = false
+		SH.DuyAh_Booting = false
+		G.DuyAh_HubStarted = false
+		SH.DuyAh_HubStarted = false
 	end
 
 	local Config = {
@@ -689,8 +691,10 @@ local okBoot, bootErr = pcall(function()
 		pcall(qtp, ([[
 			repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")
 			task.wait(1)
-			getgenv().DuyAh_Lock = false
-			shared.DuyAh_Lock = false
+			getgenv().DuyAh_HubActive = false
+			shared.DuyAh_HubActive = false
+			getgenv().DuyAh_Booting = false
+			shared.DuyAh_Booting = false
 			%s
 			loadstring(game:HttpGet("%s", true))()
 		]]):format(prefix, Config.LoaderUrl))
@@ -926,34 +930,45 @@ local okBoot, bootErr = pcall(function()
 			local mp4AssetUri, shadeAlpha = fetchMenuMp4FromWeb()
 			box.BackgroundColor3 = Config.Theme.Bg
 			track.BackgroundColor3 = Config.Theme.Panel
-			status.Text = "Loading " .. Config.BrandName .. "... 40%"
 
 			step(68, "Fetching Hub")
 			local ok, src = httpGetFresh(Config.TargetHubUrl)
 			if not ok then
-				warn("Fetch failed:", src)
-				G.DuyAh_HubStarted = false
-				releaseLock()
+				warn("[DuyAh VNX] Fetch Hub failed:", Config.TargetHubUrl, src)
+				mountDynamicIsland(parent, avatarUri, lp)
+				resetBootState()
 				setBlur(false)
 				gui:Destroy()
 				return
 			end
+
 			local fn, synErr = loadstring(src)
 			if type(fn) ~= "function" then
-				warn("Compile error:", synErr)
-				G.DuyAh_HubStarted = false
-				releaseLock()
+				warn("[DuyAh VNX] Compile Hub error:", synErr)
+				mountDynamicIsland(parent, avatarUri, lp)
+				resetBootState()
 				setBlur(false)
 				gui:Destroy()
 				return
 			end
+
 			step(92, "Starting Hub")
+			G.DuyAh_HubActive = true
+			SH.DuyAh_HubActive = true
+			G.DuyAh_Booting = false
+			SH.DuyAh_Booting = false
+
 			mountDynamicIsland(parent, avatarUri, lp)
 			applyLightBrandAvatarAndBg(Config.BrandName, avatarUri, mp4AssetUri, shadeAlpha)
 			if lastBgWarning then
 				warn("[DuyAh VNX]", lastBgWarning)
 			end
-			task.spawn(function() pcall(fn) end)
+
+			local okRun, runErr = pcall(fn)
+			if not okRun then
+				warn("[DuyAh VNX] Hub runtime error:", runErr)
+			end
+
 			step(100, "Ready")
 			task.wait(0.35)
 			setBlur(false)
@@ -962,7 +977,7 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function openKeyUi(parent, avatarUri, lp, savedKey, errMsg)
-		if G.DuyAh_HubStarted == true then return end
+		if G.DuyAh_HubActive == true or G.DuyAh_HubStarted == true then return end
 		local existingKeyGui = parent:FindFirstChild("DuyAhKeyGui")
 		if existingKeyGui then
 			pcall(function() existingKeyGui:Destroy() end)
@@ -1109,9 +1124,10 @@ local okBoot, bootErr = pcall(function()
 						local validNow, reasonNow = verifyKey(curK, false)
 						if not validNow and (reasonNow == "Key banned." or reasonNow == "Invalid key." or reasonNow == "Key not found.") then
 							clearKey()
-							G.DuyAh_HubStarted = false
+							G.DuyAh_HubActive = false
+							SH.DuyAh_HubActive = false
+							resetBootState()
 							G.DuyAh_SyncStarted = false
-							releaseLock()
 							openKeyUi(parent, avatarUri, lp, "", "Key expired or revoked.")
 							break
 						end
@@ -1146,7 +1162,7 @@ local okBoot, bootErr = pcall(function()
 		local lp = waitReady()
 		local parent = getUiParent()
 		if not parent then
-			releaseLock()
+			resetBootState()
 			return
 		end
 		cleanupPreviousUi(parent)
@@ -1154,7 +1170,8 @@ local okBoot, bootErr = pcall(function()
 		local preset = getPresetKey()
 		local saved = loadSavedKey()
 		local chosen = preset or saved or ""
-		releaseLock()
+		G.DuyAh_Booting = false
+		SH.DuyAh_Booting = false
 		openKeyUi(parent, avt, lp, chosen, chosen ~= "" and "Key loaded." or nil)
 	end)
 end)

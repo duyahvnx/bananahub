@@ -39,14 +39,23 @@
             --grad-mint: linear-gradient(135deg, #00f5a0 0%, #00d9f5 100%);
             --grad-cyan: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --font-heading: 'Be Vietnam Pro', sans-serif;
+            --font-marquee: 'Be Vietnam Pro', sans-serif;
+            --font-body: 'Be Vietnam Pro', sans-serif;
+            --glass-blur: 14px;
+            --card-radius: 24px;
         }
 
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Be Vietnam Pro', sans-serif;
+            font-family: var(--font-body);
             -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .section-heading, .brand-title, .apk-title {
+            font-family: var(--font-heading);
         }
 
         .mono { font-family: 'JetBrains Mono', monospace; }
@@ -109,12 +118,6 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
         }
 
-
-        :root {
-            --font-marquee: 'Be Vietnam Pro', sans-serif;
-            --border-fx-display: block;
-            --particles-fx-display: block;
-        }
         .marquee-content {
             font-family: var(--font-marquee);
         }
@@ -128,6 +131,27 @@
         body.no-particles-fx .bg-aurora,
         body.no-particles-fx .bg-grid {
             display: none !important;
+        }
+
+        .ambient-particles-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .fx-particle {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.75), rgba(249, 83, 198, 0.2));
+            animation: floatUpParticle linear infinite;
+        }
+        @keyframes floatUpParticle {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            15% { opacity: 0.75; }
+            85% { opacity: 0.55; }
+            100% { transform: translateY(-108vh) scale(1.15); opacity: 0; }
         }
 
         .wallpaper-eye-btn {
@@ -185,7 +209,7 @@
         .marquee-bar {
             position: sticky; top: 0; z-index: 40;
             background: rgba(14, 9, 32, 0.76);
-            backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.14);
+            backdrop-filter: blur(var(--glass-blur)); border-bottom: 1px solid rgba(255,255,255,0.14);
             padding: 8px 12px; display: flex; align-items: center; gap: 10px; overflow: hidden;
         }
         .marquee-tag {
@@ -209,8 +233,8 @@
         .wrapper { position: relative; z-index: 2; width: 100%; max-width: 1220px; margin: 0 auto; padding: 14px 14px 96px; }
         .navbar {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
-            background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border-glow);
-            border-radius: 22px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 12px 38px rgba(0,0,0,0.45);
+            background: var(--bg-card); backdrop-filter: blur(var(--glass-blur)); border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius); padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 12px 38px rgba(0,0,0,0.45);
         }
         .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
         .brand-avatar {
@@ -239,7 +263,6 @@
             filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.55));
         }
 
-        /* ================= LIQUID GLASS IOS SLIDING DOCK (PC & MOBILE) ================= */
         .nav-tabs {
             position: relative;
             display: inline-flex;
@@ -281,14 +304,6 @@
             transition: none;
             transform-origin: center;
         }
-        .liquid-pill-indicator.admin-glow {
-            background: linear-gradient(135deg, rgba(255, 210, 75, 0.46) 0%, rgba(255, 130, 50, 0.24) 100%);
-            border-color: rgba(255, 224, 130, 0.75);
-            box-shadow:
-                inset 0 2px 3px rgba(255, 255, 255, 0.75),
-                inset 0 -3px 8px rgba(255, 190, 11, 0.35),
-                0 6px 18px rgba(255, 190, 11, 0.3);
-        }
         .nav-btn {
             position: relative;
             z-index: 2;
@@ -321,11 +336,8 @@
             font-family: 'JetBrains Mono', monospace;
             color: #fff;
         }
-        .nav-btn.admin-pill { color: var(--sunset-gold); }
-        .nav-btn.admin-pill.logged { color: #ffe699; }
         .mobile-quick-actions { display: none; gap: 8px; align-items: center; }
 
-        /* ================= LIQUID GLASS FLOATING DOCK CHO ĐIỆN THOẠI (CHẠM & VUỐT TRƯỢT) ================= */
         .mobile-bottom-nav {
             display: none;
             position: fixed;
@@ -376,10 +388,6 @@
         .mobile-liquid-pill.is-dragging {
             transition: none;
         }
-        .mobile-liquid-pill.admin-glow {
-            background: linear-gradient(145deg, rgba(255, 210, 75, 0.46) 0%, rgba(255, 130, 50, 0.24) 100%);
-            border-color: rgba(255, 224, 130, 0.75);
-        }
         .bnav-item {
             position: relative;
             z-index: 2;
@@ -412,9 +420,8 @@
         }
         .bnav-item.active { color: var(--text-tab); opacity: 1; }
         .bnav-item.active i { color: #ffffff; transform: scale(1.12); }
-        .bnav-item.admin-active i { color: var(--sunset-gold); }
 
-        .glass-card { background: var(--bg-card); backdrop-filter: blur(14px); border: 1px solid var(--border-glow); border-radius: 24px; padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
+        .glass-card { background: var(--bg-card); backdrop-filter: blur(var(--glass-blur)); border: 1px solid var(--border-glow); border-radius: var(--card-radius); padding: 20px; margin-bottom: 18px; position: relative; overflow: hidden; }
         .glass-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-rgb); background-size: 300% 300%; animation: rgbFlow 7s linear infinite; }
         .section-heading { font-size: 1.32rem; font-weight: 900; margin-bottom: 6px; color: var(--text-heading); }
         .section-desc { color: var(--text-sub); font-size: 0.84rem; margin-bottom: 16px; line-height: 1.5; }
@@ -478,7 +485,7 @@
         .timer-ring { width: 74px; height: 74px; border-radius: 50%; margin: 10px auto; border: 3px solid var(--cyber-magenta); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--neon-mint); }
         .key-display-box { background: rgba(6, 3, 17, 0.85); border: 2px dashed var(--neon-mint); border-radius: 14px; padding: 14px; margin: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 1.06rem; font-weight: 800; color: var(--neon-mint); word-break: break-all; }
         .script-quick-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(6, 3, 17, 0.85); border: 1px solid rgba(0,242,254,0.34); border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
-        .script-code-text { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyber-cyan); word-break: break-all; flex: 1; }
+        .script-code-text { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyber-cyan); word-break: break-all; flex: 1; white-space: pre-wrap; }
         .video-embed-box { width: 100%; aspect-ratio: 16 / 9; border-radius: 15px; overflow: hidden; border: 1px solid var(--border-cyan); background: #04020a; margin: 10px 0; }
         .video-embed-box iframe, .video-embed-box video { width: 100%; height: 100%; border: none; object-fit: cover; }
         .tiktok-card-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(0,242,254,0.12); border: 1px solid rgba(0,242,254,0.38); border-radius: 15px; padding: 13px 15px; margin: 10px 0; }
@@ -549,7 +556,7 @@
         .toast.success { border-color: var(--neon-mint); border-left-color: var(--neon-mint); }
         .toast.error { border-color: var(--danger); border-left-color: var(--danger); }
 
-        .site-dark-footer { margin-top: 22px; background: var(--bg-card); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 20px; }
+        .site-dark-footer { margin-top: 22px; background: var(--bg-card); backdrop-filter: blur(var(--glass-blur)); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--card-radius); padding: 20px; }
         .footer-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .footer-heading { font-size: 0.9rem; font-weight: 900; color: var(--text-main); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
         .footer-copy { font-size: 0.79rem; color: var(--text-sub); line-height: 1.55; }
@@ -967,17 +974,12 @@
                             </div>
 
                             <div style="margin-bottom:10px;">
-                                <label class="cfg-label">⚡ Cách Khách Nhận Script *</label>
-                                <select class="select-field" id="scriptLinkTypeInput" onchange="toggleScriptLinkModeUI()">
-                                    <option value="loadstring">📜 Lấy Trực Tiếp • Tự đóng gói loadstring(game:HttpGet(...))()</option>
-                                    <option value="direct_url">🔗 Vượt Link / Mở Link (Link4M, Yeumoney, Layma, Sco, Pastebin...)</option>
-                                    <option value="raw_code">💻 Lấy Trực Tiếp • Dán nguyên đoạn Code Lua</option>
-                                </select>
-                            </div>
-
-                            <div style="margin-bottom:10px;">
-                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;"><label class="cfg-label" style="margin-bottom:0;" id="scriptMainLinkLabel">Dán Link Raw Script (GitHub / Pastebin Raw) *</label><button type="button" class="btn btn-cyan btn-sm" style="padding:3px 9px; font-size:0.68rem;" onclick="checkDeadLinkStatus('scriptRawUrlInput', 'scriptLinkCheckBadge')"><i class="fas fa-stethoscope"></i> Kiểm Tra Link</button></div><div id="scriptLinkCheckBadge" style="font-size:0.72rem; margin-bottom:5px;"></div>
-                                <textarea class="textarea-field mono" id="scriptRawUrlInput" style="min-height:68px;" placeholder="https://raw.githubusercontent.com/..."></textarea>
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;">
+                                    <label class="cfg-label" style="margin-bottom:0;" id="scriptMainLinkLabel">Dán Đoạn Code Lua *</label>
+                                    <button type="button" class="btn btn-cyan btn-sm" style="padding:3px 9px; font-size:0.68rem;" onclick="checkDeadLinkStatus('scriptRawUrlInput', 'scriptLinkCheckBadge')"><i class="fas fa-stethoscope"></i> Kiểm Tra Link</button>
+                                </div>
+                                <div id="scriptLinkCheckBadge" style="font-size:0.72rem; margin-bottom:5px;"></div>
+                                <textarea class="textarea-field mono" id="scriptRawUrlInput" style="min-height:110px; white-space:pre;" placeholder='repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")&#10;getgenv().Key = ""&#10;getgenv().AutoLaunchWithKey = true&#10;loadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()'></textarea>
                             </div>
 
                             <div style="margin-bottom:12px;">
@@ -1268,7 +1270,7 @@
                         <div class="switch-row" style="margin-bottom:10px;">
                             <div>
                                 <div style="font-size:0.84rem; font-weight:800;">Tự Động Phát Nhạc Mặc Định Khi Vào Web</div>
-                                <div style="font-size:0.71rem; color:var(--text-sub);">Nhạc tự chạy ngầm ngay khi mở trang (không hiện nút bật/tắt rườm rà)</div>
+                                <div style="font-size:0.71rem; color:var(--text-sub);">Nhạc tự chạy ngầm ngay khi mở trang</div>
                             </div>
                             <label class="switch">
                                 <input type="checkbox" id="cfgMusicEnabled" checked>
@@ -1307,7 +1309,7 @@
                         </div>
                     </div>
 
-                                        <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.34); border-radius:18px; padding:16px; margin-bottom:16px;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.34); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.95rem; font-weight:800; color:var(--sunset-gold); margin-bottom:12px;">
                             ✍️ Phông Chữ Phong Phú, Độ Mờ Kính (Blur), Bo Góc & Hiệu Ứng Viền/Hạt
                         </div>
@@ -1529,14 +1531,6 @@
                     <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveTaskConfigToFirebase()">LƯU CẤU HÌNH NHIỆM VỤ & DISCORD</button>
                 </div>
 
-                <div id="adminSubDevices" style="display:none;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                        <span style="font-size:0.85rem; color:var(--text-sub);">Danh sách thiết bị đã kích hoạt key:</span>
-                        <button class="btn btn-danger btn-sm" onclick="adminClearAllDevices()">Xóa Tất Cả</button>
-                    </div>
-                    <div id="adminDevicesList"></div>
-                </div>
-
                 <div id="adminSubContacts" style="display:none;">
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.28); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.92rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:10px;">🔗 Thêm Kênh Liên Hệ</div>
@@ -1677,8 +1671,8 @@
                 version: "v3.0",
                 status: "active",
                 thumbnail: DEFAULT_THUMB,
-                link_type: "loadstring",
-                raw_url: DEFAULT_HUB_URL,
+                link_type: "raw_code",
+                raw_url: 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()',
                 video_url: "",
                 copies: 0,
                 desc: "• Chạy tự động farm cấp, boss và nhiệm vụ.\n• Dùng chung Key DUYAH-VNX-XXXXX (lấy ở mục Lấy Key Free)."
@@ -1689,8 +1683,8 @@
                 version: "v3.0",
                 status: "new",
                 thumbnail: DEFAULT_THUMB,
-                link_type: "loadstring",
-                raw_url: DEFAULT_HUB_URL,
+                link_type: "raw_code",
+                raw_url: 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()',
                 video_url: "",
                 copies: 0,
                 desc: "• Tự động treo Kaitun liên tục, nhập Key 1 lần tự lưu load lần sau.\n• Dùng chung Key DUYAH-VNX-XXXXX."
@@ -1722,7 +1716,8 @@
             cardColor: "#100b22", inputColor: "#0b071c", borderColor: "#f953c6",
             cardOpacity: 34, inputOpacity: 42,
             bgMode: "default", bgUrl: "", bgOverlay: 36,
-            headingFont: "modern", bodyFont: "modern", glassBlur: 14, cardRadius: 24, lightFxEnabled: true,
+            headingFont: "modern", marqueeFont: "modern", bodyFont: "modern", glassBlur: 14, cardRadius: 24,
+            borderFxEnabled: true, particlesFxEnabled: true,
             menuBrandName: "DuyAh VNX", menuHubUrl: DEFAULT_HUB_URL, menuBgUrl: "",
             menuBgColor: "#0e1222", menuAccentColor: "#38bdf8",
             menuVideoShade: 44, menuBlendTrans: 24, menuEnableBlend: true,
@@ -1772,6 +1767,18 @@
             const imgurPage = s.match(/^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]{5,10})$/i);
             if (imgurPage && imgurPage[1]) return `https://i.imgur.com/${imgurPage[1]}.jpg`;
             return s;
+        }
+
+        function updateAdminImgPreview(inputId, boxId) {
+            const inp = document.getElementById(inputId);
+            const box = document.getElementById(boxId);
+            if (!inp || !box) return;
+            const url = normalizeImgUrl(inp.value);
+            if (!url) {
+                box.innerHTML = boxId.includes("script") ? "Xem trước ảnh bìa Script" : "Xem trước ảnh bìa APK";
+                return;
+            }
+            box.innerHTML = `<img src="${url}" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='Không tải được ảnh xem trước'" alt="Preview">`;
         }
 
         function parseVideoLinkInfo(url) {
@@ -1847,7 +1854,6 @@
                 taskConfig.subTextColor = s;
             }
             applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
-            applyFontBlurAndFx();
         }
 
         function hexToRgbTuple(hex, fallback) {
@@ -1892,45 +1898,6 @@
             root.style.setProperty("--input-b", ib);
             root.style.setProperty("--input-alpha", iAlpha.toFixed(2));
             root.style.setProperty("--border-glow", `rgba(${br}, ${bg}, ${bb}, 0.45)`);
-        }
-
-        function mapFontPresetToFamily(preset) {
-            if (preset === "tech") return "'JetBrains Mono', monospace";
-            if (preset === "soft") return "'Be Vietnam Pro', 'Trebuchet MS', sans-serif";
-            return "'Be Vietnam Pro', sans-serif";
-        }
-
-        function buildParticlesIfNeeded() {
-            const layer = document.getElementById("ambientParticlesLayer");
-            if (!layer || layer.dataset.built === "1") return;
-            layer.dataset.built = "1";
-            let htmlOut = "";
-            for (let i = 0; i < 14; i++) {
-                const sz = 3 + (i % 4) * 2;
-                const leftPct = ((i * 7.3) % 98).toFixed(1);
-                const dur = (11 + (i % 6) * 3).toFixed(1);
-                const delay = -((i * 1.9) % 12).toFixed(1);
-                htmlOut += `<span class="fx-particle" style="width:${sz}px;height:${sz}px;left:${leftPct}%;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
-            }
-            layer.innerHTML = htmlOut;
-        }
-
-        function applyFontBlurAndFx() {
-            const hFont = mapFontPresetToFamily(taskConfig.headingFont || "modern");
-            const bFont = mapFontPresetToFamily(taskConfig.bodyFont || "modern");
-            const blurPx = Math.max(0, Math.min(36, parseInt(taskConfig.glassBlur !== undefined ? taskConfig.glassBlur : 14) || 14));
-            const radPx = Math.max(8, Math.min(36, parseInt(taskConfig.cardRadius !== undefined ? taskConfig.cardRadius : 24) || 24));
-            const fxConfigOn = taskConfig.lightFxEnabled !== false;
-            const userSaverOff = localStorage.getItem("duyah_fx_saver_off") === "1";
-            const fxActive = fxConfigOn && !userSaverOff;
-
-            document.documentElement.style.setProperty("--font-heading", hFont);
-            document.documentElement.style.setProperty("--font-body", bFont);
-            document.documentElement.style.setProperty("--glass-blur", blurPx + "px");
-            document.documentElement.style.setProperty("--card-radius", radPx + "px");
-
-            document.body.classList.toggle("fx-off", !fxActive);
-            if (fxActive) buildParticlesIfNeeded();
         }
 
         function applyGlassTransparentPreset() {
@@ -1980,6 +1947,7 @@
             const grid = document.getElementById("defaultGridBg");
             mediaBox.style.display = "none";
             mediaBox.innerHTML = "";
+            mediaBox.dataset.currentSrc = "";
             overlay.style.display = "none";
             aurora.style.display = "block";
             grid.style.display = "block";
@@ -2027,7 +1995,6 @@
         ["pointerdown", "touchstart", "keydown"].forEach(evt => {
             window.addEventListener(evt, unlockAutoplayMusicOnFirstGesture, { once: true, passive: true });
         });
-
 
         function mapFontPresetToFamily(preset) {
             if (preset === "tech") return "'JetBrains Mono', monospace";
@@ -2086,22 +2053,18 @@
             const inp = document.getElementById(inputId);
             const badge = document.getElementById(badgeId);
             if (!inp || !badge) return;
-            let url = inp.value.trim();
-            if (!url) {
-                badge.innerHTML = `<span style="color:#ff9ab3;">⚠️ Chưa nhập đường link!</span>`;
+            const rawVal = inp.value.trim();
+            if (!rawVal) {
+                badge.innerHTML = `<span style="color:#ff9ab3;">⚠️ Chưa nhập đoạn code Lua hoặc đường link!</span>`;
                 return;
             }
-            if (!url.startsWith("http") && !url.includes("loadstring(")) {
-                url = "https://" + url;
-                inp.value = url;
-            }
-            const rawMatch = url.match(/https?:\/\/[^\s"')]+/);
-            const targetUrl = rawMatch ? rawMatch[0] : "";
-            if (!targetUrl) {
+            const rawMatch = rawVal.match(/https?:\/\/[^\s"')]+/);
+            if (!rawMatch) {
                 badge.innerHTML = `<span style="color:var(--neon-mint);">✅ Đã nhận đoạn code Lua trực tiếp.</span>`;
                 return;
             }
-            badge.innerHTML = `<span style="color:var(--cyber-cyan);">⏳ Đang kiểm tra link...</span>`;
+            const targetUrl = rawMatch[0];
+            badge.innerHTML = `<span style="color:var(--cyber-cyan);">⏳ Đang kiểm tra link trong code...</span>`;
             try {
                 await fetch(targetUrl, { mode: "no-cors", cache: "no-store" });
                 badge.innerHTML = `<span style="color:var(--neon-mint);">✅ Link có thể truy cập (${targetUrl.slice(0, 48)}${targetUrl.length > 48 ? "..." : ""})</span>`;
@@ -2115,7 +2078,6 @@
             applyMaintenanceModeUI();
             syncBackgroundMusicPlayer();
             applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
-            applyFontBlurAndFx();
             applyFontBlurAndFx();
             applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, taskConfig.cardOpacity, taskConfig.inputOpacity, taskConfig.borderColor);
 
@@ -2311,9 +2273,10 @@
         }
 
         function copyTextSafe(text, msg) {
+            const clean = String(text || "").replace(/\r\n/g, "\n");
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => showToast(msg, "success")).catch(() => fallbackCopy(text, msg));
-            } else fallbackCopy(text, msg);
+                navigator.clipboard.writeText(clean).then(() => showToast(msg, "success")).catch(() => fallbackCopy(clean, msg));
+            } else fallbackCopy(clean, msg);
         }
         function fallbackCopy(text, msg) {
             const ta = document.createElement("textarea");
@@ -2397,7 +2360,6 @@
             grid.innerHTML = filtered.map(sc => {
                 const videoInfo = parseVideoLinkInfo(sc.video_url);
                 const isMaint = sc.status === "maint";
-                const isLink = sc.link_type === "direct_url";
                 const stBadge = isMaint ? `<span class="apk-pill pill-maint">🔴 Dừng Hoạt Động</span>`
                     : (sc.status === "new" ? `<span class="apk-pill pill-bypass">✨ Mới Update</span>` : `<span class="apk-pill pill-direct">🟢 Hoạt Động</span>`);
                 return `
@@ -2408,7 +2370,6 @@
                                 <div class="apk-thumb-overlay"></div>
                                 <div class="apk-badges-top">
                                     ${stBadge}
-                                    ${(!isMaint && isLink) ? `<span class="apk-pill pill-bypass"><i class="fas fa-link"></i> Vượt Link</span>` : ''}
                                     ${videoInfo ? `<span class="apk-pill pill-video"><i class="fas fa-play-circle"></i> Video</span>` : ''}
                                 </div>
                                 <div class="apk-meta-bottom"><span>${sc.version || 'v1.0'}</span><span>${sc.copies || 0} lượt lấy</span></div>
@@ -2417,13 +2378,13 @@
                                 <div>
                                     <div class="apk-cat-tag">${sc.category || 'Blox Fruits'}</div>
                                     <div class="apk-title" onclick="openItemDetailTab('script', '${sc.id}')">${sc.title}</div>
-                                    <div class="apk-desc-short">${sc.desc || 'Bấm xem chi tiết để lấy mã hoặc mở liên kết.'}</div>
+                                    <div class="apk-desc-short">${sc.desc || 'Bấm xem chi tiết để lấy code Lua.'}</div>
                                 </div>
                                 <div class="apk-actions">
                                     <button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>
                                     ${isMaint
                                         ? `<button class="btn btn-danger btn-sm" disabled><i class="fas fa-ban"></i> ĐÃ DỪNG HĐ</button>`
-                                        : `<button class="btn ${isLink ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas ${isLink ? 'fa-external-link-alt' : 'fa-terminal'}"></i> ${isLink ? 'VƯỢT LINK' : 'LẤY SCRIPT'}</button>`
+                                        : `<button class="btn btn-mint btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas fa-terminal"></i> LẤY SCRIPT</button>`
                                     }
                                 </div>
                             </div>
@@ -2432,16 +2393,50 @@
             }).join("");
         }
 
+        function sanitizeLuaKeyValue(rawKey) {
+            return String(rawKey || "")
+                .trim()
+                .replace(/\\/g, "\\\\")
+                .replace(/"/g, '\\"')
+                .replace(/\r?\n/g, "");
+        }
+
         function buildScriptWithKey(baseCode, rawKey) {
-            const k = String(rawKey || "").trim().toUpperCase();
-            if (!k) return baseCode;
-            return `repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = "${k}"\ngetgenv().AutoLaunchWithKey = true\ngetgenv().AutoLoadKey = true\n${baseCode}`;
+            const normalized = String(baseCode || "").replace(/\r\n/g, "\n");
+            const k = sanitizeLuaKeyValue(rawKey);
+            if (!k) return normalized;
+
+            const lines = normalized.split("\n");
+            let foundKeyLine = false;
+            const updated = lines.map(line => {
+                if (/^\s*getgenv\(\)\s*\.\s*Key\s*=/.test(line)) {
+                    foundKeyLine = true;
+                    const indent = (line.match(/^\s*/) || [""])[0];
+                    return `${indent}getgenv().Key = "${k}"`;
+                }
+                return line;
+            });
+
+            if (!foundKeyLine) {
+                updated.splice(lines.length > 0 ? 1 : 0, 0, `getgenv().Key = "${k}"`);
+            }
+            return updated.join("\n");
+        }
+
+        function refreshDetailScriptPreview(encBaseCode) {
+            const baseCode = decodeURIComponent(encBaseCode);
+            const inp = document.getElementById("detailInjectKeyInput");
+            const prevEl = document.getElementById("detailScriptPreviewCode");
+            if (prevEl) {
+                prevEl.textContent = buildScriptWithKey(baseCode, inp ? inp.value : "");
+            }
         }
 
         function copyScriptWithInjectedKey(id, encBaseCode) {
+            const baseCode = decodeURIComponent(encBaseCode);
             const inp = document.getElementById("detailInjectKeyInput");
-            const kVal = inp ? inp.value.trim().toUpperCase() : "";
-            const combined = buildScriptWithKey(decodeURIComponent(encBaseCode), kVal);
+            const kVal = inp ? inp.value.trim() : "";
+            const combined = buildScriptWithKey(baseCode, kVal);
             const sc = allScripts.find(s => s.id === id);
             if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
             copyTextSafe(combined, kVal ? `Đã copy Script kèm Key ${kVal}!` : "Đã copy Code Script!");
@@ -2471,14 +2466,17 @@
                 const list = allScripts.length > 0 ? allScripts : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x));
                 const sc = list.find(s => s.id === id);
                 if (!sc) return;
-                const isMaint = sc.status === "maint", linkType = sc.link_type || "loadstring";
-                const rawVal = (sc.raw_url || DEFAULT_HUB_URL).trim();
-                const finalCode = linkType === "loadstring" ? `loadstring(game:HttpGet("${rawVal}", true))()` : rawVal;
+                const isMaint = sc.status === "maint";
+                const rawVal = String(sc.raw_url || DEFAULT_HUB_URL).replace(/\r\n/g, "\n").trim();
+                const finalCode = /^https?:\/\//i.test(rawVal) && !rawVal.includes("\n") && !rawVal.includes("loadstring")
+                    ? `loadstring(game:HttpGet("${rawVal}", true))()`
+                    : rawVal;
+
                 let savedPresetKey = "";
                 try { const arr = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); if (arr[0] && arr[0].license_key) savedPresetKey = arr[0].license_key; } catch (e) {}
 
                 document.getElementById("detailBackBtn").innerHTML = `<i class="fas fa-arrow-left"></i> Quay Lại Kho Script`;
-                document.getElementById("detailTopBadges").innerHTML = `<span class="apk-pill ${isMaint ? 'pill-maint' : (linkType === 'direct_url' ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Đã Dừng Hoạt Động' : (linkType === 'direct_url' ? '🔗 Vượt Link / Link4M' : '⚡ Lấy Trực Tiếp')}</span><span class="badge badge-unused">${sc.category || 'Script'}</span>`;
+                document.getElementById("detailTopBadges").innerHTML = `<span class="apk-pill ${isMaint ? 'pill-maint' : 'pill-direct'}">${isMaint ? '🔴 Đã Dừng Hoạt Động' : '⚡ Code Lua Trực Tiếp'}</span><span class="badge badge-unused">${sc.category || 'Script'}</span>`;
                 document.getElementById("detailBannerBox").innerHTML = renderSmartThumbHtml(sc.thumbnail, sc.title);
                 document.getElementById("detailCategoryTag").textContent = "SCRIPT HUB • " + (sc.category || "BLOX FRUITS");
                 document.getElementById("detailTitle").textContent = sc.title;
@@ -2489,10 +2487,23 @@
                 const actionZone = document.getElementById("detailActionZone");
                 if (isMaint) {
                     actionZone.innerHTML = `<div class="maint-lock-banner"><div style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"><i class="fas fa-lock"></i> SCRIPT ĐANG TẠM DỪNG HOẠT ĐỘNG</div>Admin đã khóa tính năng lấy mã/link của Script này.</div><button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Cho Admin</button>`;
-                } else if (linkType === "direct_url") {
-                    actionZone.innerHTML = `<div class="script-quick-box"><span class="script-code-text">${rawVal}</span></div><div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;"><button class="btn btn-gold" onclick="openExternalScriptUrl('${sc.id}', '${encodeURIComponent(rawVal)}')"><i class="fas fa-external-link-alt"></i> MỞ LINK / VƯỢT LINK NGAY</button><button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\\'")}', 'Đã copy link!')">Copy Link</button></div><button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Lỗi</button>`;
                 } else {
-                    actionZone.innerHTML = `<div style="margin-bottom:8px;"><label class="cfg-label">🔑 Ghép Sẵn Key Vào Code (Tùy Chọn)</label><input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX"></div><div class="script-quick-box"><span class="script-code-text">${finalCode}</span></div><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;"><button class="btn btn-mint" onclick="copyScriptWithInjectedKey('${sc.id}', '${encodeURIComponent(finalCode)}')"><i class="fas fa-copy"></i> COPY CODE</button><button class="btn btn-gold" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> LẤY KEY FREE</button></div><button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script</button>`;
+                    const encCode = encodeURIComponent(finalCode);
+                    const initialPreview = buildScriptWithKey(finalCode, savedPresetKey);
+                    actionZone.innerHTML = `
+                        <div style="margin-bottom:8px;">
+                            <label class="cfg-label">🔑 Nhập Key (Có Key Sẽ Tự Gắn Vào <code>getgenv().Key = "..."</code>)</label>
+                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX (hoặc để trống)" oninput="refreshDetailScriptPreview('${encCode}')">
+                        </div>
+                        <div class="script-quick-box">
+                            <span class="script-code-text" id="detailScriptPreviewCode">${initialPreview.replace(/</g, "&lt;")}</span>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                            <button class="btn btn-mint" onclick="copyScriptWithInjectedKey('${sc.id}', '${encCode}')"><i class="fas fa-copy"></i> COPY CODE</button>
+                            <button class="btn btn-gold" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> LẤY KEY FREE</button>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script</button>
+                    `;
                 }
             } else if (type === "apk") {
                 const apk = allApks.find(a => a.id === id);
@@ -2532,12 +2543,6 @@
             switchPublicTab("detail");
         }
 
-        function openExternalScriptUrl(id, enc) {
-            const sc = allScripts.find(s => s.id === id);
-            if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
-            window.open(decodeURIComponent(enc), "_blank");
-        }
-
         function setPublicApkCategory(cat) {
             currentApkCatFilter = cat;
             document.querySelectorAll("#publicApkCatBar .cat-chip").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
@@ -2554,7 +2559,7 @@
             grid.innerHTML = filtered.map(apk => {
                 const isBypass = !!apk.require_bypass, isMaint = apk.status === "maint";
                 const videoInfo = parseVideoLinkInfo(apk.video_url);
-                return `<div class="apk-card ${isMaint ? 'is-maint' : ''}"><div><div class="apk-thumb-wrap" onclick="openItemDetailTab('apk', '${apk.id}')">${renderSmartThumbHtml(apk.thumbnail, apk.title)}<div class="apk-thumb-overlay"></div><div class="apk-badges-top"><span class="apk-pill ${isMaint ? 'pill-maint' : (isBypass ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Tạm Dừng' : (isBypass ? 'Vượt Link' : 'Tải Thẳng')}</span>${videoInfo ? `<span class="apk-pill pill-video"><i class="fas fa-play-circle"></i> Video</span>` : ''}</div><div class="apk-meta-bottom"><span>${apk.version || 'v1.0'}</span><span>${apk.size || 'N/A'} • ${apk.downloads || 0} tải</span></div></div><div class="apk-body"><div><div class="apk-cat-tag">${apk.category || 'APK'}</div><div class="apk-title" onclick="openItemDetailTab('apk', '${apk.id}')">${apk.title}</div><div class="apk-desc-short">${apk.desc || 'Bấm xem chi tiết và tải về.'}</div></div><div class="apk-actions"><button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>${isMaint ? `<button class="btn btn-danger btn-sm" disabled>TẠM DỪNG</button>` : `<button class="btn ${isBypass ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')">${isBypass ? 'VƯỢT LINK & TẢI' : 'TẢI APK NGAY'}</button>`}</div></div></div></div>`;
+                return `<div class="apk-card ${isMaint ? 'is-maint' : ''}"><div class="apk-thumb-wrap" onclick="openItemDetailTab('apk', '${apk.id}')">${renderSmartThumbHtml(apk.thumbnail, apk.title)}<div class="apk-thumb-overlay"></div><div class="apk-badges-top"><span class="apk-pill ${isMaint ? 'pill-maint' : (isBypass ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Tạm Dừng' : (isBypass ? 'Vượt Link' : 'Tải Thẳng')}</span>${videoInfo ? `<span class="apk-pill pill-video"><i class="fas fa-play-circle"></i> Video</span>` : ''}</div><div class="apk-meta-bottom"><span>${apk.version || 'v1.0'}</span><span>${apk.size || 'N/A'} • ${apk.downloads || 0} tải</span></div></div><div class="apk-body"><div><div class="apk-cat-tag">${apk.category || 'APK'}</div><div class="apk-title" onclick="openItemDetailTab('apk', '${apk.id}')">${apk.title}</div><div class="apk-desc-short">${apk.desc || 'Bấm xem chi tiết và tải về.'}</div></div><div class="apk-actions"><button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>${isMaint ? `<button class="btn btn-danger btn-sm" disabled>TẠM DỪNG</button>` : `<button class="btn ${isBypass ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')">${isBypass ? 'VƯỢT LINK & TẢI' : 'TẢI APK NGAY'}</button>`}</div></div></div>`;
             }).join("");
         }
 
@@ -2703,8 +2708,14 @@
                 document.getElementById(map[t]).style.display = sub === t ? "block" : "none";
                 document.getElementById(btn[t]).className = sub === t ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             });
-            if (sub === "scripts") renderAdminScriptsList();
-            if (sub === "apks") renderAdminApksList();
+            if (sub === "scripts") {
+                renderAdminScriptsList();
+                updateAdminImgPreview("scriptThumbInput", "scriptThumbPreviewBox");
+            }
+            if (sub === "apks") {
+                renderAdminApksList();
+                updateAdminImgPreview("apkThumbInput", "apkThumbPreviewBox");
+            }
             if (sub === "appearance") {
                 document.getElementById("cfgSiteNameInput").value = taskConfig.siteName || "DuyAh VNX";
                 document.getElementById("cfgSiteSubInput").value = taskConfig.siteSub || "Script Hub • Auto Key • APK Store";
@@ -2747,7 +2758,6 @@
                 document.getElementById("cfgBodyFontPreset").value = taskConfig.bodyFont || "modern";
                 document.getElementById("cfgBorderFxEnabled").checked = taskConfig.borderFxEnabled !== false;
                 document.getElementById("cfgParticlesFxEnabled").checked = taskConfig.particlesFxEnabled !== false;
-                document.getElementById("cfgLightFxEnabled").checked = taskConfig.lightFxEnabled !== false;
                 document.getElementById("cfgMusicEnabled").checked = taskConfig.musicEnabled !== false;
                 document.getElementById("cfgMusicUrlInput").value = taskConfig.musicUrl || "";
                 document.getElementById("cfgMusicTitleInput").value = taskConfig.musicTitle || "Nhạc Web";
@@ -2832,7 +2842,6 @@
                 particlesFxEnabled: getBoolSafe("cfgParticlesFxEnabled", taskConfig.particlesFxEnabled !== false),
                 glassBlur: parseInt(getValSafe("cfgGlassBlur", taskConfig.glassBlur)) || 14,
                 cardRadius: parseInt(getValSafe("cfgCardRadius", taskConfig.cardRadius)) || 24,
-                lightFxEnabled: getBoolSafe("cfgLightFxEnabled", taskConfig.lightFxEnabled !== false),
                 musicEnabled: getBoolSafe("cfgMusicEnabled", taskConfig.musicEnabled !== false),
                 musicUrl: getValSafe("cfgMusicUrlInput", taskConfig.musicUrl).trim(),
                 musicTitle: (getValSafe("cfgMusicTitleInput", taskConfig.musicTitle) || "Nhạc Web").trim(),
@@ -2990,25 +2999,34 @@
             Promise.all(DEFAULT_SCRIPTS_SEED.map(item => db.ref("scripts").push(Object.assign({ created_at: new Date().toISOString() }, item))))
                 .then(() => showToast("Đã nạp 2 mẫu Script!", "success"));
         }
-        function toggleScriptLinkModeUI() {
-            const mode = document.getElementById("scriptLinkTypeInput").value;
-            const lbl = document.getElementById("scriptMainLinkLabel"), inp = document.getElementById("scriptRawUrlInput");
-            if (mode === "direct_url") { lbl.textContent = "Dán Link Vượt Link / Link4M *"; inp.placeholder = "https://link4m.com/..."; }
-            else if (mode === "raw_code") { lbl.textContent = "Dán Đoạn Code Lua *"; inp.placeholder = 'loadstring(game:HttpGet("..."))()'; }
-            else { lbl.textContent = "Dán Link Raw Script *"; inp.placeholder = "https://raw.githubusercontent.com/..."; }
-        }
+
         function saveScriptItemToFirebase() {
             if (!isAdminLogged) return;
-            const editId = document.getElementById("editScriptFirebaseId").value.trim(), title = document.getElementById("scriptTitleInput").value.trim();
-            const category = document.getElementById("scriptCategoryInput").value, version = document.getElementById("scriptVersionInput").value.trim() || "v1.0";
-            const status = document.getElementById("scriptStatusInput").value, thumbnail = normalizeImgUrl(document.getElementById("scriptThumbInput").value);
-            const linkType = document.getElementById("scriptLinkTypeInput").value; let rawUrl = document.getElementById("scriptRawUrlInput").value.trim();
-            const videoUrl = document.getElementById("scriptVideoUrlInput").value.trim(), desc = document.getElementById("scriptDescInput").value.trim();
-            if (!title || !rawUrl) return showToast("Nhập Tên Script và Link/Code!", "error");
-            if ((linkType === "loadstring" || linkType === "direct_url") && !/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
+            const editId = document.getElementById("editScriptFirebaseId").value.trim();
+            const title = document.getElementById("scriptTitleInput").value.trim();
+            const category = document.getElementById("scriptCategoryInput").value;
+            const version = document.getElementById("scriptVersionInput").value.trim() || "v1.0";
+            const status = document.getElementById("scriptStatusInput").value;
+            const thumbnail = normalizeImgUrl(document.getElementById("scriptThumbInput").value);
+            const rawCode = String(document.getElementById("scriptRawUrlInput").value || "").replace(/\r\n/g, "\n").trim();
+            const videoUrl = document.getElementById("scriptVideoUrlInput").value.trim();
+            const desc = document.getElementById("scriptDescInput").value.trim();
+            if (!title || !rawCode) return showToast("Nhập Tên Script và Đoạn Code Lua!", "error");
+
             const existing = editId ? allScripts.find(s => s.id === editId) : null;
-            const payload = { title, category, version, status, thumbnail, link_type: linkType, raw_url: rawUrl, video_url: videoUrl, desc, copies: existing ? (existing.copies || 0) : 0, created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString() };
-            (editId ? db.ref("scripts/" + editId).update(payload) : db.ref("scripts").push(payload)).then(() => { resetScriptAdminForm(); showToast("Đã lưu Script!", "success"); });
+            const payload = {
+                title, category, version, status, thumbnail,
+                link_type: "raw_code",
+                raw_url: rawCode,
+                video_url: videoUrl,
+                desc,
+                copies: existing ? (existing.copies || 0) : 0,
+                created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString()
+            };
+            (editId ? db.ref("scripts/" + editId).update(payload) : db.ref("scripts").push(payload)).then(() => {
+                resetScriptAdminForm();
+                showToast("Đã lưu Script!", "success");
+            });
         }
         function toggleQuickScriptMaint(id) {
             if (!isAdminLogged) return;
@@ -3024,8 +3042,7 @@
             document.getElementById("scriptVersionInput").value = sc.version || "";
             document.getElementById("scriptStatusInput").value = sc.status || "active";
             document.getElementById("scriptThumbInput").value = sc.thumbnail || "";
-            document.getElementById("scriptLinkTypeInput").value = sc.link_type || "loadstring";
-            toggleScriptLinkModeUI();
+            updateAdminImgPreview("scriptThumbInput", "scriptThumbPreviewBox");
             document.getElementById("scriptRawUrlInput").value = sc.raw_url || "";
             document.getElementById("scriptVideoUrlInput").value = sc.video_url || "";
             document.getElementById("scriptDescInput").value = sc.desc || "";
@@ -3036,7 +3053,7 @@
         function resetScriptAdminForm() {
             document.getElementById("editScriptFirebaseId").value = "";
             ["scriptTitleInput", "scriptVersionInput", "scriptThumbInput", "scriptRawUrlInput", "scriptVideoUrlInput", "scriptDescInput"].forEach(id => document.getElementById(id).value = "");
-            document.getElementById("scriptLinkTypeInput").value = "loadstring"; toggleScriptLinkModeUI();
+            updateAdminImgPreview("scriptThumbInput", "scriptThumbPreviewBox");
             document.getElementById("scriptFormHeading").textContent = "➕ Đăng Script Mới Lên Shop";
             document.getElementById("scriptSaveBtnText").textContent = "ĐĂNG SCRIPT LÊN SHOP";
             document.getElementById("cancelEditScriptBtn").style.display = "none";
@@ -3069,7 +3086,8 @@
             document.getElementById("editApkFirebaseId").value = apk.id; document.getElementById("apkTitleInput").value = apk.title || "";
             document.getElementById("apkVersionInput").value = apk.version || ""; document.getElementById("apkSizeInput").value = apk.size || "";
             document.getElementById("apkStatusInput").value = apk.status || "active"; document.getElementById("apkCategoryInput").value = apk.category || "Roblox Executor";
-            document.getElementById("apkThumbInput").value = apk.thumbnail || ""; document.getElementById("apkDirectUrlInput").value = apk.direct_url || "";
+            document.getElementById("apkThumbInput").value = apk.thumbnail || ""; updateAdminImgPreview("apkThumbInput", "apkThumbPreviewBox");
+            document.getElementById("apkDirectUrlInput").value = apk.direct_url || "";
             document.getElementById("apkVideoUrlInput").value = apk.video_url || ""; document.getElementById("apkRequireBypassInput").checked = !!apk.require_bypass;
             document.getElementById("apkBypassModeInput").value = apk.bypass_mode || "shortlink"; document.getElementById("apkShortlinkUrlInput").value = apk.shortlink_url || "";
             document.getElementById("apkBypassSecondsInput").value = apk.bypass_seconds || 20; document.getElementById("apkDescInput").value = apk.desc || "";
@@ -3079,6 +3097,7 @@
         function resetApkAdminForm() {
             document.getElementById("editApkFirebaseId").value = "";
             ["apkTitleInput", "apkVersionInput", "apkSizeInput", "apkThumbInput", "apkDirectUrlInput", "apkVideoUrlInput", "apkShortlinkUrlInput", "apkDescInput"].forEach(id => document.getElementById(id).value = "");
+            updateAdminImgPreview("apkThumbInput", "apkThumbPreviewBox");
             document.getElementById("apkRequireBypassInput").checked = false; toggleApkBypassFields();
             document.getElementById("apkFormHeading").textContent = "➕ Đăng File APK / Mod Mới"; document.getElementById("apkSaveBtnText").textContent = "ĐĂNG FILE APK LÊN KHO";
             document.getElementById("cancelEditApkBtn").style.display = "none";
@@ -3210,6 +3229,6 @@
                 listenAdminData();
             }
         });
-</script>
+    </script>
 </body>
 </html>

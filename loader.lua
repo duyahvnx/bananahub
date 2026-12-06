@@ -1,4 +1,4 @@
-local okBoot, bootErr = pcall(function()
+local okRoot, rootErr = pcall(function()
 	local Players = game:GetService("Players")
 	local HttpService = game:GetService("HttpService")
 	local UserInputService = game:GetService("UserInputService")
@@ -9,26 +9,14 @@ local okBoot, bootErr = pcall(function()
 
 	local G = (getgenv and getgenv()) or _G
 	local SH = (type(shared) == "table" and shared) or G
-	local nowClock = os.clock()
 
-	-- Chỉ chặn nếu đã chạy thành công hub trong phiên này hoặc đang chạy ngay lúc này
-	if G.DuyAh_HubActive == true or SH.DuyAh_HubActive == true then
-		return
-	end
-	if G.DuyAh_Booting == true and G.DuyAh_BootStart and (nowClock - G.DuyAh_BootStart) < 12 then
-		return
-	end
-
-	G.DuyAh_Booting = true
-	SH.DuyAh_Booting = true
-	G.DuyAh_BootStart = nowClock
-
-	local function resetBootState()
-		G.DuyAh_Booting = false
-		SH.DuyAh_Booting = false
-		G.DuyAh_HubStarted = false
-		SH.DuyAh_HubStarted = false
-	end
+	-- Reset khóa cũ nếu đang chạy lại script thủ công
+	G.DuyAh_HubActive = false
+	SH.DuyAh_HubActive = false
+	G.DuyAh_Booting = false
+	SH.DuyAh_Booting = false
+	G.DuyAh_HubStarted = false
+	SH.DuyAh_HubStarted = false
 
 	local Config = {
 		BrandName = "DuyAh VNX",
@@ -76,114 +64,6 @@ local okBoot, bootErr = pcall(function()
 	local themedMenuStrokes = {}
 	local lastBgWarning = nil
 
-	local function applyMenuColorsNow()
-		for fr, _ in pairs(themedMenuFrames) do
-			if fr and fr.Parent then
-				fr.BackgroundColor3 = Config.Theme.Panel
-			else
-				themedMenuFrames[fr] = nil
-			end
-		end
-		if not Config.EnableBlendColors then
-			for st, _ in pairs(themedMenuStrokes) do
-				if st and st.Parent then
-					st.Color = Config.Theme.LensCore
-				else
-					themedMenuStrokes[st] = nil
-				end
-			end
-		end
-	end
-
-	if not G.DuyAh_BlendLoop then
-		G.DuyAh_BlendLoop = true
-		task.spawn(function()
-			local palette = Config.Theme.BlendPalette
-			local count = #palette
-			local pos = 0
-			local rot = 0
-
-			while true do
-				if Config.EnableBlendColors then
-					pos = (pos + 0.0035) % count
-					rot = (rot + 0.35) % 360
-
-					local i1 = math.floor(pos) + 1
-					local i2 = (i1 % count) + 1
-					local frac = pos - math.floor(pos)
-					local smoothT = frac * frac * (3 - 2 * frac)
-
-					local cMain = palette[i1]:Lerp(palette[i2], smoothT)
-					local cShift = palette[(i1 % count) + 1]:Lerp(palette[(i2 % count) + 1], smoothT)
-
-					for s, _ in pairs(blendStrokes) do
-						if s and s.Parent then
-							s.Color = cMain
-						else
-							blendStrokes[s] = nil
-						end
-					end
-
-					for f, _ in pairs(blendFills) do
-						if f and f.Parent then
-							f.BackgroundColor3 = cShift
-						else
-							blendFills[f] = nil
-						end
-					end
-
-					for g, _ in pairs(blendGradients) do
-						if g and g.Parent then
-							g.Rotation = rot
-						else
-							blendGradients[g] = nil
-						end
-					end
-				end
-
-				RunService.Heartbeat:Wait()
-			end
-		end)
-	end
-
-	local function registerBlendStroke(inst)
-		if inst then
-			themedMenuStrokes[inst] = true
-			if Config.EnableBlendColors then
-				blendStrokes[inst] = true
-			else
-				inst.Color = Config.Theme.LensCore
-			end
-		end
-		return inst
-	end
-
-	local function registerBlendFill(inst)
-		if inst then
-			if Config.EnableBlendColors then
-				blendFills[inst] = true
-			else
-				inst.BackgroundColor3 = Config.Theme.LensCore
-			end
-		end
-		return inst
-	end
-
-	local function registerBlendGradient(inst)
-		if inst and Config.EnableBlendColors then blendGradients[inst] = true end
-		return inst
-	end
-
-	local function createSoftMultiColorSequence()
-		local p = Config.Theme.BlendPalette
-		return ColorSequence.new({
-			ColorSequenceKeypoint.new(0.0, p[1]),
-			ColorSequenceKeypoint.new(0.35, p[2]),
-			ColorSequenceKeypoint.new(0.7, p[3]),
-			ColorSequenceKeypoint.new(1.0, p[4])
-		})
-	end
-
 	local function trim(s)
 		return tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")
 	end
@@ -195,10 +75,11 @@ local okBoot, bootErr = pcall(function()
 		end
 		local n = tonumber(clean, 16)
 		if not n then return fallback end
-		local r = math.floor(n / 65536) % 256
-		local g = math.floor(n / 256) % 256
-		local b = n % 256
-		return Color3.fromRGB(r, g, b)
+		return Color3.fromRGB(
+			math.floor(n / 65536) % 256,
+			math.floor(n / 256) % 256,
+			n % 256
+		)
 	end
 
 	local function isValidMp4Url(url)
@@ -232,15 +113,129 @@ local okBoot, bootErr = pcall(function()
 		return out
 	end
 
+	local function applyMenuColorsNow()
+		for fr, _ in pairs(themedMenuFrames) do
+			if fr and fr.Parent then
+				pcall(function() fr.BackgroundColor3 = Config.Theme.Panel end)
+			else
+				themedMenuFrames[fr] = nil
+			end
+		end
+		if not Config.EnableBlendColors then
+			for st, _ in pairs(themedMenuStrokes) do
+				if st and st.Parent then
+					pcall(function() st.Color = Config.Theme.LensCore end)
+				else
+					themedMenuStrokes[st] = nil
+				end
+			end
+		end
+	end
+
+	if not G.DuyAh_BlendLoop then
+		G.DuyAh_BlendLoop = true
+		task.spawn(function()
+			local palette = Config.Theme.BlendPalette
+			local count = #palette
+			local pos = 0
+			local rot = 0
+
+			while true do
+				if Config.EnableBlendColors then
+					pos = (pos + 0.0035) % count
+					rot = (rot + 0.35) % 360
+
+					local i1 = math.floor(pos) + 1
+					local i2 = (i1 % count) + 1
+					local frac = pos - math.floor(pos)
+					local smoothT = frac * frac * (3 - 2 * frac)
+
+					local cMain = palette[i1]:Lerp(palette[i2], smoothT)
+					local cShift = palette[(i1 % count) + 1]:Lerp(palette[(i2 % count) + 1], smoothT)
+
+					for s, _ in pairs(blendStrokes) do
+						if s and s.Parent then
+							pcall(function() s.Color = cMain end)
+						else
+							blendStrokes[s] = nil
+						end
+					end
+
+					for f, _ in pairs(blendFills) do
+						if f and f.Parent then
+							pcall(function() f.BackgroundColor3 = cShift end)
+						else
+							blendFills[f] = nil
+						end
+					end
+
+					for g, _ in pairs(blendGradients) do
+						if g and g.Parent then
+							pcall(function() g.Rotation = rot end)
+						else
+							blendGradients[g] = nil
+						end
+					end
+				end
+
+				RunService.Heartbeat:Wait()
+			end
+		end)
+	end
+
+	local function registerBlendStroke(inst)
+		if inst then
+			themedMenuStrokes[inst] = true
+			if Config.EnableBlendColors then
+				blendStrokes[inst] = true
+			else
+				pcall(function() inst.Color = Config.Theme.LensCore end)
+			end
+		end
+		return inst
+	end
+
+	local function registerBlendFill(inst)
+		if inst then
+			if Config.EnableBlendColors then
+				blendFills[inst] = true
+			else
+				pcall(function() inst.BackgroundColor3 = Config.Theme.LensCore end)
+			end
+		end
+		return inst
+	end
+
+	local function registerBlendGradient(inst)
+		if inst and Config.EnableBlendColors then blendGradients[inst] = true end
+		return inst
+	end
+
+	local function createSoftMultiColorSequence()
+		local p = Config.Theme.BlendPalette
+		return ColorSequence.new({
+			ColorSequenceKeypoint.new(0.0, p[1]),
+			ColorSequenceKeypoint.new(0.35, p[2]),
+			ColorSequenceKeypoint.new(0.7, p[3]),
+			ColorSequenceKeypoint.new(1.0, p[4])
+		})
+	end
+
 	local function getUiParent()
 		if type(gethui) == "function" then
 			local ok, h = pcall(gethui)
 			if ok and h then return h end
 		end
-		local okC = pcall(function() return CoreGui.Name end)
-		if okC then return CoreGui end
-		local lp = Players.LocalPlayer or Players.PlayerAdded:Wait()
-		return lp:WaitForChild("PlayerGui", 15)
+		local okC, cg = pcall(function() return game:GetService("CoreGui") end)
+		if okC and cg then
+			local okTest = pcall(function() return cg.Name end)
+			if okTest then return cg end
+		end
+		local lp = Players.LocalPlayer
+		if lp then
+			return lp:FindFirstChildOfClass("PlayerGui") or lp:WaitForChild("PlayerGui", 10)
+		end
+		return nil
 	end
 
 	local function cleanupPreviousUi(parent)
@@ -254,10 +249,26 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function waitReady()
-		if not game:IsLoaded() then pcall(function() game.Loaded:Wait() end) end
-		local lp = Players.LocalPlayer or Players.PlayerAdded:Wait()
-		while not lp:FindFirstChild("PlayerGui") do task.wait(0.1) end
-		return lp, lp.PlayerGui
+		if not game:IsLoaded() then
+			pcall(function() game.Loaded:Wait() end)
+		end
+		local lp = Players.LocalPlayer
+		if not lp then
+			local waited = 0
+			while not Players.LocalPlayer and waited < 8 do
+				task.wait(0.1)
+				waited += 0.1
+			end
+			lp = Players.LocalPlayer
+		end
+		if lp then
+			local waitedGui = 0
+			while not lp:FindFirstChildOfClass("PlayerGui") and waitedGui < 8 do
+				task.wait(0.1)
+				waitedGui += 0.1
+			end
+		end
+		return lp
 	end
 
 	local function getReqFn()
@@ -348,7 +359,6 @@ local okBoot, bootErr = pcall(function()
 				if cfg.menuAccentColor and trim(cfg.menuAccentColor) ~= "" then
 					Config.Theme.LensCore = hexToColor3(cfg.menuAccentColor, Config.Theme.LensCore)
 				end
-
 				if tonumber(cfg.menuBlendTrans) then
 					Config.MenuBlendBgTransparency = math.clamp(tonumber(cfg.menuBlendTrans) / 100, 0.05, 0.7)
 				end
@@ -359,7 +369,6 @@ local okBoot, bootErr = pcall(function()
 				if cfg.menuEnableBlend ~= nil then
 					Config.EnableBlendColors = not not cfg.menuEnableBlend
 				end
-
 				rawUrl = trim(cfg.menuBgUrl or "")
 			end
 		end
@@ -419,23 +428,14 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function applySoftMultiColorMenuBg(hubRootFrame)
-		if not hubRootFrame then return end
-		themedMenuFrames[hubRootFrame] = true
-		hubRootFrame.BackgroundColor3 = Config.Theme.Panel
-
-		local oldBlend = hubRootFrame:FindFirstChild("DuyAhSoftBlendBg")
-		if oldBlend then
-			oldBlend.BackgroundColor3 = Config.Theme.Panel
-			oldBlend.BackgroundTransparency = math.clamp(Config.MenuBlendBgTransparency or 0.24, 0.05, 0.7)
+		if not hubRootFrame or hubRootFrame:FindFirstChild("DuyAhSoftBlendBg") then
 			return
 		end
-
 		hubRootFrame.ClipsDescendants = true
 
 		local blendLayer = Instance.new("Frame")
 		blendLayer.Name = "DuyAhSoftBlendBg"
 		blendLayer.Size = UDim2.new(1, 0, 1, 0)
-		blendLayer.Position = UDim2.new(0, 0, 0, 0)
 		blendLayer.BackgroundColor3 = Config.Theme.Panel
 		blendLayer.BackgroundTransparency = math.clamp(Config.MenuBlendBgTransparency or 0.24, 0.05, 0.7)
 		blendLayer.BorderSizePixel = 0
@@ -453,15 +453,6 @@ local okBoot, bootErr = pcall(function()
 			grad.Parent = blendLayer
 			registerBlendGradient(grad)
 		end
-
-		for _, child in ipairs(hubRootFrame:GetDescendants()) do
-			if child ~= blendLayer and (child:IsA("Frame") or child:IsA("ScrollingFrame")) and child.BackgroundTransparency < 0.25 then
-				local sz = child.AbsoluteSize
-				if sz.X >= 140 and sz.Y >= 90 then
-					child.BackgroundTransparency = math.max(child.BackgroundTransparency, 0.35)
-				end
-			end
-		end
 	end
 
 	local function attachMp4BackgroundToHubWindow(hubRootFrame, mp4AssetUri, shadeAlpha)
@@ -472,19 +463,10 @@ local okBoot, bootErr = pcall(function()
 		if mp4AssetUri and mp4AssetUri ~= "" then
 			if hubRootFrame:FindFirstChild("DuyAhMenuMediaBg") then return end
 			hubRootFrame.ClipsDescendants = true
-			for _, child in ipairs(hubRootFrame:GetDescendants()) do
-				if (child:IsA("Frame") or child:IsA("ScrollingFrame")) and child.BackgroundTransparency < 0.25 then
-					local sz = child.AbsoluteSize
-					if sz.X >= 140 and sz.Y >= 90 then
-						child.BackgroundTransparency = math.max(child.BackgroundTransparency, 0.34)
-					end
-				end
-			end
 
 			local vf = Instance.new("VideoFrame")
 			vf.Name = "DuyAhMenuMediaBg"
 			vf.Size = UDim2.new(1, 0, 1, 0)
-			vf.Position = UDim2.new(0, 0, 0, 0)
 			vf.BackgroundTransparency = 1
 			vf.Video = mp4AssetUri
 			vf.Looped = true
@@ -507,9 +489,6 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function applyLightBrandAvatarAndBg(brandName, avatarUri, mp4AssetUri, shadeAlpha)
-		if G.DuyAh_UiPatched then return end
-		G.DuyAh_UiPatched = true
-
 		local containers = {}
 		if type(gethui) == "function" then
 			local ok, h = pcall(gethui)
@@ -548,7 +527,7 @@ local okBoot, bootErr = pcall(function()
 			while cur and not cur:IsA("ScreenGui") do
 				if cur:IsA("Frame") then
 					local sz = cur.AbsoluteSize
-					if sz.X >= 360 and sz.Y >= 220 then
+					if sz.X >= 320 and sz.Y >= 200 then
 						candidate = cur
 					end
 				end
@@ -589,13 +568,6 @@ local okBoot, bootErr = pcall(function()
 						obj:GetPropertyChangedSignal("Image"):Connect(function()
 							local c2 = tostring(obj.Image or "")
 							if c2 ~= "" and c2 ~= avatarUri and (knownBananaIds[c2] or isHubLogoIcon(obj)) then
-								knownBananaIds[c2] = true
-								obj.Image = avatarUri
-							end
-						end)
-						obj:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-							local c2 = tostring(obj.Image or "")
-							if c2 ~= "" and c2 ~= avatarUri and isHubLogoIcon(obj) then
 								knownBananaIds[c2] = true
 								obj.Image = avatarUri
 							end
@@ -680,34 +652,31 @@ local okBoot, bootErr = pcall(function()
 
 	local function setupTeleport()
 		local qtp = queue_on_teleport or (syn and syn.queue_on_teleport)
-		if not Config.AutoLoadOnTeleport or G.DuyAh_TeleportHooked or type(qtp) ~= "function" then return end
+		if not Config.AutoLoadOnTeleport or type(qtp) ~= "function" then return end
 		local presetK = getPresetKey()
 		local prefix = presetK and (([[
 			getgenv().Key = %q
 			getgenv().AutoLaunchWithKey = %s
 		]]):format(presetK, tostring(shouldAutoLaunch()))) or ""
 
-		G.DuyAh_TeleportHooked = true
 		pcall(qtp, ([[
 			repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")
 			task.wait(1)
-			getgenv().DuyAh_HubActive = false
-			shared.DuyAh_HubActive = false
-			getgenv().DuyAh_Booting = false
-			shared.DuyAh_Booting = false
 			%s
 			loadstring(game:HttpGet("%s", true))()
 		]]):format(prefix, Config.LoaderUrl))
 	end
 
 	local function mountDynamicIsland(parent, avatarUri, lp)
+		if not parent then return end
 		local old = parent:FindFirstChild("DuyAhIphoneIslandGui")
-		if old then old:Destroy() end
+		if old then pcall(function() old:Destroy() end) end
 
 		local gui = Instance.new("ScreenGui")
 		gui.Name = "DuyAhIphoneIslandGui"
 		gui.ResetOnSpawn = false
 		gui.IgnoreGuiInset = true
+		gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		gui.DisplayOrder = 500
 		gui.Parent = parent
 
@@ -804,8 +773,8 @@ local okBoot, bootErr = pcall(function()
 			l.Size = UDim2.new(0, 0, 1, 0)
 			l.BackgroundTransparency = 1
 			l.TextColor3 = col
-			l.Font = Enum.Font.BuilderSans
-			l.TextSize = 12
+			l.Font = Enum.Font.GothamBold
+			l.TextSize = 11
 			l.Text = txt
 			l.Parent = row
 			return l
@@ -858,6 +827,7 @@ local okBoot, bootErr = pcall(function()
 	end
 
 	local function runBlurLoadingAndHub(parent, avatarUri, lp)
+		if not parent then return end
 		if G.DuyAh_HubStarted == true then return end
 		G.DuyAh_HubStarted = true
 		setBlur(true, 16)
@@ -866,6 +836,7 @@ local okBoot, bootErr = pcall(function()
 		gui.Name = "DuyAhBlurLoadGui"
 		gui.ResetOnSpawn = false
 		gui.IgnoreGuiInset = true
+		gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		gui.DisplayOrder = 1000000
 		gui.Parent = parent
 
@@ -899,8 +870,8 @@ local okBoot, bootErr = pcall(function()
 		status.Position = UDim2.new(0, 60, 0, 14)
 		status.BackgroundTransparency = 1
 		status.TextColor3 = Config.Theme.Text
-		status.Font = Enum.Font.BuilderSans
-		status.TextSize = 13
+		status.Font = Enum.Font.GothamBold
+		status.TextSize = 12
 		status.TextXAlignment = Enum.TextXAlignment.Left
 		status.Text = "Loading " .. Config.BrandName .. "... 20%"
 		status.Parent = box
@@ -936,9 +907,9 @@ local okBoot, bootErr = pcall(function()
 			if not ok then
 				warn("[DuyAh VNX] Fetch Hub failed:", Config.TargetHubUrl, src)
 				mountDynamicIsland(parent, avatarUri, lp)
-				resetBootState()
+				G.DuyAh_HubStarted = false
 				setBlur(false)
-				gui:Destroy()
+				pcall(function() gui:Destroy() end)
 				return
 			end
 
@@ -946,18 +917,15 @@ local okBoot, bootErr = pcall(function()
 			if type(fn) ~= "function" then
 				warn("[DuyAh VNX] Compile Hub error:", synErr)
 				mountDynamicIsland(parent, avatarUri, lp)
-				resetBootState()
+				G.DuyAh_HubStarted = false
 				setBlur(false)
-				gui:Destroy()
+				pcall(function() gui:Destroy() end)
 				return
 			end
 
 			step(92, "Starting Hub")
 			G.DuyAh_HubActive = true
 			SH.DuyAh_HubActive = true
-			G.DuyAh_Booting = false
-			SH.DuyAh_Booting = false
-
 			mountDynamicIsland(parent, avatarUri, lp)
 			applyLightBrandAvatarAndBg(Config.BrandName, avatarUri, mp4AssetUri, shadeAlpha)
 			if lastBgWarning then
@@ -972,12 +940,12 @@ local okBoot, bootErr = pcall(function()
 			step(100, "Ready")
 			task.wait(0.35)
 			setBlur(false)
-			gui:Destroy()
+			pcall(function() gui:Destroy() end)
 		end)
 	end
 
 	local function openKeyUi(parent, avatarUri, lp, savedKey, errMsg)
-		if G.DuyAh_HubActive == true or G.DuyAh_HubStarted == true then return end
+		if not parent then return end
 		local existingKeyGui = parent:FindFirstChild("DuyAhKeyGui")
 		if existingKeyGui then
 			pcall(function() existingKeyGui:Destroy() end)
@@ -988,6 +956,7 @@ local okBoot, bootErr = pcall(function()
 		gui.Name = "DuyAhKeyGui"
 		gui.ResetOnSpawn = false
 		gui.IgnoreGuiInset = true
+		gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		gui.DisplayOrder = 999999
 		gui.Parent = parent
 
@@ -1023,8 +992,8 @@ local okBoot, bootErr = pcall(function()
 		title.Position = UDim2.new(0, 66, 0, 14)
 		title.BackgroundTransparency = 1
 		title.TextColor3 = Config.Theme.Text
-		title.Font = Enum.Font.BuilderSans
-		title.TextSize = 16
+		title.Font = Enum.Font.GothamBold
+		title.TextSize = 15
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.Text = Config.BrandName .. " • " .. ((lp and lp.Name) or "Player")
 		title.Parent = card
@@ -1034,7 +1003,7 @@ local okBoot, bootErr = pcall(function()
 		info.Position = UDim2.new(0, 14, 0, 68)
 		info.BackgroundColor3 = Config.Theme.Panel
 		info.TextColor3 = errMsg and Color3.fromRGB(252, 165, 165) or Config.Theme.Sub
-		info.Font = Enum.Font.BuilderSans
+		info.Font = Enum.Font.Gotham
 		info.TextSize = 12
 		info.Text = errMsg or "Paste key or click Get Key."
 		info.Parent = card
@@ -1050,7 +1019,7 @@ local okBoot, bootErr = pcall(function()
 		box.PlaceholderText = "DUYAH-VNX-XXXXX"
 		box.Text = savedKey or ""
 		box.ClearTextOnFocus = false
-		box.Font = Enum.Font.BuilderSans
+		box.Font = Enum.Font.GothamBold
 		box.TextSize = 13
 		box.Parent = card
 		themedMenuFrames[box] = true
@@ -1061,8 +1030,8 @@ local okBoot, bootErr = pcall(function()
 		getBtn.Position = UDim2.new(0, 14, 0, 154)
 		getBtn.BackgroundColor3 = Config.Theme.Panel
 		getBtn.TextColor3 = Config.Theme.Text
-		getBtn.Font = Enum.Font.BuilderSans
-		getBtn.TextSize = 13
+		getBtn.Font = Enum.Font.GothamBold
+		getBtn.TextSize = 12
 		getBtn.Text = "GET KEY"
 		getBtn.Parent = card
 		themedMenuFrames[getBtn] = true
@@ -1074,8 +1043,8 @@ local okBoot, bootErr = pcall(function()
 		goBtn.Position = UDim2.new(0.45, 3, 0, 154)
 		goBtn.BackgroundColor3 = Config.Theme.LensCore
 		goBtn.TextColor3 = Config.Theme.Text
-		goBtn.Font = Enum.Font.BuilderSans
-		goBtn.TextSize = 13
+		goBtn.Font = Enum.Font.GothamBold
+		goBtn.TextSize = 12
 		goBtn.Text = "LAUNCH"
 		goBtn.Parent = card
 		Instance.new("UICorner", goBtn).CornerRadius = UDim.new(0, 8)
@@ -1086,7 +1055,7 @@ local okBoot, bootErr = pcall(function()
 		foot.Position = UDim2.new(0, 14, 1, -28)
 		foot.BackgroundTransparency = 1
 		foot.TextColor3 = Config.Theme.Sub
-		foot.Font = Enum.Font.BuilderSans
+		foot.Font = Enum.Font.Gotham
 		foot.TextSize = 11
 		foot.Text = "ID: " .. getDeviceId()
 		foot.Parent = card
@@ -1101,7 +1070,6 @@ local okBoot, bootErr = pcall(function()
 		end)
 
 		local function tryLaunch(keyText)
-			if G.DuyAh_HubStarted == true then return true end
 			local okV, msg = verifyKey(keyText, true)
 			if not okV then
 				if msg == "Key banned." then
@@ -1115,33 +1083,14 @@ local okBoot, bootErr = pcall(function()
 			saveKey(keyText)
 			setupTeleport()
 			G.ActiveVerifiedKey = trim(keyText):upper()
-			if not G.DuyAh_SyncStarted then
-				G.DuyAh_SyncStarted = true
-				task.spawn(function()
-					while task.wait(Config.SyncIntervalSeconds) do
-						local curK = G.ActiveVerifiedKey
-						if not curK then break end
-						local validNow, reasonNow = verifyKey(curK, false)
-						if not validNow and (reasonNow == "Key banned." or reasonNow == "Invalid key." or reasonNow == "Key not found.") then
-							clearKey()
-							G.DuyAh_HubActive = false
-							SH.DuyAh_HubActive = false
-							resetBootState()
-							G.DuyAh_SyncStarted = false
-							openKeyUi(parent, avatarUri, lp, "", "Key expired or revoked.")
-							break
-						end
-					end
-				end)
-			end
-			if gui and gui.Parent then gui:Destroy() end
+			pcall(function() gui:Destroy() end)
 			runBlurLoadingAndHub(parent, avatarUri, lp)
 			return true
 		end
 
 		local busy = false
 		goBtn.MouseButton1Click:Connect(function()
-			if busy or G.DuyAh_HubStarted == true then return end
+			if busy then return end
 			busy = true
 			goBtn.Text = "CHECKING..."
 			if not tryLaunch(box.Text) then busy = false end
@@ -1149,7 +1098,6 @@ local okBoot, bootErr = pcall(function()
 
 		if shouldAutoLaunch() and trim(savedKey) ~= "" then
 			task.spawn(function()
-				if G.DuyAh_HubStarted == true then return end
 				busy = true
 				goBtn.Text = "AUTO..."
 				info.Text = "Auto launching with key..."
@@ -1162,7 +1110,7 @@ local okBoot, bootErr = pcall(function()
 		local lp = waitReady()
 		local parent = getUiParent()
 		if not parent then
-			resetBootState()
+			warn("[DuyAh VNX] No valid UI parent found.")
 			return
 		end
 		cleanupPreviousUi(parent)
@@ -1170,12 +1118,10 @@ local okBoot, bootErr = pcall(function()
 		local preset = getPresetKey()
 		local saved = loadSavedKey()
 		local chosen = preset or saved or ""
-		G.DuyAh_Booting = false
-		SH.DuyAh_Booting = false
 		openKeyUi(parent, avt, lp, chosen, chosen ~= "" and "Key loaded." or nil)
 	end)
 end)
 
-if not okBoot then
-	warn("[DuyAh VNX] Boot error:", bootErr)
+if not okRoot then
+	warn("[DuyAh VNX] Root error:", rootErr)
 end

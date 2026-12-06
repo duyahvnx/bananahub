@@ -7,7 +7,7 @@
     <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://i.ibb.co/vvqb2ZNJ/images-1.jpg">
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Caveat:wght@700&family=JetBrains+Mono:wght@600;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Caveat:wght@700&family=JetBrains+Mono:wght@600;800&family=Nunito:wght@500;700;800;900&family=Orbitron:wght@600;800;900&family=Pacifico&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -247,20 +247,62 @@
         .brand-title { font-size: 1.24rem; font-weight: 900; color: var(--text-heading); }
         .brand-sub { font-size: 0.67rem; color: var(--text-sub); font-weight: 700; text-transform: uppercase; }
 
-        .tick-xanh-badge {
+        /* ================= ĐA DẠNG HUY HIỆU / TICK XANH, TICK VÀNG, TÍM, MẶC ĐỊNH ================= */
+        .verified-badge-wrap {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 21px;
-            height: 21px;
+            width: 22px;
+            height: 22px;
             flex-shrink: 0;
             vertical-align: middle;
         }
-        .tick-xanh-badge svg {
+        .verified-badge-wrap svg {
             width: 21px;
             height: 21px;
             display: block;
-            filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.55));
+        }
+        .badge-style-blue_star svg {
+            filter: drop-shadow(0 2px 6px rgba(29, 155, 240, 0.58));
+        }
+        .badge-style-gold_star svg {
+            filter: drop-shadow(0 2px 7px rgba(255, 190, 11, 0.65));
+        }
+        .badge-style-gold_crown {
+            width: 23px;
+            height: 22px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #ffd166 0%, #f59e0b 100%);
+            color: #1b0f00;
+            font-size: 0.72rem;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.55);
+        }
+        .badge-style-cyan_shield {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #00f2fe 0%, #0284c7 100%);
+            color: #04131c;
+            font-size: 0.72rem;
+            box-shadow: 0 2px 8px rgba(0, 242, 254, 0.55);
+        }
+        .badge-style-purple_vip {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #e879f9 0%, #8b5cf6 100%);
+            color: #ffffff;
+            font-size: 0.7rem;
+            box-shadow: 0 2px 8px rgba(168, 85, 247, 0.55);
+        }
+        .badge-style-mint_check {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #00f5a0 0%, #059669 100%);
+            color: #041710;
+            font-size: 0.72rem;
+            box-shadow: 0 2px 8px rgba(0, 245, 160, 0.52);
         }
 
         .nav-tabs {
@@ -628,12 +670,7 @@
                 <div>
                     <div class="brand-title" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                         <span id="headerBrandNameText">DuyAh VNX</span>
-                        <span class="tick-xanh-badge" id="headerVerifiedTick" title="Đã xác minh">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
-                                <path fill="#FFFFFF" d="M10.66 15.82l-3.28-3.28 1.41-1.41 1.87 1.87 4.7-4.7 1.41 1.41z"/>
-                            </svg>
-                        </span>
+                        <span id="headerVerifiedBadgeSlot"></span>
                     </div>
                     <div class="brand-sub" id="headerBrandSubText">Script Hub • Auto Key • APK Store</div>
                 </div>
@@ -1086,7 +1123,7 @@
                 <div id="adminSubAppearance" style="display:none;">
                     <div style="background:var(--bg-input); border:1px solid rgba(29,155,240,0.4); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.95rem; font-weight:800; color:#7dd3fc; margin-bottom:12px;">
-                            🏷️ Tên Web, Tick Xanh, Avatar Web & Logo Link Web (Favicon)
+                            🏷️ Tên Web, Các Loại Tick Xác Minh, Avatar Web & Logo Link Web (Favicon)
                         </div>
                         <div class="cfg-grid-2">
                             <div>
@@ -1108,15 +1145,30 @@
                                 <input type="text" class="input-field mono" id="cfgSiteFaviconUrlInput" placeholder="Để trống = dùng chung Logo Avatar Web">
                             </div>
                         </div>
-                        <div class="switch-row">
+                        <div class="cfg-grid-2" style="margin-bottom:10px;">
                             <div>
-                                <div style="font-size:0.84rem; font-weight:800;">Hiển Thị Tick Xanh Xác Minh Cạnh Tên Web</div>
-                                <div style="font-size:0.72rem; color:var(--text-sub);">Biểu tượng sao 12 cánh xanh dương kèm dấu tích trắng</div>
+                                <label class="cfg-label">🏅 Chọn Kiểu Tick Xanh / Tick Vàng / Huy Hiệu</label>
+                                <select class="select-field" id="cfgVerifiedBadgeStyle" onchange="previewBadgeStyleLive()">
+                                    <option value="blue_star">🔵 Tick Xanh Sao 12 Cánh (Chuẩn)</option>
+                                    <option value="gold_star">🟡 Tick Vàng Sao 12 Cánh (VIP Gold)</option>
+                                    <option value="gold_crown">👑 Vương Miện Vàng (Creator / Admin)</option>
+                                    <option value="cyan_shield">🛡️ Khiên Xanh Cyan (Verified Hub)</option>
+                                    <option value="purple_vip">💜 Huy Hiệu Tím VIP (Exclusive)</option>
+                                    <option value="mint_check">💚 Tick Tròn Xanh Mint (Official)</option>
+                                </select>
                             </div>
-                            <label class="switch">
-                                <input type="checkbox" id="cfgShowVerifiedTick" checked>
-                                <span class="slider"></span>
-                            </label>
+                            <div style="display:flex; align-items:flex-end;">
+                                <div class="switch-row" style="width:100%;">
+                                    <div>
+                                        <div style="font-size:0.84rem; font-weight:800;">Bật Huy Hiệu Cạnh Tên Web</div>
+                                        <div style="font-size:0.71rem; color:var(--text-sub);">Ẩn/hiện tick xanh, tick vàng hoặc vương miện</div>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="cfgShowVerifiedTick" checked onchange="previewBadgeStyleLive()">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1320,6 +1372,9 @@
                                     <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
                                     <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
                                     <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="cyber">Cyber / Neon (Orbitron)</option>
+                                    <option value="serif">Sang Trọng / Cổ Điển (Playfair Display)</option>
+                                    <option value="script">Nét Viết Tay Mềm (Pacifico)</option>
                                     <option value="decorative">Phá Cách / Trang Trí (Caveat)</option>
                                 </select>
                             </div>
@@ -1329,6 +1384,9 @@
                                     <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
                                     <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
                                     <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="cyber">Cyber / Neon (Orbitron)</option>
+                                    <option value="serif">Sang Trọng / Cổ Điển (Playfair Display)</option>
+                                    <option value="script">Nét Viết Tay Mềm (Pacifico)</option>
                                     <option value="decorative">Phá Cách / Trang Trí (Caveat)</option>
                                 </select>
                             </div>
@@ -1338,6 +1396,7 @@
                                     <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
                                     <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
                                     <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="serif">Sang Trọng / Cổ Điển (Playfair Display)</option>
                                 </select>
                             </div>
                         </div>
@@ -1663,6 +1722,7 @@
         const DEFAULT_THUMB = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg";
         const SHORT_KEY_PREFIX = "DUYAH-VNX-";
         const SHORT_KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const DEFAULT_LUA_TEMPLATE = 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()';
 
         const DEFAULT_SCRIPTS_SEED = [
             {
@@ -1672,7 +1732,7 @@
                 status: "active",
                 thumbnail: DEFAULT_THUMB,
                 link_type: "raw_code",
-                raw_url: 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()',
+                raw_url: DEFAULT_LUA_TEMPLATE,
                 video_url: "",
                 copies: 0,
                 desc: "• Chạy tự động farm cấp, boss và nhiệm vụ.\n• Dùng chung Key DUYAH-VNX-XXXXX (lấy ở mục Lấy Key Free)."
@@ -1684,7 +1744,7 @@
                 status: "new",
                 thumbnail: DEFAULT_THUMB,
                 link_type: "raw_code",
-                raw_url: 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()',
+                raw_url: DEFAULT_LUA_TEMPLATE,
                 video_url: "",
                 copies: 0,
                 desc: "• Tự động treo Kaitun liên tục, nhập Key 1 lần tự lưu load lần sau.\n• Dùng chung Key DUYAH-VNX-XXXXX."
@@ -1709,7 +1769,7 @@
             musicEnabled: true, musicUrl: "", musicTitle: "Nhạc Web",
             maintenanceEnabled: false, maintenanceMessage: "Hệ thống đang được cập nhật tính năng mới để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút!",
             siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
-            siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true,
+            siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true, verifiedBadgeStyle: "blue_star",
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!",
             marqueeEnabled: true, marqueeBadge: "Thông Báo", marqueeSpeed: 24, marqueeStyle: "white",
             textColor: "#ffffff", headingColor: "#ffffff", tabColor: "#ffffff", subTextColor: "#e2d9ff",
@@ -1791,17 +1851,41 @@
             return { platform: "other", url: c };
         }
 
+        function renderBadgeHtmlByStyle(styleKey) {
+            const starSvg = (fillHex) => `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="${fillHex}" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
+                    <path fill="#FFFFFF" d="M10.66 15.82l-3.28-3.28 1.41-1.41 1.87 1.87 4.7-4.7 1.41 1.41z"/>
+                </svg>`;
+            switch (styleKey) {
+                case "gold_star":
+                    return `<span class="verified-badge-wrap badge-style-gold_star" title="Tick Vàng VIP">${starSvg("#F59E0B")}</span>`;
+                case "gold_crown":
+                    return `<span class="verified-badge-wrap badge-style-gold_crown" title="Vương Miện Vàng"><i class="fas fa-crown"></i></span>`;
+                case "cyan_shield":
+                    return `<span class="verified-badge-wrap badge-style-cyan_shield" title="Khiên Xanh Xác Minh"><i class="fas fa-shield-check"></i></span>`;
+                case "purple_vip":
+                    return `<span class="verified-badge-wrap badge-style-purple_vip" title="Huy Hiệu Tím VIP"><i class="fas fa-gem"></i></span>`;
+                case "mint_check":
+                    return `<span class="verified-badge-wrap badge-style-mint_check" title="Tick Xanh Mint"><i class="fas fa-check"></i></span>`;
+                case "blue_star":
+                default:
+                    return `<span class="verified-badge-wrap badge-style-blue_star" title="Tick Xanh Xác Minh">${starSvg("#1D9BF0")}</span>`;
+            }
+        }
+
         function applyBrandingAndFavicon() {
             const sName = (taskConfig.siteName || "DuyAh VNX").trim();
             const sSub = (taskConfig.siteSub || "Script Hub • Auto Key • APK Store").trim();
             const avtUrl = normalizeImgUrl(taskConfig.siteAvatarUrl) || DEFAULT_THUMB;
             const favUrl = normalizeImgUrl(taskConfig.siteFaviconUrl) || avtUrl;
             const showTick = taskConfig.showVerifiedTick !== false;
+            const badgeStyle = taskConfig.verifiedBadgeStyle || "blue_star";
 
             const nameEl = document.getElementById("headerBrandNameText");
             const subEl = document.getElementById("headerBrandSubText");
             const avtEl = document.getElementById("headerBrandAvatarImg");
-            const tickEl = document.getElementById("headerVerifiedTick");
+            const badgeSlot = document.getElementById("headerVerifiedBadgeSlot");
             const favEl = document.getElementById("dynamicFavicon");
             const titleEl = document.getElementById("pageDocumentTitle");
             const fBrandEl = document.getElementById("footerBrandNameText");
@@ -1810,11 +1894,22 @@
             if (nameEl) nameEl.textContent = sName;
             if (subEl) subEl.textContent = sSub;
             if (avtEl) avtEl.src = avtUrl;
-            if (tickEl) tickEl.style.display = showTick ? "inline-flex" : "none";
+            if (badgeSlot) {
+                badgeSlot.style.display = showTick ? "inline-flex" : "none";
+                badgeSlot.innerHTML = showTick ? renderBadgeHtmlByStyle(badgeStyle) : "";
+            }
             if (favEl) favEl.href = favUrl;
             if (titleEl) titleEl.textContent = sName + " • VIP Script & APK Store";
             if (fBrandEl) fBrandEl.textContent = sName;
             if (fCopyEl) fCopyEl.textContent = sName;
+        }
+
+        function previewBadgeStyleLive() {
+            const sel = document.getElementById("cfgVerifiedBadgeStyle");
+            const sw = document.getElementById("cfgShowVerifiedTick");
+            if (sel) taskConfig.verifiedBadgeStyle = sel.value;
+            if (sw) taskConfig.showVerifiedTick = !!sw.checked;
+            applyBrandingAndFavicon();
         }
 
         function toggleWallpaperPeekMode() {
@@ -1999,6 +2094,9 @@
         function mapFontPresetToFamily(preset) {
             if (preset === "tech") return "'JetBrains Mono', monospace";
             if (preset === "rounded") return "'Nunito', 'Be Vietnam Pro', sans-serif";
+            if (preset === "cyber") return "'Orbitron', 'Be Vietnam Pro', sans-serif";
+            if (preset === "serif") return "'Playfair Display', Georgia, serif";
+            if (preset === "script") return "'Pacifico', 'Be Vietnam Pro', cursive";
             if (preset === "decorative") return "'Caveat', 'Be Vietnam Pro', cursive";
             return "'Be Vietnam Pro', sans-serif";
         }
@@ -2467,10 +2565,8 @@
                 const sc = list.find(s => s.id === id);
                 if (!sc) return;
                 const isMaint = sc.status === "maint";
-                const rawVal = String(sc.raw_url || DEFAULT_HUB_URL).replace(/\r\n/g, "\n").trim();
-                const finalCode = /^https?:\/\//i.test(rawVal) && !rawVal.includes("\n") && !rawVal.includes("loadstring")
-                    ? `loadstring(game:HttpGet("${rawVal}", true))()`
-                    : rawVal;
+                const rawVal = String(sc.raw_url || DEFAULT_LUA_TEMPLATE).replace(/\r\n/g, "\n").trim();
+                const finalCode = rawVal;
 
                 let savedPresetKey = "";
                 try { const arr = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); if (arr[0] && arr[0].license_key) savedPresetKey = arr[0].license_key; } catch (e) {}
@@ -2722,6 +2818,7 @@
                 document.getElementById("cfgSiteAvatarUrlInput").value = taskConfig.siteAvatarUrl || DEFAULT_THUMB;
                 document.getElementById("cfgSiteFaviconUrlInput").value = taskConfig.siteFaviconUrl || "";
                 document.getElementById("cfgShowVerifiedTick").checked = taskConfig.showVerifiedTick !== false;
+                document.getElementById("cfgVerifiedBadgeStyle").value = taskConfig.verifiedBadgeStyle || "blue_star";
                 document.getElementById("cfgMarqueeEnabled").checked = taskConfig.marqueeEnabled !== false;
                 document.getElementById("cfgAnnouncementText").value = taskConfig.announcement || "";
                 document.getElementById("cfgMarqueeBadge").value = taskConfig.marqueeBadge || "Thông Báo";
@@ -2818,6 +2915,7 @@
                 siteAvatarUrl: (getValSafe("cfgSiteAvatarUrlInput", taskConfig.siteAvatarUrl) || DEFAULT_THUMB).trim(),
                 siteFaviconUrl: getValSafe("cfgSiteFaviconUrlInput", taskConfig.siteFaviconUrl).trim(),
                 showVerifiedTick: getBoolSafe("cfgShowVerifiedTick", taskConfig.showVerifiedTick !== false),
+                verifiedBadgeStyle: getValSafe("cfgVerifiedBadgeStyle", taskConfig.verifiedBadgeStyle || "blue_star"),
                 marqueeEnabled: getBoolSafe("cfgMarqueeEnabled", taskConfig.marqueeEnabled !== false),
                 announcement: getValSafe("cfgAnnouncementText", taskConfig.announcement).trim(),
                 marqueeBadge: (getValSafe("cfgMarqueeBadge", taskConfig.marqueeBadge) || "Thông Báo").trim(),

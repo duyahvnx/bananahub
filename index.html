@@ -7,7 +7,7 @@
     <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://i.ibb.co/vvqb2ZNJ/images-1.jpg">
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Caveat:wght@700&family=JetBrains+Mono:wght@600;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -107,6 +107,27 @@
             border-radius: 24px;
             padding: 26px 22px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
+
+        :root {
+            --font-marquee: 'Be Vietnam Pro', sans-serif;
+            --border-fx-display: block;
+            --particles-fx-display: block;
+        }
+        .marquee-content {
+            font-family: var(--font-marquee);
+        }
+        body.no-border-fx .glass-card::before,
+        body.no-border-fx .marquee-tag,
+        body.no-border-fx .brand-avatar {
+            display: none !important;
+            animation: none !important;
+        }
+        body.no-particles-fx .ambient-particles-layer,
+        body.no-particles-fx .bg-aurora,
+        body.no-particles-fx .bg-grid {
+            display: none !important;
         }
 
         .wallpaper-eye-btn {
@@ -575,6 +596,7 @@
         </div>
     </div>
 
+    <div class="ambient-particles-layer" id="ambientParticlesLayer"></div>
     <div id="bgMusicMediaHost" style="position:fixed; width:1px; height:1px; left:-9999px; top:-9999px; overflow:hidden; pointer-events:none;"></div>
 
     <button class="wallpaper-eye-btn" id="wallpaperPeekBtn" onclick="toggleWallpaperPeekMode()" title="Ẩn tạm các ô để ngắm ảnh/video nền">
@@ -954,7 +976,7 @@
                             </div>
 
                             <div style="margin-bottom:10px;">
-                                <label class="cfg-label" id="scriptMainLinkLabel">Dán Link Raw Script (GitHub / Pastebin Raw) *</label>
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;"><label class="cfg-label" style="margin-bottom:0;" id="scriptMainLinkLabel">Dán Link Raw Script (GitHub / Pastebin Raw) *</label><button type="button" class="btn btn-cyan btn-sm" style="padding:3px 9px; font-size:0.68rem;" onclick="checkDeadLinkStatus('scriptRawUrlInput', 'scriptLinkCheckBadge')"><i class="fas fa-stethoscope"></i> Kiểm Tra Link</button></div><div id="scriptLinkCheckBadge" style="font-size:0.72rem; margin-bottom:5px;"></div>
                                 <textarea class="textarea-field mono" id="scriptRawUrlInput" style="min-height:68px;" placeholder="https://raw.githubusercontent.com/..."></textarea>
                             </div>
 
@@ -1016,7 +1038,7 @@
                                 <input type="text" class="input-field" id="apkThumbInput" placeholder="https://i.ibb.co/..." oninput="updateAdminImgPreview('apkThumbInput', 'apkThumbPreviewBox')">
                                 <div class="img-preview-box" id="apkThumbPreviewBox">Xem trước ảnh bìa APK</div>
                             </div>
-                            <div style="margin-bottom:10px;"><label class="cfg-label">🔗 Link Tải File APK Gốc *</label><input type="text" class="input-field" id="apkDirectUrlInput" placeholder="https://..."></div>
+                            <div style="margin-bottom:10px;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;"><label class="cfg-label" style="margin-bottom:0;">🔗 Link Tải File APK Gốc *</label><button type="button" class="btn btn-cyan btn-sm" style="padding:3px 9px; font-size:0.68rem;" onclick="checkDeadLinkStatus('apkDirectUrlInput', 'apkLinkCheckBadge')"><i class="fas fa-stethoscope"></i> Kiểm Tra Link</button></div><div id="apkLinkCheckBadge" style="font-size:0.72rem; margin-bottom:5px;"></div><input type="text" class="input-field" id="apkDirectUrlInput" placeholder="https://..."></div>
                             <div style="margin-bottom:12px;"><label class="cfg-label">🎬 Link Video YouTube / TikTok</label><input type="text" class="input-field" id="apkVideoUrlInput" placeholder="https://..."></div>
 
                             <div style="background:rgba(255,190,11,0.08); border:1px solid rgba(255,190,11,0.28); border-radius:14px; padding:12px; margin-bottom:12px;">
@@ -1230,7 +1252,7 @@
                             </div>
                         </div>
 
-                        <div id="cfgBgUrlWrap" style="margin-bottom:10px; display:none;">
+                        <div id="cfgBgUrlWrap" style="margin-bottom:10px;">
                             <label class="cfg-label" id="cfgBgUrlLabel">Dán Link Ảnh hoặc Link Video (.mp4 / YouTube)</label>
                             <input type="text" class="input-field" id="cfgBgUrl" placeholder="https://i.ibb.co/... hoặc https://.../video.mp4" oninput="previewBgUrlLive()">
                         </div>
@@ -1285,9 +1307,76 @@
                         </div>
                     </div>
 
+                                        <div style="background:var(--bg-input); border:1px solid rgba(255,190,11,0.34); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.95rem; font-weight:800; color:var(--sunset-gold); margin-bottom:12px;">
+                            ✍️ Phông Chữ Phong Phú, Độ Mờ Kính (Blur), Bo Góc & Hiệu Ứng Viền/Hạt
+                        </div>
+                        <div class="cfg-grid-3">
+                            <div>
+                                <label class="cfg-label">Font Tiêu Đề</label>
+                                <select class="select-field" id="cfgHeadingFontPreset" onchange="previewFontBlurFxLive()">
+                                    <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
+                                    <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
+                                    <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="decorative">Phá Cách / Trang Trí (Caveat)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Font Thanh Chạy Chữ</label>
+                                <select class="select-field" id="cfgMarqueeFontPreset" onchange="previewFontBlurFxLive()">
+                                    <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
+                                    <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
+                                    <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                    <option value="decorative">Phá Cách / Trang Trí (Caveat)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="cfg-label">Font Nội Dung</label>
+                                <select class="select-field" id="cfgBodyFontPreset" onchange="previewFontBlurFxLive()">
+                                    <option value="modern">Hiện Đại Gọn (Be Vietnam Pro)</option>
+                                    <option value="rounded">Bo Tròn Mềm Mại (Nunito)</option>
+                                    <option value="tech">Công Nghệ / Code (JetBrains Mono)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Độ Mờ Kính Blur (<span id="glassBlurValLabel">14px</span>)</label>
+                                <input type="range" id="cfgGlassBlur" min="0" max="36" value="14" style="width:100%; margin-top:8px;" oninput="document.getElementById('glassBlurValLabel').textContent = this.value + 'px'; previewFontBlurFxLive()">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Độ Bo Góc Khung Thẻ (<span id="cardRadiusValLabel">24px</span>)</label>
+                                <input type="range" id="cfgCardRadius" min="8" max="36" value="24" style="width:100%; margin-top:8px;" oninput="document.getElementById('cardRadiusValLabel').textContent = this.value + 'px'; previewFontBlurFxLive()">
+                            </div>
+                        </div>
+                        <div class="cfg-grid-2" style="margin-bottom:0;">
+                            <div class="switch-row">
+                                <div>
+                                    <div style="font-size:0.82rem; font-weight:800;">Ánh Sáng Chạy Viền</div>
+                                    <div style="font-size:0.69rem; color:var(--text-sub);">Viền gradient quanh khung & thẻ</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgBorderFxEnabled" checked onchange="previewFontBlurFxLive()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <div style="font-size:0.82rem; font-weight:800;">Hạt Bay & Nền Động</div>
+                                    <div style="font-size:0.69rem; color:var(--text-sub);">Tắt nếu muốn nhẹ máy/đỡ tốn pin</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgParticlesFxEnabled" checked onchange="previewFontBlurFxLive()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
                     <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveAppearanceToFirebase()">
                         <i class="fas fa-save"></i> LƯU GIAO DIỆN & ĐỒNG BỘ CHO TẤT CẢ MỌI NGƯỜI
                     </button>
+                    <div id="appearanceSaveStatusMsg" style="display:none; margin-top:10px; text-align:center; font-size:0.84rem; font-weight:800;"></div>
                 </div>
 
                 <div id="adminSubMenuStyle" style="display:none;">
@@ -1623,26 +1712,29 @@
         let taskConfig = {
             tasks: DEFAULT_TASKS, freeDuration: "1_day", freeDevices: "1", waitSeconds: 60, cooldownMinutes: 30,
             webhookUrl: DEFAULT_DISCORD_WEBHOOK, webhookNotifyEnabled: true, targetHubUrl: DEFAULT_HUB_URL,
-            musicEnabled: false, musicUrl: "", musicTitle: "Nhạc Web",
+            musicEnabled: true, musicUrl: "", musicTitle: "Nhạc Web",
             maintenanceEnabled: false, maintenanceMessage: "Hệ thống đang được cập nhật tính năng mới để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút!",
             siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
             siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true,
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!",
             marqueeEnabled: true, marqueeBadge: "Thông Báo", marqueeSpeed: 24, marqueeStyle: "white",
-            textColor: "#ffffff",
-            cardColor: "#100b22", inputColor: "#0b071c", cardOpacity: 34, inputOpacity: 42,
+            textColor: "#ffffff", headingColor: "#ffffff", tabColor: "#ffffff", subTextColor: "#e2d9ff",
+            cardColor: "#100b22", inputColor: "#0b071c", borderColor: "#f953c6",
+            cardOpacity: 34, inputOpacity: 42,
             bgMode: "default", bgUrl: "", bgOverlay: 36,
+            headingFont: "modern", bodyFont: "modern", glassBlur: 14, cardRadius: 24, lightFxEnabled: true,
             menuBrandName: "DuyAh VNX", menuHubUrl: DEFAULT_HUB_URL, menuBgUrl: "",
+            menuBgColor: "#0e1222", menuAccentColor: "#38bdf8",
             menuVideoShade: 44, menuBlendTrans: 24, menuEnableBlend: true,
             contacts: DEFAULT_CONTACTS.slice(), contactInfo: "", partnerInfo: ""
         };
 
-        let isAdminLogged = false, allKeys = [], allDevices = [], allApks = [], allScripts = [];
+        let isAdminLogged = false, allKeys = [], allApks = [], allScripts = [];
         let draftTasks = [], draftContacts = [], taskProgress = {}, timerInterval = null, timerStarted = false;
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
-        let detailCountdownTimer = null, previousPublicTab = "scripts";
+        let detailCountdownTimer = null, previousPublicTab = "scripts", activeMusicUrlLoaded = "";
 
-        function sendDiscordLog(title, description, colorHex = 0x00f2fe) {
+        function sendDiscordKeyLog(title, description, colorHex = 0x00f2fe) {
             if (taskConfig.webhookNotifyEnabled === false) return;
             const url = (taskConfig.webhookUrl || DEFAULT_DISCORD_WEBHOOK || "").trim();
             if (!url.startsWith("https://discord.com/api/webhooks/")) return;
@@ -1654,11 +1746,42 @@
                         title: title,
                         description: description,
                         color: colorHex,
-                        footer: { text: (taskConfig.siteName || "DuyAh VNX") + " • Realtime Log" },
+                        footer: { text: (taskConfig.siteName || "DuyAh VNX") + " • Key Log" },
                         timestamp: new Date().toISOString()
                     }]
                 })
             }).catch(() => {});
+        }
+
+        function validHexOr(val, fb) {
+            const s = String(val || "").trim();
+            return /^#[0-9a-fA-F]{6}$/.test(s) ? s : fb;
+        }
+
+        function normalizeImgUrl(raw) {
+            let s = String(raw || "").trim();
+            if (!s) return "";
+            const imgTag = s.match(/src=["']([^"']+)["']/i);
+            if (imgTag && imgTag[1]) s = imgTag[1].trim();
+            const bbTag = s.match(/\[img\](.*?)\[\/img\]/i);
+            if (bbTag && bbTag[1]) s = bbTag[1].trim();
+            if (/^data:image\//i.test(s)) return s;
+            if (!/^https?:\/\//i.test(s) && s.includes(".")) s = "https://" + s;
+            const gDrive = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/i);
+            if (gDrive && gDrive[1]) return `https://lh3.googleusercontent.com/d/${gDrive[1]}=s1200`;
+            const imgurPage = s.match(/^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]{5,10})$/i);
+            if (imgurPage && imgurPage[1]) return `https://i.imgur.com/${imgurPage[1]}.jpg`;
+            return s;
+        }
+
+        function parseVideoLinkInfo(url) {
+            if (!url || typeof url !== "string") return null;
+            const c = url.trim();
+            if (!c) return null;
+            const yt = c.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (yt && yt[1]) return { platform: "youtube", id: yt[1], url: c };
+            if (/tiktok\.com/i.test(c)) return { platform: "tiktok", url: c };
+            return { platform: "other", url: c };
         }
 
         function applyBrandingAndFavicon() {
@@ -1695,11 +1818,6 @@
             if (text) text.textContent = active ? "Hiện Mục" : "Ngắm Nền";
         }
 
-        function validHexOr(val, fb) {
-            const s = String(val || "").trim();
-            return /^#[0-9a-fA-F]{6}$/.test(s) ? s : fb;
-        }
-
         function applyTextColorTheme(mainHex, headingHex, tabHex, subHex) {
             const root = document.documentElement;
             root.style.setProperty("--text-main", validHexOr(mainHex, "#ffffff"));
@@ -1729,6 +1847,7 @@
                 taskConfig.subTextColor = s;
             }
             applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
+            applyFontBlurAndFx();
         }
 
         function hexToRgbTuple(hex, fallback) {
@@ -1775,10 +1894,47 @@
             root.style.setProperty("--border-glow", `rgba(${br}, ${bg}, ${bb}, 0.45)`);
         }
 
+        function mapFontPresetToFamily(preset) {
+            if (preset === "tech") return "'JetBrains Mono', monospace";
+            if (preset === "soft") return "'Be Vietnam Pro', 'Trebuchet MS', sans-serif";
+            return "'Be Vietnam Pro', sans-serif";
+        }
+
+        function buildParticlesIfNeeded() {
+            const layer = document.getElementById("ambientParticlesLayer");
+            if (!layer || layer.dataset.built === "1") return;
+            layer.dataset.built = "1";
+            let htmlOut = "";
+            for (let i = 0; i < 14; i++) {
+                const sz = 3 + (i % 4) * 2;
+                const leftPct = ((i * 7.3) % 98).toFixed(1);
+                const dur = (11 + (i % 6) * 3).toFixed(1);
+                const delay = -((i * 1.9) % 12).toFixed(1);
+                htmlOut += `<span class="fx-particle" style="width:${sz}px;height:${sz}px;left:${leftPct}%;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+            }
+            layer.innerHTML = htmlOut;
+        }
+
+        function applyFontBlurAndFx() {
+            const hFont = mapFontPresetToFamily(taskConfig.headingFont || "modern");
+            const bFont = mapFontPresetToFamily(taskConfig.bodyFont || "modern");
+            const blurPx = Math.max(0, Math.min(36, parseInt(taskConfig.glassBlur !== undefined ? taskConfig.glassBlur : 14) || 14));
+            const radPx = Math.max(8, Math.min(36, parseInt(taskConfig.cardRadius !== undefined ? taskConfig.cardRadius : 24) || 24));
+            const fxConfigOn = taskConfig.lightFxEnabled !== false;
+            const userSaverOff = localStorage.getItem("duyah_fx_saver_off") === "1";
+            const fxActive = fxConfigOn && !userSaverOff;
+
+            document.documentElement.style.setProperty("--font-heading", hFont);
+            document.documentElement.style.setProperty("--font-body", bFont);
+            document.documentElement.style.setProperty("--glass-blur", blurPx + "px");
+            document.documentElement.style.setProperty("--card-radius", radPx + "px");
+
+            document.body.classList.toggle("fx-off", !fxActive);
+            if (fxActive) buildParticlesIfNeeded();
+        }
+
         function applyGlassTransparentPreset() {
-            const cardOp = 26;
-            const inputOp = 34;
-            const ov = 28;
+            const cardOp = 26, inputOp = 34, ov = 28;
             document.getElementById("cfgCardOpacity").value = cardOp;
             document.getElementById("cardOpacityValLabel").textContent = cardOp + "%";
             document.getElementById("cfgInputOpacity").value = inputOp;
@@ -1788,9 +1944,24 @@
             taskConfig.cardOpacity = cardOp;
             taskConfig.inputOpacity = inputOp;
             taskConfig.bgOverlay = ov;
-            applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, cardOp, inputOp);
+            applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, cardOp, inputOp, taskConfig.borderColor);
             applyGlobalAppearance();
             showToast("Đã bật chế độ trong suốt ngắm nền!", "success");
+        }
+
+        function toggleBgPreviewInput() {
+            const modeEl = document.getElementById("cfgBgMode");
+            const wrapEl = document.getElementById("cfgBgUrlWrap");
+            const lblEl = document.getElementById("cfgBgUrlLabel");
+            if (!modeEl || !wrapEl) return;
+            const mode = modeEl.value;
+            wrapEl.style.display = mode === "default" ? "none" : "block";
+            if (lblEl) {
+                lblEl.textContent = mode === "video"
+                    ? "Dán Link Video Nền (.mp4 / .webm hoặc link YouTube)"
+                    : "Dán Link Ảnh Nền (i.ibb.co, imgur, drive...)";
+            }
+            previewBgUrlLive();
         }
 
         function previewBgUrlLive() {
@@ -1802,78 +1973,341 @@
             applyGlobalAppearance();
         }
 
-        function getTaskIconHtml(iconKey) {
-            const map = {
-                link4m: '<i class="fas fa-link" style="color:var(--sunset-gold);"></i>',
-                globe: '<i class="fas fa-globe" style="color:var(--cyber-cyan);"></i>',
-                tiktok: '<i class="fab fa-tiktok" style="color:#ff4d79;"></i>',
-                heart: '<i class="fas fa-heart" style="color:#ff3b6b;"></i>',
-                comment: '<i class="fas fa-comment-dots" style="color:var(--cyber-cyan);"></i>',
-                youtube: '<i class="fab fa-youtube" style="color:#ff2a2a;"></i>',
-                users: '<i class="fas fa-users" style="color:var(--neon-mint);"></i>',
-                discord: '<i class="fab fa-discord" style="color:#7289da;"></i>'
-            };
-            return map[iconKey] || '<i class="fas fa-link" style="color:var(--sunset-gold);"></i>';
+        function fallbackToRgbBgOnError() {
+            const mediaBox = document.getElementById("globalMediaBg");
+            const overlay = document.getElementById("globalMediaOverlay");
+            const aurora = document.getElementById("defaultAuroraBg");
+            const grid = document.getElementById("defaultGridBg");
+            mediaBox.style.display = "none";
+            mediaBox.innerHTML = "";
+            overlay.style.display = "none";
+            aurora.style.display = "block";
+            grid.style.display = "block";
         }
 
-        function getTaskTypeLabel(iconKey) {
-            const map = {
-                link4m: "🔗 Vượt Link (Link4M / Rút gọn)",
-                globe: "🌐 Truy Cập Web / Link Khác",
-                tiktok: "🎵 TikTok",
-                heart: "❤️ Thả Tim",
-                comment: "💬 Comment",
-                youtube: "▶️ YouTube",
-                users: "👥 Zalo / Nhóm",
-                discord: "💬 Discord"
-            };
-            return map[iconKey] || "🔗 Liên Kết";
+        function applyMaintenanceModeUI() {
+            const overlay = document.getElementById("siteMaintenanceOverlay");
+            const msgEl = document.getElementById("maintenanceCustomMessage");
+            if (!overlay) return;
+            if (msgEl) msgEl.textContent = taskConfig.maintenanceMessage || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!";
+            const shouldLock = !!taskConfig.maintenanceEnabled && !isAdminLogged;
+            overlay.style.display = shouldLock ? "flex" : "none";
         }
 
-        function normalizeImgUrl(raw) {
-            let s = String(raw || "").trim();
-            if (!s) return "";
-            const imgTag = s.match(/src=["']([^"']+)["']/i);
-            if (imgTag && imgTag[1]) s = imgTag[1].trim();
-            const bbTag = s.match(/\[img\](.*?)\[\/img\]/i);
-            if (bbTag && bbTag[1]) s = bbTag[1].trim();
-            if (/^data:image\//i.test(s)) return s;
-            if (!/^https?:\/\//i.test(s) && s.includes(".")) s = "https://" + s;
-            const gDrive = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/i);
-            if (gDrive && gDrive[1]) return `https://lh3.googleusercontent.com/d/${gDrive[1]}=s1200`;
-            const imgurPage = s.match(/^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]{5,10})$/i);
-            if (imgurPage && imgurPage[1]) return `https://i.imgur.com/${imgurPage[1]}.jpg`;
-            return s;
-        }
-
-        function updateAdminImgPreview(inputId, boxId) {
-            const rawVal = document.getElementById(inputId).value.trim();
-            const url = normalizeImgUrl(rawVal);
-            const box = document.getElementById(boxId);
-            if (!url) { box.innerHTML = "Xem trước ảnh bìa"; return; }
-            const isIbbPage = /^https?:\/\/(?:www\.)?ibb\.co\/[a-zA-Z0-9]+$/i.test(url);
-            if (isIbbPage) {
-                box.innerHTML = `<span style="color:#ffbe0b;">⚠️ Bạn đang dán link trang <b>ibb.co</b>. Hãy bấm vào ảnh trên ImgBB → Copy <b>Direct link</b> dạng <b>https://i.ibb.co/.../tenanh.jpg</b>!</span>`;
+        function syncBackgroundMusicPlayer() {
+            const host = document.getElementById("bgMusicMediaHost");
+            const mUrl = (taskConfig.musicUrl || "").trim();
+            const enabled = taskConfig.musicEnabled !== false && !!mUrl;
+            if (!host) return;
+            if (!enabled) {
+                host.innerHTML = "";
+                activeMusicUrlLoaded = "";
                 return;
             }
-            box.innerHTML = `<img src="${url}" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='<span style=color:#ff6b8b>⚠️ Không tải được ảnh từ link này!</span>'">`;
+            if (activeMusicUrlLoaded === mUrl) return;
+            activeMusicUrlLoaded = mUrl;
+            const vInfo = parseVideoLinkInfo(mUrl);
+            if (vInfo && vInfo.platform === "youtube") {
+                host.innerHTML = `<iframe id="bgMusicYtFrame" src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&loop=1&playlist=${vInfo.id}&controls=0&playsinline=1&enablejsapi=1" allow="autoplay; encrypted-media"></iframe>`;
+            } else {
+                host.innerHTML = `<audio id="bgMusicAudioEl" src="${mUrl}" autoplay loop preload="auto"></audio>`;
+                const aud = document.getElementById("bgMusicAudioEl");
+                if (aud) aud.play().catch(() => {});
+            }
         }
 
-        function renderSmartThumbHtml(thumbUrl, altText) {
-            const url = normalizeImgUrl(thumbUrl) || DEFAULT_THUMB;
-            return `
-                <img class="apk-thumb-bg-blur" src="${url}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_THUMB}'" alt="">
-                <img class="apk-thumb-main" src="${url}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_THUMB}'" alt="${altText}">
-            `;
+        function unlockAutoplayMusicOnFirstGesture() {
+            const aud = document.getElementById("bgMusicAudioEl");
+            if (aud && aud.paused) aud.play().catch(() => {});
+            const yt = document.getElementById("bgMusicYtFrame");
+            if (yt && yt.contentWindow) {
+                try { yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*"); } catch (e) {}
+            }
+        }
+        ["pointerdown", "touchstart", "keydown"].forEach(evt => {
+            window.addEventListener(evt, unlockAutoplayMusicOnFirstGesture, { once: true, passive: true });
+        });
+
+
+        function mapFontPresetToFamily(preset) {
+            if (preset === "tech") return "'JetBrains Mono', monospace";
+            if (preset === "rounded") return "'Nunito', 'Be Vietnam Pro', sans-serif";
+            if (preset === "decorative") return "'Caveat', 'Be Vietnam Pro', cursive";
+            return "'Be Vietnam Pro', sans-serif";
+        }
+
+        function buildParticlesIfNeeded() {
+            const layer = document.getElementById("ambientParticlesLayer");
+            if (!layer || layer.dataset.built === "1") return;
+            layer.dataset.built = "1";
+            let htmlOut = "";
+            for (let i = 0; i < 14; i++) {
+                const sz = 3 + (i % 4) * 2;
+                const leftPct = ((i * 7.3) % 98).toFixed(1);
+                const dur = (11 + (i % 6) * 3).toFixed(1);
+                const delay = -((i * 1.9) % 12).toFixed(1);
+                htmlOut += `<span class="fx-particle" style="width:${sz}px;height:${sz}px;left:${leftPct}%;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+            }
+            layer.innerHTML = htmlOut;
+        }
+
+        function applyFontBlurAndFx() {
+            const hFont = mapFontPresetToFamily(taskConfig.headingFont || "modern");
+            const mFont = mapFontPresetToFamily(taskConfig.marqueeFont || taskConfig.headingFont || "modern");
+            const bFont = mapFontPresetToFamily(taskConfig.bodyFont || "modern");
+            const blurPx = Math.max(0, Math.min(36, parseInt(taskConfig.glassBlur !== undefined ? taskConfig.glassBlur : 14) || 14));
+            const radPx = Math.max(8, Math.min(36, parseInt(taskConfig.cardRadius !== undefined ? taskConfig.cardRadius : 24) || 24));
+            const borderFxOn = taskConfig.borderFxEnabled !== false;
+            const particlesFxOn = taskConfig.particlesFxEnabled !== false;
+
+            document.documentElement.style.setProperty("--font-heading", hFont);
+            document.documentElement.style.setProperty("--font-marquee", mFont);
+            document.documentElement.style.setProperty("--font-body", bFont);
+            document.documentElement.style.setProperty("--glass-blur", blurPx + "px");
+            document.documentElement.style.setProperty("--card-radius", radPx + "px");
+
+            document.body.classList.toggle("no-border-fx", !borderFxOn);
+            document.body.classList.toggle("no-particles-fx", !particlesFxOn);
+            if (particlesFxOn) buildParticlesIfNeeded();
+        }
+
+        function previewFontBlurFxLive() {
+            taskConfig.headingFont = document.getElementById("cfgHeadingFontPreset").value;
+            taskConfig.marqueeFont = document.getElementById("cfgMarqueeFontPreset").value;
+            taskConfig.bodyFont = document.getElementById("cfgBodyFontPreset").value;
+            taskConfig.glassBlur = parseInt(document.getElementById("cfgGlassBlur").value) || 14;
+            taskConfig.cardRadius = parseInt(document.getElementById("cfgCardRadius").value) || 24;
+            taskConfig.borderFxEnabled = document.getElementById("cfgBorderFxEnabled").checked;
+            taskConfig.particlesFxEnabled = document.getElementById("cfgParticlesFxEnabled").checked;
+            applyFontBlurAndFx();
+        }
+
+        async function checkDeadLinkStatus(inputId, badgeId) {
+            const inp = document.getElementById(inputId);
+            const badge = document.getElementById(badgeId);
+            if (!inp || !badge) return;
+            let url = inp.value.trim();
+            if (!url) {
+                badge.innerHTML = `<span style="color:#ff9ab3;">⚠️ Chưa nhập đường link!</span>`;
+                return;
+            }
+            if (!url.startsWith("http") && !url.includes("loadstring(")) {
+                url = "https://" + url;
+                inp.value = url;
+            }
+            const rawMatch = url.match(/https?:\/\/[^\s"')]+/);
+            const targetUrl = rawMatch ? rawMatch[0] : "";
+            if (!targetUrl) {
+                badge.innerHTML = `<span style="color:var(--neon-mint);">✅ Đã nhận đoạn code Lua trực tiếp.</span>`;
+                return;
+            }
+            badge.innerHTML = `<span style="color:var(--cyber-cyan);">⏳ Đang kiểm tra link...</span>`;
+            try {
+                await fetch(targetUrl, { mode: "no-cors", cache: "no-store" });
+                badge.innerHTML = `<span style="color:var(--neon-mint);">✅ Link có thể truy cập (${targetUrl.slice(0, 48)}${targetUrl.length > 48 ? "..." : ""})</span>`;
+            } catch (e) {
+                badge.innerHTML = `<span style="color:#ff9ab3;">❌ Link lỗi hoặc bị chặn truy cập, hãy kiểm tra lại!</span>`;
+            }
+        }
+
+        function applyGlobalAppearance() {
+            applyBrandingAndFavicon();
+            applyMaintenanceModeUI();
+            syncBackgroundMusicPlayer();
+            applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
+            applyFontBlurAndFx();
+            applyFontBlurAndFx();
+            applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, taskConfig.cardOpacity, taskConfig.inputOpacity, taskConfig.borderColor);
+
+            const bar = document.getElementById("marqueeBarWrap");
+            const badge = document.getElementById("marqueeTagBadge");
+            const txt = document.getElementById("marqueeDisplay");
+            if (bar && badge && txt) {
+                bar.style.display = (taskConfig.marqueeEnabled === false) ? "none" : "flex";
+                badge.innerHTML = `<i class="fas fa-bullhorn"></i> ${taskConfig.marqueeBadge || "Thông Báo"}`;
+                txt.textContent = taskConfig.announcement || "";
+                const speed = Math.max(8, Math.min(60, parseInt(taskConfig.marqueeSpeed) || 24));
+                txt.style.animationDuration = speed + "s";
+                const colorMap = { white: "#ffffff", gold: "#ffd166", cyan: "#2cf5ff", mint: "#2ef2b8" };
+                txt.style.color = colorMap[taskConfig.marqueeStyle] || "#ffffff";
+            }
+
+            const mediaBox = document.getElementById("globalMediaBg");
+            const overlay = document.getElementById("globalMediaOverlay");
+            const aurora = document.getElementById("defaultAuroraBg");
+            const grid = document.getElementById("defaultGridBg");
+            const bgMode = taskConfig.bgMode || "default";
+            const bgUrl = (taskConfig.bgUrl || "").trim();
+            const op = Math.max(10, Math.min(90, parseInt(taskConfig.bgOverlay) || 36)) / 100;
+
+            if (bgMode === "default" || !bgUrl) {
+                fallbackToRgbBgOnError();
+                return;
+            }
+            aurora.style.display = "none"; grid.style.display = "none";
+            overlay.style.display = "block"; overlay.style.background = `rgba(6, 3, 17, ${op})`;
+            mediaBox.style.display = "block";
+
+            if (bgMode === "image") {
+                const imgSrc = normalizeImgUrl(bgUrl);
+                if (mediaBox.dataset.currentSrc !== "img:" + imgSrc) {
+                    mediaBox.dataset.currentSrc = "img:" + imgSrc;
+                    mediaBox.innerHTML = `<img src="${imgSrc}" referrerpolicy="no-referrer" onerror="fallbackToRgbBgOnError()" alt="Background">`;
+                }
+            } else if (bgMode === "video") {
+                const vInfo = parseVideoLinkInfo(bgUrl);
+                if (mediaBox.dataset.currentSrc !== "vid:" + bgUrl) {
+                    mediaBox.dataset.currentSrc = "vid:" + bgUrl;
+                    if (vInfo && vInfo.platform === "youtube") {
+                        mediaBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&mute=1&loop=1&playlist=${vInfo.id}&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+                    } else {
+                        mediaBox.innerHTML = `<video src="${bgUrl}" autoplay muted loop playsinline onerror="fallbackToRgbBgOnError()"></video>`;
+                    }
+                }
+            }
+        }
+
+        function updateLiquidNavPills(activeKey) {
+            const key = activeKey || "scripts";
+            const dNav = document.getElementById("desktopLiquidNav");
+            const dPill = document.getElementById("desktopLiquidPill");
+            if (dNav && dPill) {
+                const targetBtn = dNav.querySelector(`.nav-btn[data-tab="${key}"]`) || dNav.querySelector(".nav-btn.active");
+                if (targetBtn && targetBtn.offsetWidth > 0) {
+                    dPill.style.width = targetBtn.offsetWidth + "px";
+                    dPill.style.transform = `translateX(${targetBtn.offsetLeft - 5}px)`;
+                }
+            }
+            const mGrid = document.getElementById("mobileLiquidGrid");
+            const mPill = document.getElementById("mobileLiquidPill");
+            if (mGrid && mPill) {
+                const targetMobile = mGrid.querySelector(`.bnav-item[data-tab="${key}"]`) || mGrid.querySelector(".bnav-item.active");
+                if (targetMobile && targetMobile.offsetWidth > 0) {
+                    mPill.style.width = targetMobile.offsetWidth + "px";
+                    mPill.style.transform = `translateX(${targetMobile.offsetLeft}px)`;
+                }
+            }
+        }
+
+        function initLiquidTouchSlide(containerEl, pillEl, itemSelector, padOffset) {
+            if (!containerEl || !pillEl) return;
+            let dragging = false, startX = 0, currentCenterX = 0;
+            const getItems = () => Array.from(containerEl.querySelectorAll(itemSelector));
+            const snapToClientX = (clientX, commit) => {
+                const rect = containerEl.getBoundingClientRect();
+                const items = getItems();
+                if (!items.length) return;
+                let best = items[0], minDist = Infinity;
+                items.forEach(btn => {
+                    const bRect = btn.getBoundingClientRect();
+                    const d = Math.abs(clientX - (bRect.left + bRect.width / 2));
+                    if (d < minDist) { minDist = d; best = btn; }
+                });
+                const w = best.offsetWidth;
+                const maxLeft = Math.max(0, containerEl.clientWidth - w - padOffset * 2);
+                const clamped = Math.max(0, Math.min(maxLeft, clientX - rect.left - w / 2 - padOffset));
+                if (!commit) {
+                    pillEl.classList.add("is-dragging");
+                    pillEl.style.width = w + "px";
+                    pillEl.style.transform = `translateX(${clamped}px) scale(1.06, 0.94)`;
+                } else {
+                    pillEl.classList.remove("is-dragging");
+                    if (best.dataset.tab) switchPublicTab(best.dataset.tab);
+                }
+            };
+            containerEl.addEventListener("touchstart", e => {
+                if (!e.touches || !e.touches[0]) return;
+                dragging = true; startX = e.touches[0].clientX; currentCenterX = startX;
+            }, { passive: true });
+            containerEl.addEventListener("touchmove", e => {
+                if (!dragging || !e.touches || !e.touches[0]) return;
+                currentCenterX = e.touches[0].clientX;
+                if (Math.abs(currentCenterX - startX) > 6) snapToClientX(currentCenterX, false);
+            }, { passive: true });
+            containerEl.addEventListener("touchend", () => {
+                if (!dragging) return;
+                dragging = false;
+                if (Math.abs(currentCenterX - startX) > 6) snapToClientX(currentCenterX, true);
+                else pillEl.classList.remove("is-dragging");
+            });
+        }
+
+        function switchPublicTab(tab) {
+            document.body.classList.remove("view-wallpaper-mode");
+            const peekText = document.getElementById("wallpaperPeekText");
+            const peekIcon = document.getElementById("wallpaperPeekIcon");
+            if (peekText) peekText.textContent = "Ngắm Nền";
+            if (peekIcon) peekIcon.className = "fas fa-eye";
+            if (detailCountdownTimer) { clearInterval(detailCountdownTimer); detailCountdownTimer = null; }
+
+            const views = {
+                scripts: "viewScripts", detail: "viewItemDetail", getkey: "viewGetKey",
+                apkstore: "viewApkStore", checkkey: "viewCheckKey", admin: "viewAdmin"
+            };
+            const desktopBtns = { scripts: "tabBtnScripts", getkey: "tabBtnGetKey", apkstore: "tabBtnApkStore", checkkey: "tabBtnCheckKey" };
+            const mobileBtns = { scripts: "bnavScripts", getkey: "bnavGetKey", apkstore: "bnavApkStore", checkkey: "bnavCheckKey" };
+
+            Object.values(views).forEach(v => { const el = document.getElementById(v); if (el) el.style.display = "none"; });
+            if (views[tab]) document.getElementById(views[tab]).style.display = "block";
+
+            const highlightKey = (tab === "detail") ? previousPublicTab : tab;
+            Object.keys(desktopBtns).forEach(k => document.getElementById(desktopBtns[k]).classList.toggle("active", k === highlightKey));
+            Object.keys(mobileBtns).forEach(k => { const el = document.getElementById(mobileBtns[k]); if (el) el.classList.toggle("active", k === highlightKey); });
+            updateLiquidNavPills(highlightKey);
+
+            if (tab !== "detail") previousPublicTab = tab;
+            if (tab === "apkstore") renderPublicApkStore();
+            if (tab === "scripts") renderPublicScriptsStore();
+            if (tab === "checkkey") renderMySavedKeysHistory();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goBackFromDetailTab() { switchPublicTab(previousPublicTab || "scripts"); }
+
+        function handleAdminTabClick() {
+            if (isAdminLogged) switchPublicTab("admin");
+            else { document.getElementById("adminLoginModal").style.display = "flex"; document.getElementById("adminPassInput").focus(); }
+        }
+        function closeAdminModal() { document.getElementById("adminLoginModal").style.display = "none"; }
+        function submitAdminLogin() {
+            if (document.getElementById("adminPassInput").value.trim() !== ADMIN_PASSWORD) return showToast("Sai mật khẩu Admin!", "error");
+            isAdminLogged = true;
+            localStorage.setItem("duyah_admin_auth", "1");
+            document.getElementById("adminPassInput").value = "";
+            closeAdminModal();
+            const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị (Đã Đăng Nhập)";
+            applyMaintenanceModeUI();
+            switchPublicTab("admin");
+            listenAdminData();
+            showToast("Đăng nhập Admin thành công!", "success");
+        }
+        function adminLogout() {
+            isAdminLogged = false; localStorage.removeItem("duyah_admin_auth");
+            const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị";
+            applyMaintenanceModeUI();
+            switchPublicTab("scripts");
         }
 
         function showToast(msg, type = "info") {
             const el = document.getElementById("toastBox");
-            el.className = "toast" + (type ? " " + type : "");
-            document.getElementById("toastText").textContent = msg;
-            el.style.display = "flex";
-            clearTimeout(el._t);
-            el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+            const txt = document.getElementById("toastText");
+            if (el && txt) {
+                el.className = "toast" + (type ? " " + type : "");
+                txt.textContent = msg;
+                el.style.display = "flex";
+                el.style.opacity = "1";
+                el.style.zIndex = "2147483647";
+                clearTimeout(el._t);
+                el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+            }
+            const statusBox = document.getElementById("appearanceSaveStatusMsg");
+            if (statusBox) {
+                statusBox.style.display = "block";
+                statusBox.style.color = type === "error" ? "#ff9ab3" : "var(--neon-mint)";
+                statusBox.textContent = "✅ " + msg;
+                clearTimeout(statusBox._t);
+                statusBox._t = setTimeout(() => { statusBox.style.display = "none"; }, 5000);
+            }
         }
 
         function copyTextSafe(text, msg) {
@@ -1881,7 +2315,6 @@
                 navigator.clipboard.writeText(text).then(() => showToast(msg, "success")).catch(() => fallbackCopy(text, msg));
             } else fallbackCopy(text, msg);
         }
-
         function fallbackCopy(text, msg) {
             const ta = document.createElement("textarea");
             ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
@@ -1895,7 +2328,6 @@
             for (let i = 0; i < 5; i++) s += SHORT_KEY_CHARS[Math.floor(Math.random() * SHORT_KEY_CHARS.length)];
             return SHORT_KEY_PREFIX + s;
         }
-
         function getDurationLabel(d) {
             return ({ "2_hours": "2 Giờ", "1_day": "1 Ngày", "3_days": "3 Ngày", "7_days": "7 Ngày", "30_days": "1 Tháng", "lifetime": "Vĩnh Viễn" })[d] || d || "1 Ngày";
         }
@@ -1925,510 +2357,22 @@
             return { text: "CHƯA DÙNG", cls: "badge-unused" };
         }
 
-        function switchPublicTab(tab) {
-            document.body.classList.remove("view-wallpaper-mode");
-            const peekText = document.getElementById("wallpaperPeekText");
-            const peekIcon = document.getElementById("wallpaperPeekIcon");
-            if (peekText) peekText.textContent = "Ngắm Nền";
-            if (peekIcon) peekIcon.className = "fas fa-eye";
-
-            if (detailCountdownTimer) { clearInterval(detailCountdownTimer); detailCountdownTimer = null; }
-            const views = {
-                scripts: "viewScripts", detail: "viewItemDetail", getkey: "viewGetKey",
-                apkstore: "viewApkStore", checkkey: "viewCheckKey", admin: "viewAdmin"
-            };
-            const desktopBtns = { scripts: "tabBtnScripts", getkey: "tabBtnGetKey", apkstore: "tabBtnApkStore", checkkey: "tabBtnCheckKey" };
-            const mobileBtns = { scripts: "bnavScripts", getkey: "bnavGetKey", apkstore: "bnavApkStore", checkkey: "bnavCheckKey" };
-
-            Object.values(views).forEach(v => { const el = document.getElementById(v); if (el) el.style.display = "none"; });
-            if (views[tab]) document.getElementById(views[tab]).style.display = "block";
-
-            const highlightKey = (tab === "detail") ? previousPublicTab : tab;
-            Object.keys(desktopBtns).forEach(k => document.getElementById(desktopBtns[k]).classList.toggle("active", k === highlightKey));
-            Object.keys(mobileBtns).forEach(k => { const el = document.getElementById(mobileBtns[k]); if (el) el.classList.toggle("active", k === highlightKey); });
-            updateLiquidNavPills(highlightKey);
-
-            if (tab !== "detail") previousPublicTab = tab;
-            if (tab === "apkstore") renderPublicApkStore();
-            if (tab === "scripts") renderPublicScriptsStore();
-            if (tab === "checkkey") renderMySavedKeysHistory();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function updateLiquidNavPills(activeKey) {
-            const key = activeKey || "scripts";
-            const dNav = document.getElementById("desktopLiquidNav");
-            const dPill = document.getElementById("desktopLiquidPill");
-            if (dNav && dPill) {
-                const targetBtn = dNav.querySelector(`.nav-btn[data-tab="${key}"]`) || dNav.querySelector(".nav-btn.active");
-                if (targetBtn && targetBtn.offsetWidth > 0) {
-                    dPill.style.width = targetBtn.offsetWidth + "px";
-                    dPill.style.transform = `translateX(${targetBtn.offsetLeft - 5}px)`;
-                    dPill.classList.toggle("admin-glow", key === "admin");
-                }
-            }
-            const mGrid = document.getElementById("mobileLiquidGrid");
-            const mPill = document.getElementById("mobileLiquidPill");
-            if (mGrid && mPill) {
-                const targetMobile = mGrid.querySelector(`.bnav-item[data-tab="${key}"]`) || mGrid.querySelector(".bnav-item.active");
-                if (targetMobile && targetMobile.offsetWidth > 0) {
-                    mPill.style.width = targetMobile.offsetWidth + "px";
-                    mPill.style.transform = `translateX(${targetMobile.offsetLeft}px)`;
-                    mPill.classList.toggle("admin-glow", key === "admin");
-                }
-            }
-        }
-
-        function initLiquidTouchSlide(containerEl, pillEl, itemSelector, padOffset) {
-            if (!containerEl || !pillEl) return;
-            let dragging = false;
-            let startX = 0;
-            let currentCenterX = 0;
-
-            const getItems = () => Array.from(containerEl.querySelectorAll(itemSelector));
-
-            const snapToClientX = (clientX, commit) => {
-                const rect = containerEl.getBoundingClientRect();
-                const items = getItems();
-                if (!items.length) return;
-                let best = items[0];
-                let minDist = Infinity;
-                items.forEach(btn => {
-                    const bRect = btn.getBoundingClientRect();
-                    const center = bRect.left + bRect.width / 2;
-                    const d = Math.abs(clientX - center);
-                    if (d < minDist) { minDist = d; best = btn; }
-                });
-                const w = best.offsetWidth;
-                const rawLeft = clientX - rect.left - w / 2 - padOffset;
-                const maxLeft = Math.max(0, containerEl.clientWidth - w - padOffset * 2);
-                const clamped = Math.max(0, Math.min(maxLeft, rawLeft));
-
-                if (!commit) {
-                    pillEl.classList.add("is-dragging");
-                    pillEl.style.width = w + "px";
-                    pillEl.style.transform = `translateX(${clamped}px) scale(1.06, 0.94)`;
-                } else {
-                    pillEl.classList.remove("is-dragging");
-                    const tabName = best.dataset.tab;
-                    if (tabName === "admin") handleAdminTabClick();
-                    else if (tabName) switchPublicTab(tabName);
-                }
-            };
-
-            containerEl.addEventListener("touchstart", e => {
-                if (!e.touches || !e.touches[0]) return;
-                dragging = true;
-                startX = e.touches[0].clientX;
-                currentCenterX = startX;
-            }, { passive: true });
-
-            containerEl.addEventListener("touchmove", e => {
-                if (!dragging || !e.touches || !e.touches[0]) return;
-                currentCenterX = e.touches[0].clientX;
-                if (Math.abs(currentCenterX - startX) > 6) {
-                    snapToClientX(currentCenterX, false);
-                }
-            }, { passive: true });
-
-            containerEl.addEventListener("touchend", () => {
-                if (!dragging) return;
-                dragging = false;
-                if (Math.abs(currentCenterX - startX) > 6) {
-                    snapToClientX(currentCenterX, true);
-                } else {
-                    pillEl.classList.remove("is-dragging");
-                }
-            });
-        }
-
-        function goBackFromDetailTab() { switchPublicTab(previousPublicTab || "scripts"); }
-
-        function handleAdminTabClick() {
-            if (isAdminLogged) switchPublicTab("admin");
-            else { document.getElementById("adminLoginModal").style.display = "flex"; document.getElementById("adminPassInput").focus(); }
-        }
-        function closeAdminModal() { document.getElementById("adminLoginModal").style.display = "none"; }
-        function submitAdminLogin() {
-            if (document.getElementById("adminPassInput").value.trim() !== ADMIN_PASSWORD) return showToast("Sai mật khẩu Admin!", "error");
-            isAdminLogged = true;
-            localStorage.setItem("duyah_admin_auth", "1");
-            document.getElementById("adminPassInput").value = "";
-            closeAdminModal();
-            const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị (Đã Đăng Nhập)";
-            applyMaintenanceModeUI();
-            switchPublicTab("admin");
-            listenAdminData();
-            showToast("Đăng nhập Admin thành công!", "success");
-        }
-        function adminLogout() {
-            isAdminLogged = false; localStorage.removeItem("duyah_admin_auth");
-            const fLbl = document.getElementById("footerAdminLabel"); if (fLbl) fLbl.textContent = "Quản Trị";
-            applyMaintenanceModeUI();
-            switchPublicTab("scripts");
-        }
-
-        function fallbackToRgbBgOnError() {
-            const mediaBox = document.getElementById("globalMediaBg");
-            const overlay = document.getElementById("globalMediaOverlay");
-            const aurora = document.getElementById("defaultAuroraBg");
-            const grid = document.getElementById("defaultGridBg");
-            mediaBox.style.display = "none";
-            mediaBox.innerHTML = "";
-            overlay.style.display = "none";
-            aurora.style.display = "block";
-            grid.style.display = "block";
-        }
-
-        let activeMusicUrlLoaded = "";
-
-        function applyMaintenanceModeUI() {
-            const overlay = document.getElementById("siteMaintenanceOverlay");
-            const msgEl = document.getElementById("maintenanceCustomMessage");
-            if (!overlay) return;
-            if (msgEl) msgEl.textContent = taskConfig.maintenanceMessage || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!";
-            const shouldLock = !!taskConfig.maintenanceEnabled && !isAdminLogged;
-            overlay.style.display = shouldLock ? "flex" : "none";
-        }
-
-        function syncBackgroundMusicPlayer() {
-            const host = document.getElementById("bgMusicMediaHost");
-            const mUrl = (taskConfig.musicUrl || "").trim();
-            const enabled = taskConfig.musicEnabled !== false && !!mUrl;
-            if (!host) return;
-
-            if (!enabled) {
-                host.innerHTML = "";
-                activeMusicUrlLoaded = "";
-                return;
-            }
-
-            if (activeMusicUrlLoaded === mUrl) return;
-            activeMusicUrlLoaded = mUrl;
-
-            const vInfo = parseVideoLinkInfo(mUrl);
-            if (vInfo && vInfo.platform === "youtube") {
-                host.innerHTML = `<iframe id="bgMusicYtFrame" src="https://www.youtube.com/embed/${vInfo.id}?autoplay=1&loop=1&playlist=${vInfo.id}&controls=0&playsinline=1&enablejsapi=1" allow="autoplay; encrypted-media"></iframe>`;
-            } else {
-                host.innerHTML = `<audio id="bgMusicAudioEl" src="${mUrl}" autoplay loop preload="auto"></audio>`;
-                const aud = document.getElementById("bgMusicAudioEl");
-                if (aud) aud.play().catch(() => {});
-            }
-        }
-
-        function unlockAutoplayMusicOnFirstGesture() {
-            const aud = document.getElementById("bgMusicAudioEl");
-            if (aud && aud.paused) {
-                aud.play().catch(() => {});
-            }
-            const yt = document.getElementById("bgMusicYtFrame");
-            if (yt && yt.contentWindow) {
-                try {
-                    yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
-                } catch (e) {}
-            }
-        }
-        ["pointerdown", "touchstart", "keydown"].forEach(evt => {
-            window.addEventListener(evt, unlockAutoplayMusicOnFirstGesture, { once: true, passive: true });
-        });
-
-        function applyGlobalAppearance() {
-            applyBrandingAndFavicon();
-            applyMaintenanceModeUI();
-            syncBackgroundMusicPlayer();
-
-            const bar = document.getElementById("marqueeBarWrap");
-            const badge = document.getElementById("marqueeTagBadge");
-            const txt = document.getElementById("marqueeDisplay");
-
-            bar.style.display = (taskConfig.marqueeEnabled === false) ? "none" : "flex";
-            badge.innerHTML = `<i class="fas fa-bullhorn"></i> ${taskConfig.marqueeBadge || "Thông Báo"}`;
-            txt.textContent = taskConfig.announcement || "";
-            const speed = Math.max(8, Math.min(60, parseInt(taskConfig.marqueeSpeed) || 24));
-            txt.style.animationDuration = speed + "s";
-
-            const colorMap = { white: "#ffffff", gold: "#ffd166", cyan: "#2cf5ff", mint: "#2ef2b8" };
-            txt.style.color = colorMap[taskConfig.marqueeStyle] || "#ffffff";
-
-            applyTextColorTheme(taskConfig.textColor || "#ffffff", taskConfig.headingColor || "#ffffff", taskConfig.tabColor || "#ffffff", taskConfig.subTextColor || "#e2d9ff");
-
-            applyBoxThemeVariables(
-                taskConfig.cardColor || "#100b22",
-                taskConfig.inputColor || "#0b071c",
-                taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 34,
-                taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 42,
-                taskConfig.borderColor || "#f953c6"
-            );
-
-            const mediaBox = document.getElementById("globalMediaBg");
-            const overlay = document.getElementById("globalMediaOverlay");
-            const aurora = document.getElementById("defaultAuroraBg");
-            const grid = document.getElementById("defaultGridBg");
-            const bgMode = taskConfig.bgMode || "default";
-            const bgUrl = (taskConfig.bgUrl || "").trim();
-            const op = Math.max(10, Math.min(90, parseInt(taskConfig.bgOverlay) || 36)) / 100;
-
-            if (bgMode === "default" || !bgUrl) {
-                fallbackToRgbBgOnError();
-                return;
-            }
-
-            aurora.style.display = "none"; grid.style.display = "none";
-            overlay.style.display = "block"; overlay.style.background = `rgba(6, 3, 17, ${op})`;
-            mediaBox.style.display = "block";
-
-            if (bgMode === "image") {
-                const imgSrc = normalizeImgUrl(bgUrl);
-                if (mediaBox.dataset.currentSrc !== "img:" + imgSrc) {
-                    mediaBox.dataset.currentSrc = "img:" + imgSrc;
-                    mediaBox.innerHTML = `<img src="${imgSrc}" referrerpolicy="no-referrer" onerror="fallbackToRgbBgOnError()" alt="Background">`;
-                }
-            } else if (bgMode === "video") {
-                const vInfo = parseVideoLinkInfo(bgUrl);
-                if (mediaBox.dataset.currentSrc !== "vid:" + bgUrl) {
-                    mediaBox.dataset.currentSrc = "vid:" + bgUrl;
-                    if (vInfo && vInfo.platform === "youtube") {
-                        const isFileProtocol = window.location.protocol === "file:";
-                        if (isFileProtocol) {
-                            fallbackToRgbBgOnError();
-                            return;
-                        }
-                        const originParam = encodeURIComponent(window.location.origin || "https://localhost");
-                        mediaBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vInfo.id}?autoplay=1&mute=1&loop=1&playlist=${vInfo.id}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&origin=${originParam}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-                    } else {
-                        mediaBox.innerHTML = `<video src="${bgUrl}" autoplay muted loop playsinline onerror="fallbackToRgbBgOnError()"></video>`;
-                    }
-                }
-            }
-        }
-
-        function toggleBgPreviewInput() {
-            const mode = document.getElementById("cfgBgMode").value;
-            document.getElementById("cfgBgUrlWrap").style.display = mode === "default" ? "none" : "block";
-            document.getElementById("cfgBgUrlLabel").textContent = mode === "video"
-                ? "Dán Link Video Nền (.mp4 / .webm hoặc link YouTube)"
-                : "Dán Link Ảnh Nền (i.ibb.co, imgur, drive...)";
-        }
-
-        function saveAppearanceToFirebase() {
-            if (!isAdminLogged) return;
-            const siteName = (document.getElementById("cfgSiteNameInput").value || "DuyAh VNX").trim();
-            const siteSub = (document.getElementById("cfgSiteSubInput").value || "Script Hub • Auto Key • APK Store").trim();
-            const siteAvatarUrl = (document.getElementById("cfgSiteAvatarUrlInput").value || DEFAULT_THUMB).trim();
-            const siteFaviconUrl = document.getElementById("cfgSiteFaviconUrlInput").value.trim();
-            const showVerifiedTick = document.getElementById("cfgShowVerifiedTick").checked;
-            const marqueeEnabled = document.getElementById("cfgMarqueeEnabled").checked;
-            const announcement = document.getElementById("cfgAnnouncementText").value.trim();
-            const marqueeBadge = document.getElementById("cfgMarqueeBadge").value.trim() || "Thông Báo";
-            const marqueeSpeed = parseInt(document.getElementById("cfgMarqueeSpeed").value) || 24;
-            const marqueeStyle = document.getElementById("cfgMarqueeStyle").value;
-            const textColor = (document.getElementById("cfgTextColorHex").value || "#ffffff").trim();
-            const headingColor = (document.getElementById("cfgHeadingColorHex").value || "#ffffff").trim();
-            const tabColor = (document.getElementById("cfgTabColorHex").value || "#ffffff").trim();
-            const subTextColor = (document.getElementById("cfgSubTextColorHex").value || "#e2d9ff").trim();
-            const bgMode = document.getElementById("cfgBgMode").value;
-            const bgUrl = document.getElementById("cfgBgUrl").value.trim();
-            const bgOverlay = parseInt(document.getElementById("cfgBgOverlay").value) || 36;
-            const cardColor = (document.getElementById("cfgCardColorHex").value || "#100b22").trim();
-            const inputColor = (document.getElementById("cfgInputColorHex").value || "#0b071c").trim();
-            const borderColor = (document.getElementById("cfgBorderColorHex").value || "#f953c6").trim();
-            const cardOpacity = parseInt(document.getElementById("cfgCardOpacity").value) || 34;
-            const inputOpacity = parseInt(document.getElementById("cfgInputOpacity").value) || 42;
-            const musicEnabled = document.getElementById("cfgMusicEnabled").checked;
-            const musicUrl = document.getElementById("cfgMusicUrlInput").value.trim();
-            const musicTitle = document.getElementById("cfgMusicTitleInput").value.trim() || "Nhạc Web";
-            const maintenanceEnabled = document.getElementById("cfgMaintenanceEnabled").checked;
-            const maintenanceMessage = document.getElementById("cfgMaintenanceMsgInput").value.trim() || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!";
-
-            taskConfig = Object.assign(taskConfig, {
-                siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
-                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor, headingColor, tabColor, subTextColor,
-                cardColor, inputColor, borderColor,
-                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity,
-                musicEnabled, musicUrl, musicTitle, maintenanceEnabled, maintenanceMessage
-            });
-            applyGlobalAppearance();
-
-            db.ref("settings/getkey").update({
-                siteName, siteSub, siteAvatarUrl, siteFaviconUrl, showVerifiedTick,
-                marqueeEnabled, announcement, marqueeBadge, marqueeSpeed, marqueeStyle, textColor, headingColor, tabColor, subTextColor,
-                cardColor, inputColor, borderColor,
-                bgMode, bgUrl, bgOverlay, cardOpacity, inputOpacity,
-                musicEnabled, musicUrl, musicTitle, maintenanceEnabled, maintenanceMessage
-            }).then(() => {
-                showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success");
-            });
-        }
-
-        function saveMenuStyleToFirebase() {
-            if (!isAdminLogged) return;
-            const menuBrandName = document.getElementById("cfgMenuBrandName").value.trim() || "DuyAh VNX";
-            const menuHubUrl = document.getElementById("cfgMenuHubUrl").value.trim() || DEFAULT_HUB_URL;
-            const menuBgUrl = document.getElementById("cfgMenuBgUrl").value.trim();
-            const menuBgColor = (document.getElementById("cfgMenuBgColorHex").value || "#0e1222").trim();
-            const menuAccentColor = (document.getElementById("cfgMenuAccentColorHex").value || "#38bdf8").trim();
-            const menuVideoShade = parseInt(document.getElementById("cfgMenuVideoShade").value) || 44;
-            const menuBlendTrans = parseInt(document.getElementById("cfgMenuBlendTrans").value) || 24;
-            const menuEnableBlend = document.getElementById("cfgMenuEnableBlend").checked;
-
-            taskConfig = Object.assign(taskConfig, {
-                menuBrandName, menuHubUrl, menuBgUrl, menuBgColor, menuAccentColor, menuVideoShade, menuBlendTrans, menuEnableBlend
-            });
-
-            Promise.all([
-                db.ref("settings/getkey").update({
-                    menuBrandName, menuHubUrl, menuBgUrl, menuBgColor, menuAccentColor, menuVideoShade, menuBlendTrans, menuEnableBlend
-                }),
-                db.ref("settings/hub_url").set(menuHubUrl)
-            ]).then(() => {
-                showToast("Đã lưu cấu hình Giao Diện Menu Script lên Firebase!", "success");
-            });
-        }
-
-        function seedDefaultScriptsToFirebase() {
-            if (!isAdminLogged) return;
-            Promise.all(DEFAULT_SCRIPTS_SEED.map(item => db.ref("scripts").push(Object.assign({ created_at: new Date().toISOString() }, item))))
-                .then(() => showToast("Đã nạp 2 mẫu Script vào danh sách!", "success"));
-        }
-
-        function toggleScriptLinkModeUI() {
-            const mode = document.getElementById("scriptLinkTypeInput").value;
-            const lbl = document.getElementById("scriptMainLinkLabel");
-            const inp = document.getElementById("scriptRawUrlInput");
-            if (mode === "direct_url") {
-                lbl.textContent = "Dán Link Vượt Link / Link4M / Yeumoney / Layma / Pastebin *";
-                inp.placeholder = "https://link4m.com/... hoặc https://yeumoney.com/...";
-            } else if (mode === "raw_code") {
-                lbl.textContent = "Dán Đoạn Code Lua Đầy Đủ *";
-                inp.placeholder = 'loadstring(game:HttpGet("..."))()';
-            } else {
-                lbl.textContent = "Dán Link Raw Script (GitHub / Pastebin Raw) *";
-                inp.placeholder = "https://raw.githubusercontent.com/...";
-            }
-        }
-
-        function saveScriptItemToFirebase() {
-            if (!isAdminLogged) return;
-            const editId = document.getElementById("editScriptFirebaseId").value.trim();
-            const title = document.getElementById("scriptTitleInput").value.trim();
-            const category = document.getElementById("scriptCategoryInput").value;
-            const version = document.getElementById("scriptVersionInput").value.trim() || "v1.0";
-            const status = document.getElementById("scriptStatusInput").value;
-            const thumbnail = normalizeImgUrl(document.getElementById("scriptThumbInput").value);
-            const linkType = document.getElementById("scriptLinkTypeInput").value;
-            let rawUrl = document.getElementById("scriptRawUrlInput").value.trim();
-            const videoUrl = document.getElementById("scriptVideoUrlInput").value.trim();
-            const desc = document.getElementById("scriptDescInput").value.trim();
-
-            if (!title || !rawUrl) return showToast("Nhập Tên Script và Link/Code!", "error");
-            if ((linkType === "loadstring" || linkType === "direct_url") && !/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
-
-            const existing = editId ? allScripts.find(s => s.id === editId) : null;
-            const payload = {
-                title, category, version, status, thumbnail, link_type: linkType, raw_url: rawUrl,
-                video_url: videoUrl, desc, copies: existing ? (existing.copies || 0) : 0,
-                created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString()
-            };
-
-            (editId ? db.ref("scripts/" + editId).update(payload) : db.ref("scripts").push(payload)).then(() => {
-                resetScriptAdminForm();
-                showToast(editId ? "Đã cập nhật Script!" : "Đã đăng Script mới!", "success");
-            });
-        }
-
-        function toggleQuickScriptMaint(id) {
-            if (!isAdminLogged) return;
-            const sc = allScripts.find(s => s.id === id);
-            if (!sc) return;
-            const nextStatus = sc.status === "maint" ? "active" : "maint";
-            db.ref("scripts/" + id).update({ status: nextStatus }).then(() => {
-                showToast(nextStatus === "maint" ? "Đã DỪNG HOẠT ĐỘNG Script này!" : "Đã MỞ LẠI hoạt động Script!", nextStatus === "maint" ? "error" : "success");
-            });
-        }
-
-        function editScriptItem(id) {
-            const sc = allScripts.find(s => s.id === id);
-            if (!sc) return;
-            document.getElementById("editScriptFirebaseId").value = sc.id;
-            document.getElementById("scriptTitleInput").value = sc.title || "";
-            document.getElementById("scriptCategoryInput").value = sc.category || "Blox Fruits";
-            document.getElementById("scriptVersionInput").value = sc.version || "";
-            document.getElementById("scriptStatusInput").value = sc.status || "active";
-            document.getElementById("scriptThumbInput").value = sc.thumbnail || "";
-            updateAdminImgPreview("scriptThumbInput", "scriptThumbPreviewBox");
-            document.getElementById("scriptLinkTypeInput").value = sc.link_type || "loadstring";
-            toggleScriptLinkModeUI();
-            document.getElementById("scriptRawUrlInput").value = sc.raw_url || "";
-            document.getElementById("scriptVideoUrlInput").value = sc.video_url || "";
-            document.getElementById("scriptDescInput").value = sc.desc || "";
-            document.getElementById("scriptFormHeading").textContent = "✏️ Đang Sửa: " + sc.title;
-            document.getElementById("scriptSaveBtnText").textContent = "LƯU THAY ĐỔI SCRIPT";
-            document.getElementById("cancelEditScriptBtn").style.display = "inline-flex";
-            document.getElementById("scriptTitleInput").scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-
-        function resetScriptAdminForm() {
-            document.getElementById("editScriptFirebaseId").value = "";
-            ["scriptTitleInput", "scriptVersionInput", "scriptThumbInput", "scriptRawUrlInput", "scriptVideoUrlInput", "scriptDescInput"].forEach(id => document.getElementById(id).value = "");
-            document.getElementById("scriptThumbPreviewBox").innerHTML = "Xem trước ảnh bìa Script";
-            document.getElementById("scriptLinkTypeInput").value = "loadstring";
-            toggleScriptLinkModeUI();
-            document.getElementById("scriptFormHeading").textContent = "➕ Đăng Script Mới Lên Shop";
-            document.getElementById("scriptSaveBtnText").textContent = "ĐĂNG SCRIPT LÊN SHOP";
-            document.getElementById("cancelEditScriptBtn").style.display = "none";
-        }
-
-        function deleteScriptItem(id) {
-            if (!confirm("Xóa Script này khỏi shop?")) return;
-            db.ref("scripts/" + id).remove().then(() => {
-                showToast("Đã xóa Script!", "info");
-            });
-        }
-
-        function renderAdminScriptsList() {
-            const box = document.getElementById("adminScriptsListContainer");
-            if (!box) return;
-            if (!allScripts.length) {
-                box.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:24px;">Danh sách trống. Bấm <b>Nạp 2 Mẫu Mặc Định</b> hoặc điền form bên trái để đăng Script mới!</div>`;
-                return;
-            }
-            box.innerHTML = allScripts.map(sc => {
-                const thumb = normalizeImgUrl(sc.thumbnail) || DEFAULT_THUMB;
-                const isMaint = sc.status === "maint";
-                const isLink = sc.link_type === "direct_url";
-                return `
-                    <div class="device-row" style="align-items:center; ${isMaint ? 'border-color:rgba(255,59,107,0.5);' : ''}">
-                        <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:200px;">
-                            <img src="${thumb}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_THUMB}'" style="width:58px; height:38px; object-fit:cover; border-radius:8px; flex-shrink:0;">
-                            <div style="min-width:0;">
-                                <div style="font-weight:800; font-size:0.88rem; color:var(--text-main);">
-                                    ${sc.title} <span class="mono" style="color:var(--cyber-cyan); font-size:0.72rem;">(${sc.version || 'v1.0'})</span>
-                                    ${isMaint ? '<span class="badge badge-banned" style="margin-left:4px;">ĐÃ DỪNG</span>' : ''}
-                                </div>
-                                <div style="font-size:0.72rem; color:var(--text-sub);">🎮 ${sc.category} • ${isLink ? '🔗 Link4M / Mở Link' : '⚡ Copy Code Trực Tiếp'}</div>
-                            </div>
-                        </div>
-                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button class="btn ${isMaint ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleQuickScriptMaint('${sc.id}')">
-                                <i class="fas ${isMaint ? 'fa-play' : 'fa-pause'}"></i> ${isMaint ? 'Mở Lại' : 'Dừng HĐ'}
-                            </button>
-                            <button class="btn btn-cyan btn-sm" onclick="editScriptItem('${sc.id}')"><i class="fas fa-edit"></i> Sửa</button>
-                            <button class="btn btn-danger btn-sm" onclick="deleteScriptItem('${sc.id}')"><i class="fas fa-trash"></i></button>
-                        </div>
-                    </div>`;
-            }).join("");
-        }
-
         function setPublicScriptCategory(cat) {
             currentScriptCatFilter = cat;
             document.querySelectorAll("#publicScriptCatBar .cat-chip").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
             renderPublicScriptsStore();
         }
 
+        function renderSmartThumbHtml(thumbUrl, altText) {
+            const url = normalizeImgUrl(thumbUrl) || DEFAULT_THUMB;
+            return `<img class="apk-thumb-bg-blur" src="${url}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_THUMB}'" alt=""><img class="apk-thumb-main" src="${url}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_THUMB}'" alt="${altText}">`;
+        }
+
         function renderPublicScriptsStore() {
             const grid = document.getElementById("publicScriptsGrid");
-            const kw = (document.getElementById("publicScriptSearch").value || "").trim().toLowerCase();
-            const sortMode = document.getElementById("publicScriptSort").value;
+            if (!grid) return;
+            const kw = ((document.getElementById("publicScriptSearch") || {}).value || "").trim().toLowerCase();
+            const sortMode = (document.getElementById("publicScriptSort") || {}).value || "newest";
             const list = allScripts.length > 0 ? allScripts.slice() : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x));
 
             document.getElementById("navScriptCount").textContent = list.length;
@@ -2443,7 +2387,6 @@
                 const matchActive = sortMode !== "active_only" || sc.status !== "maint";
                 return matchCat && matchKw && matchActive;
             });
-
             if (sortMode === "popular") filtered.sort((a, b) => (parseInt(b.copies) || 0) - (parseInt(a.copies) || 0));
 
             if (!filtered.length) {
@@ -2457,7 +2400,6 @@
                 const isLink = sc.link_type === "direct_url";
                 const stBadge = isMaint ? `<span class="apk-pill pill-maint">🔴 Dừng Hoạt Động</span>`
                     : (sc.status === "new" ? `<span class="apk-pill pill-bypass">✨ Mới Update</span>` : `<span class="apk-pill pill-direct">🟢 Hoạt Động</span>`);
-
                 return `
                     <div class="apk-card ${isMaint ? 'is-maint' : ''}">
                         <div>
@@ -2469,10 +2411,7 @@
                                     ${(!isMaint && isLink) ? `<span class="apk-pill pill-bypass"><i class="fas fa-link"></i> Vượt Link</span>` : ''}
                                     ${videoInfo ? `<span class="apk-pill pill-video"><i class="fas fa-play-circle"></i> Video</span>` : ''}
                                 </div>
-                                <div class="apk-meta-bottom">
-                                    <span>${sc.version || 'v1.0'}</span>
-                                    <span>${sc.copies || 0} lượt lấy</span>
-                                </div>
+                                <div class="apk-meta-bottom"><span>${sc.version || 'v1.0'}</span><span>${sc.copies || 0} lượt lấy</span></div>
                             </div>
                             <div class="apk-body">
                                 <div>
@@ -2484,9 +2423,7 @@
                                     <button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>
                                     ${isMaint
                                         ? `<button class="btn btn-danger btn-sm" disabled><i class="fas fa-ban"></i> ĐÃ DỪNG HĐ</button>`
-                                        : `<button class="btn ${isLink ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('script', '${sc.id}')">
-                                            <i class="fas ${isLink ? 'fa-external-link-alt' : 'fa-terminal'}"></i> ${isLink ? 'VƯỢT LINK' : 'LẤY SCRIPT'}
-                                           </button>`
+                                        : `<button class="btn ${isLink ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas ${isLink ? 'fa-external-link-alt' : 'fa-terminal'}"></i> ${isLink ? 'VƯỢT LINK' : 'LẤY SCRIPT'}</button>`
                                     }
                                 </div>
                             </div>
@@ -2498,14 +2435,13 @@
         function buildScriptWithKey(baseCode, rawKey) {
             const k = String(rawKey || "").trim().toUpperCase();
             if (!k) return baseCode;
-            return `getgenv().Key = "${k}"\n${baseCode}`;
+            return `repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = "${k}"\ngetgenv().AutoLaunchWithKey = true\ngetgenv().AutoLoadKey = true\n${baseCode}`;
         }
 
         function copyScriptWithInjectedKey(id, encBaseCode) {
             const inp = document.getElementById("detailInjectKeyInput");
             const kVal = inp ? inp.value.trim().toUpperCase() : "";
-            const baseCode = decodeURIComponent(encBaseCode);
-            const combined = buildScriptWithKey(baseCode, kVal);
+            const combined = buildScriptWithKey(decodeURIComponent(encBaseCode), kVal);
             const sc = allScripts.find(s => s.id === id);
             if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
             copyTextSafe(combined, kVal ? `Đã copy Script kèm Key ${kVal}!` : "Đã copy Code Script!");
@@ -2517,102 +2453,64 @@
             showToast("Đã gửi báo lỗi tới Admin!", "success");
         }
 
+        function renderDetailVideo(videoInfo) {
+            const videoArea = document.getElementById("detailVideoArea");
+            if (!videoInfo) { videoArea.innerHTML = ""; return; }
+            if (videoInfo.platform === "youtube") {
+                videoArea.innerHTML = `<div class="video-embed-box"><iframe src="https://www.youtube.com/embed/${videoInfo.id}?rel=0&modestbranding=1&playsinline=1" title="Video hướng dẫn" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+            } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoInfo.url)) {
+                videoArea.innerHTML = `<div class="video-embed-box"><video src="${videoInfo.url}" controls playsinline preload="metadata"></video></div>`;
+            } else {
+                videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fas fa-video" style="color:var(--cyber-cyan);"></i> Video Review / Hướng Dẫn Cài Đặt</div><a href="${videoInfo.url}" target="_blank" class="btn btn-cyan btn-sm"><i class="fas fa-play"></i> Xem Video</a></div>`;
+            }
+        }
+
         function openItemDetailTab(type, id) {
             if (detailCountdownTimer) { clearInterval(detailCountdownTimer); detailCountdownTimer = null; }
-
             if (type === "script") {
                 const list = allScripts.length > 0 ? allScripts : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x));
                 const sc = list.find(s => s.id === id);
                 if (!sc) return;
-
-                const isMaint = sc.status === "maint";
-                const linkType = sc.link_type || "loadstring";
+                const isMaint = sc.status === "maint", linkType = sc.link_type || "loadstring";
                 const rawVal = (sc.raw_url || DEFAULT_HUB_URL).trim();
                 const finalCode = linkType === "loadstring" ? `loadstring(game:HttpGet("${rawVal}", true))()` : rawVal;
-                const videoInfo = parseVideoLinkInfo(sc.video_url);
                 let savedPresetKey = "";
-                try {
-                    const savedArr = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
-                    if (savedArr[0] && savedArr[0].license_key) savedPresetKey = savedArr[0].license_key;
-                } catch (e) {}
+                try { const arr = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); if (arr[0] && arr[0].license_key) savedPresetKey = arr[0].license_key; } catch (e) {}
 
                 document.getElementById("detailBackBtn").innerHTML = `<i class="fas fa-arrow-left"></i> Quay Lại Kho Script`;
-                document.getElementById("detailTopBadges").innerHTML = `
-                    <span class="apk-pill ${isMaint ? 'pill-maint' : (linkType === 'direct_url' ? 'pill-bypass' : 'pill-direct')}">
-                        ${isMaint ? '🔴 Đã Dừng Hoạt Động' : (linkType === 'direct_url' ? '🔗 Vượt Link / Link4M' : '⚡ Lấy Trực Tiếp')}
-                    </span>
-                    <span class="badge badge-unused">${sc.category || 'Script'}</span>
-                `;
+                document.getElementById("detailTopBadges").innerHTML = `<span class="apk-pill ${isMaint ? 'pill-maint' : (linkType === 'direct_url' ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Đã Dừng Hoạt Động' : (linkType === 'direct_url' ? '🔗 Vượt Link / Link4M' : '⚡ Lấy Trực Tiếp')}</span><span class="badge badge-unused">${sc.category || 'Script'}</span>`;
                 document.getElementById("detailBannerBox").innerHTML = renderSmartThumbHtml(sc.thumbnail, sc.title);
                 document.getElementById("detailCategoryTag").textContent = "SCRIPT HUB • " + (sc.category || "BLOX FRUITS");
                 document.getElementById("detailTitle").textContent = sc.title;
                 document.getElementById("detailMetaLine").textContent = `Phiên bản: ${sc.version || 'v1.0'} • Lượt sử dụng: ${sc.copies || 0} • Hỗ trợ: Android / iOS / PC`;
                 document.getElementById("detailDescText").textContent = sc.desc || "Bấm nút bên dưới để nhận Script.";
-
-                renderDetailVideo(videoInfo);
+                renderDetailVideo(parseVideoLinkInfo(sc.video_url));
 
                 const actionZone = document.getElementById("detailActionZone");
                 if (isMaint) {
-                    actionZone.innerHTML = `
-                        <div class="maint-lock-banner">
-                            <div style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"><i class="fas fa-lock"></i> SCRIPT ĐANG TẠM DỪNG HOẠT ĐỘNG</div>
-                            Admin đã khóa tính năng lấy mã/link của Script này để bảo trì hoặc cập nhật bản mới. Vui lòng chọn Script khác!
-                        </div>
-                        <button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Cho Admin</button>`;
+                    actionZone.innerHTML = `<div class="maint-lock-banner"><div style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"><i class="fas fa-lock"></i> SCRIPT ĐANG TẠM DỪNG HOẠT ĐỘNG</div>Admin đã khóa tính năng lấy mã/link của Script này.</div><button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Cho Admin</button>`;
                 } else if (linkType === "direct_url") {
-                    actionZone.innerHTML = `
-                        <div class="script-quick-box"><span class="script-code-text">${rawVal}</span></div>
-                        <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
-                            <button class="btn btn-gold" onclick="openExternalScriptUrl('${sc.id}', '${encodeURIComponent(rawVal)}')"><i class="fas fa-external-link-alt"></i> MỞ LINK / VƯỢT LINK NGAY</button>
-                            <button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\\'")}', 'Đã copy link!')">Copy Link</button>
-                        </div>
-                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Lỗi / Cần Cập Nhật</button>`;
+                    actionZone.innerHTML = `<div class="script-quick-box"><span class="script-code-text">${rawVal}</span></div><div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;"><button class="btn btn-gold" onclick="openExternalScriptUrl('${sc.id}', '${encodeURIComponent(rawVal)}')"><i class="fas fa-external-link-alt"></i> MỞ LINK / VƯỢT LINK NGAY</button><button class="btn btn-ghost" onclick="copyTextSafe('${rawVal.replace(/'/g, "\\'")}', 'Đã copy link!')">Copy Link</button></div><button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Lỗi</button>`;
                 } else {
-                    actionZone.innerHTML = `
-                        <div style="margin-bottom:8px;">
-                            <label class="cfg-label">🔑 Ghép Sẵn Key Vào Code (Tùy Chọn)</label>
-                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX (để trống nếu không cần)">
-                        </div>
-                        <div class="script-quick-box"><span class="script-code-text">${finalCode}</span></div>
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-                            <button class="btn btn-mint" onclick="copyScriptWithInjectedKey('${sc.id}', '${encodeURIComponent(finalCode)}')"><i class="fas fa-copy"></i> COPY CODE</button>
-                            <button class="btn btn-gold" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> LẤY KEY FREE</button>
-                        </div>
-                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script Cho Admin</button>`;
+                    actionZone.innerHTML = `<div style="margin-bottom:8px;"><label class="cfg-label">🔑 Ghép Sẵn Key Vào Code (Tùy Chọn)</label><input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX"></div><div class="script-quick-box"><span class="script-code-text">${finalCode}</span></div><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;"><button class="btn btn-mint" onclick="copyScriptWithInjectedKey('${sc.id}', '${encodeURIComponent(finalCode)}')"><i class="fas fa-copy"></i> COPY CODE</button><button class="btn btn-gold" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> LẤY KEY FREE</button></div><button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script</button>`;
                 }
             } else if (type === "apk") {
                 const apk = allApks.find(a => a.id === id);
                 if (!apk) return;
-
-                const isMaint = apk.status === "maint";
-                const isBypass = !!apk.require_bypass;
-                const videoInfo = parseVideoLinkInfo(apk.video_url);
-
+                const isMaint = apk.status === "maint", isBypass = !!apk.require_bypass;
                 document.getElementById("detailBackBtn").innerHTML = `<i class="fas fa-arrow-left"></i> Quay Lại Kho APK`;
-                document.getElementById("detailTopBadges").innerHTML = `
-                    <span class="apk-pill ${isMaint ? 'pill-maint' : (isBypass ? 'pill-bypass' : 'pill-direct')}">
-                        ${isMaint ? '🔴 Tạm Dừng Tải' : (isBypass ? '🔗 Vượt Link4M' : '⚡ Tải Trực Tiếp')}
-                    </span>
-                    <span class="badge badge-unused">${apk.category || 'APK'}</span>
-                `;
+                document.getElementById("detailTopBadges").innerHTML = `<span class="apk-pill ${isMaint ? 'pill-maint' : (isBypass ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Tạm Dừng Tải' : (isBypass ? '🔗 Vượt Link4M' : '⚡ Tải Trực Tiếp')}</span><span class="badge badge-unused">${apk.category || 'APK'}</span>`;
                 document.getElementById("detailBannerBox").innerHTML = renderSmartThumbHtml(apk.thumbnail, apk.title);
                 document.getElementById("detailCategoryTag").textContent = "KHO FILE APK • " + (apk.category || "ANDROID");
                 document.getElementById("detailTitle").textContent = apk.title;
                 document.getElementById("detailMetaLine").textContent = `Phiên bản: ${apk.version || 'v1.0'} • Dung lượng: ${apk.size || 'N/A'} • Lượt tải: ${apk.downloads || 0}`;
                 document.getElementById("detailDescText").textContent = apk.desc || "Bản cài đặt chính thức từ DuyAh VNX.";
-
-                renderDetailVideo(videoInfo);
-
+                renderDetailVideo(parseVideoLinkInfo(apk.video_url));
                 const actionZone = document.getElementById("detailActionZone");
                 if (isMaint) {
-                    actionZone.innerHTML = `<div class="maint-lock-banner"><b><i class="fas fa-lock"></i> FILE APK ĐANG TẠM DỪNG TẢI</b><br>Admin đang cập nhật bản cài đặt mới cho tệp này.</div>`;
+                    actionZone.innerHTML = `<div class="maint-lock-banner"><b><i class="fas fa-lock"></i> FILE APK ĐANG TẠM DỪNG TẢI</b></div>`;
                 } else if (!isBypass) {
-                    actionZone.innerHTML = `
-                        <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
-                            <button class="btn btn-mint" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(apk.direct_url)}')"><i class="fas fa-download"></i> TẢI FILE APK NGAY</button>
-                            <button class="btn btn-ghost" onclick="copyTextSafe('${apk.direct_url}', 'Đã copy link tải!')">Copy Link</button>
-                        </div>
-                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('apk', '${apk.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Tải Lỗi</button>`;
+                    actionZone.innerHTML = `<div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;"><button class="btn btn-mint" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(apk.direct_url)}')"><i class="fas fa-download"></i> TẢI FILE APK NGAY</button><button class="btn btn-ghost" onclick="copyTextSafe('${apk.direct_url}', 'Đã copy link tải!')">Copy Link</button></div>`;
                 } else if (apk.bypass_mode === "countdown") {
                     const waitSec = parseInt(apk.bypass_seconds) || 20;
                     actionZone.innerHTML = `<div style="text-align:center;"><div class="timer-ring" id="detailCountdownRing" style="width:64px; height:64px; font-size:1.25rem;">${waitSec}</div><div id="detailUnlockedBox"></div></div>`;
@@ -2623,58 +2521,21 @@
                         if (r) r.textContent = Math.max(0, left);
                         if (left <= 0) {
                             clearInterval(detailCountdownTimer); detailCountdownTimer = null;
-                            document.getElementById("detailUnlockedBox").innerHTML = `<button class="btn btn-mint" style="width:100%;" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(apk.direct_url)}')">ĐÃ MỞ KHÓA • TẢI APK NGAY</button>`;
+                            document.getElementById("detailUnlockedBox").innerHTML = `<button class="btn btn-mint" style="width:100%;" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(apk.direct_url)}')">TẢI APK NGAY</button>`;
                         }
                     }, 1000);
                 } else {
                     const shortUrl = (apk.shortlink_url || "").trim() || apk.direct_url;
-                    actionZone.innerHTML = `<button class="btn btn-gold" style="width:100%; padding:14px; margin-bottom:8px;" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(shortUrl)}')"><i class="fas fa-external-link-alt"></i> VƯỢT LINK & TẢI APK</button>
-                    <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('apk', '${apk.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Link Lỗi</button>`;
+                    actionZone.innerHTML = `<button class="btn btn-gold" style="width:100%; padding:14px;" onclick="executeApkDownload('${apk.id}', '${encodeURIComponent(shortUrl)}')"><i class="fas fa-external-link-alt"></i> VƯỢT LINK & TẢI APK</button>`;
                 }
             }
             switchPublicTab("detail");
-        }
-
-        function renderDetailVideo(videoInfo) {
-            const videoArea = document.getElementById("detailVideoArea");
-            if (!videoInfo) { videoArea.innerHTML = ""; return; }
-            if (videoInfo.platform === "youtube") {
-                videoArea.innerHTML = `
-                    <div class="video-embed-box">
-                        <iframe src="https://www.youtube.com/embed/${videoInfo.id}?rel=0&modestbranding=1&playsinline=1"
-                            title="Video hướng dẫn"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowfullscreen></iframe>
-                    </div>`;
-            } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoInfo.url)) {
-                videoArea.innerHTML = `
-                    <div class="video-embed-box">
-                        <video src="${videoInfo.url}" controls playsinline preload="metadata"></video>
-                    </div>`;
-            } else {
-                videoArea.innerHTML = `<div class="tiktok-card-banner"><div style="font-weight:800; font-size:0.84rem;"><i class="fas fa-video" style="color:var(--cyber-cyan);"></i> Video Review / Hướng Dẫn Cài Đặt</div><a href="${videoInfo.url}" target="_blank" class="btn btn-cyan btn-sm"><i class="fas fa-play"></i> Xem Video</a></div>`;
-            }
-        }
-
-        function copyScriptOutput(id, enc) {
-            const sc = allScripts.find(s => s.id === id);
-            if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
-            copyTextSafe(decodeURIComponent(enc), "Đã copy Script vào bộ nhớ tạm!");
         }
 
         function openExternalScriptUrl(id, enc) {
             const sc = allScripts.find(s => s.id === id);
             if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
             window.open(decodeURIComponent(enc), "_blank");
-        }
-
-        function parseVideoLinkInfo(url) {
-            if (!url || typeof url !== "string") return null;
-            const c = url.trim(); if (!c) return null;
-            const yt = c.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            if (yt && yt[1]) return { platform: "youtube", id: yt[1], url: c };
-            if (/tiktok\.com/i.test(c)) return { platform: "tiktok", url: c };
-            return { platform: "other", url: c };
         }
 
         function setPublicApkCategory(cat) {
@@ -2685,42 +2546,15 @@
 
         function renderPublicApkStore() {
             const grid = document.getElementById("publicApkGrid");
-            const kw = (document.getElementById("publicApkSearch").value || "").trim().toLowerCase();
+            if (!grid) return;
+            const kw = ((document.getElementById("publicApkSearch") || {}).value || "").trim().toLowerCase();
             const filtered = allApks.filter(a => (currentApkCatFilter === "ALL" || a.category === currentApkCatFilter) && (!kw || (a.title || "").toLowerCase().includes(kw)));
             document.getElementById("showingApkCount").textContent = filtered.length;
             if (!filtered.length) { grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-sub);">Chưa có tệp APK nào.</div>`; return; }
-
             grid.innerHTML = filtered.map(apk => {
                 const isBypass = !!apk.require_bypass, isMaint = apk.status === "maint";
                 const videoInfo = parseVideoLinkInfo(apk.video_url);
-                return `
-                    <div class="apk-card ${isMaint ? 'is-maint' : ''}">
-                        <div>
-                            <div class="apk-thumb-wrap" onclick="openItemDetailTab('apk', '${apk.id}')">
-                                ${renderSmartThumbHtml(apk.thumbnail, apk.title)}
-                                <div class="apk-thumb-overlay"></div>
-                                <div class="apk-badges-top">
-                                    <span class="apk-pill ${isMaint ? 'pill-maint' : (isBypass ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Tạm Dừng' : (isBypass ? 'Vượt Link' : 'Tải Thẳng')}</span>
-                                    ${videoInfo ? `<span class="apk-pill pill-video"><i class="fas fa-play-circle"></i> Video</span>` : ''}
-                                </div>
-                                <div class="apk-meta-bottom"><span>${apk.version || 'v1.0'}</span><span>${apk.size || 'N/A'} • ${apk.downloads || 0} tải</span></div>
-                            </div>
-                            <div class="apk-body">
-                                <div>
-                                    <div class="apk-cat-tag">${apk.category || 'APK'}</div>
-                                    <div class="apk-title" onclick="openItemDetailTab('apk', '${apk.id}')">${apk.title}</div>
-                                    <div class="apk-desc-short">${apk.desc || 'Bấm xem chi tiết và tải về.'}</div>
-                                </div>
-                                <div class="apk-actions">
-                                    <button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>
-                                    ${isMaint
-                                        ? `<button class="btn btn-danger btn-sm" disabled>TẠM DỪNG</button>`
-                                        : `<button class="btn ${isBypass ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')">${isBypass ? 'VƯỢT LINK & TẢI' : 'TẢI APK NGAY'}</button>`
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                    </div>`;
+                return `<div class="apk-card ${isMaint ? 'is-maint' : ''}"><div><div class="apk-thumb-wrap" onclick="openItemDetailTab('apk', '${apk.id}')">${renderSmartThumbHtml(apk.thumbnail, apk.title)}<div class="apk-thumb-overlay"></div><div class="apk-badges-top"><span class="apk-pill ${isMaint ? 'pill-maint' : (isBypass ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Tạm Dừng' : (isBypass ? 'Vượt Link' : 'Tải Thẳng')}</span>${videoInfo ? `<span class="apk-pill pill-video"><i class="fas fa-play-circle"></i> Video</span>` : ''}</div><div class="apk-meta-bottom"><span>${apk.version || 'v1.0'}</span><span>${apk.size || 'N/A'} • ${apk.downloads || 0} tải</span></div></div><div class="apk-body"><div><div class="apk-cat-tag">${apk.category || 'APK'}</div><div class="apk-title" onclick="openItemDetailTab('apk', '${apk.id}')">${apk.title}</div><div class="apk-desc-short">${apk.desc || 'Bấm xem chi tiết và tải về.'}</div></div><div class="apk-actions"><button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>${isMaint ? `<button class="btn btn-danger btn-sm" disabled>TẠM DỪNG</button>` : `<button class="btn ${isBypass ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('apk', '${apk.id}')">${isBypass ? 'VƯỢT LINK & TẢI' : 'TẢI APK NGAY'}</button>`}</div></div></div></div>`;
             }).join("");
         }
 
@@ -2730,27 +2564,23 @@
             window.open(decodeURIComponent(encUrl), "_blank");
         }
 
+        function getTaskIconHtml(iconKey) {
+            const map = { link4m: '<i class="fas fa-link" style="color:var(--sunset-gold);"></i>', globe: '<i class="fas fa-globe" style="color:var(--cyber-cyan);"></i>', tiktok: '<i class="fab fa-tiktok" style="color:#ff4d79;"></i>', heart: '<i class="fas fa-heart" style="color:#ff3b6b;"></i>', comment: '<i class="fas fa-comment-dots" style="color:var(--cyber-cyan);"></i>', youtube: '<i class="fab fa-youtube" style="color:#ff2a2a;"></i>', users: '<i class="fas fa-users" style="color:var(--neon-mint);"></i>', discord: '<i class="fab fa-discord" style="color:#7289da;"></i>' };
+            return map[iconKey] || '<i class="fas fa-link" style="color:var(--sunset-gold);"></i>';
+        }
+        function getTaskTypeLabel(iconKey) {
+            const map = { link4m: "🔗 Vượt Link", globe: "🌐 Truy Cập Web", tiktok: "🎵 TikTok", heart: "❤️ Thả Tim", comment: "💬 Comment", youtube: "▶️ YouTube", users: "👥 Nhóm", discord: "💬 Discord" };
+            return map[iconKey] || "🔗 Liên Kết";
+        }
+
         function renderPublicTaskWall() {
             const tasks = taskConfig.tasks || DEFAULT_TASKS;
             let doneCount = 0;
             document.getElementById("publicTaskList").innerHTML = tasks.map((t, idx) => {
                 const st = taskProgress[idx] || "pending";
                 if (st === "done") doneCount++;
-                const isLinkTask = t.icon === "link4m" || t.icon === "globe";
-                const act = st === "done" ? `<span class="badge badge-used">✅ Xong</span>`
-                    : (st === "checking" ? `<span style="color:var(--cyber-cyan); font-size:0.78rem; font-weight:700;">Đang xác minh...</span>`
-                    : `<button class="btn ${isLinkTask ? 'btn-gold' : 'btn-grad'} btn-sm" onclick="startSingleTask(${idx})">${t.icon === 'link4m' ? 'Vượt Link' : 'Làm ngay'}</button>`);
-                return `
-                    <div class="task-card ${st}">
-                        <div class="task-left">
-                            <div class="task-icon">${getTaskIconHtml(t.icon)}</div>
-                            <div>
-                                <div class="task-title">${t.title}</div>
-                                <div class="task-sub">Bước #${idx + 1} • ${getTaskTypeLabel(t.icon)}</div>
-                            </div>
-                        </div>
-                        ${act}
-                    </div>`;
+                const act = st === "done" ? `<span class="badge badge-used">✅ Xong</span>` : (st === "checking" ? `<span style="color:var(--cyber-cyan); font-size:0.78rem; font-weight:700;">Đang xác minh...</span>` : `<button class="btn btn-grad btn-sm" onclick="startSingleTask(${idx})">Làm ngay</button>`);
+                return `<div class="task-card ${st}"><div class="task-left"><div class="task-icon">${getTaskIconHtml(t.icon)}</div><div><div class="task-title">${t.title}</div><div class="task-sub">Bước #${idx + 1} • ${getTaskTypeLabel(t.icon)}</div></div></div>${act}</div>`;
             }).join("");
             document.getElementById("taskCounterText").textContent = `${doneCount}/${tasks.length}`;
             if (doneCount === tasks.length && tasks.length > 0 && !timerStarted) beginCountdownVerification();
@@ -2762,8 +2592,7 @@
             window.open(item.url, "_blank");
             taskProgress[idx] = "checking";
             renderPublicTaskWall();
-            const delay = item.icon === "link4m" ? 8000 : 5000;
-            setTimeout(() => { taskProgress[idx] = "done"; renderPublicTaskWall(); }, delay);
+            setTimeout(() => { taskProgress[idx] = "done"; renderPublicTaskWall(); }, 5000);
         }
 
         function beginCountdownVerification() {
@@ -2778,21 +2607,12 @@
                 if (document.hidden) return;
                 left--;
                 disp.textContent = Math.max(0, left);
-                if (left <= 0) {
-                    clearInterval(timerInterval); timerInterval = null;
-                    disp.innerHTML = '<i class="fas fa-check"></i>';
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-key"></i> NHẬN KEY NGAY BÂY GIỜ';
-                }
+                if (left <= 0) { clearInterval(timerInterval); timerInterval = null; disp.innerHTML = '<i class="fas fa-check"></i>'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> NHẬN KEY NGAY BÂY GIỜ'; }
             }, 1000);
         }
 
         function saveKeyToLocalHistory(keyObj) {
-            try {
-                const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
-                list.unshift(keyObj);
-                localStorage.setItem("duyah_my_keys", JSON.stringify(list.slice(0, 10)));
-            } catch (e) {}
+            try { const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); list.unshift(keyObj); localStorage.setItem("duyah_my_keys", JSON.stringify(list.slice(0, 10))); } catch (e) {}
         }
 
         function renderMySavedKeysHistory() {
@@ -2800,52 +2620,25 @@
             if (!box) return;
             let list = [];
             try { list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); } catch (e) {}
-            if (!list.length) {
-                box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-sub);">Chưa có key nào được lưu trên trình duyệt này.</div>`;
-                return;
-            }
-            box.innerHTML = list.map((k, idx) => `
-                <div class="device-row">
-                    <div>
-                        <span class="mono-key">${k.license_key}</span>
-                        <div style="font-size:0.72rem; color:var(--text-sub);">Gói: ${getDurationLabel(k.duration)} • Tạo lúc: ${formatDateTimeVN(k.created_at)}</div>
-                    </div>
-                    <div style="display:flex; gap:6px;">
-                        <button class="btn btn-mint btn-sm" onclick="copyHistoryKeyByIndex(${idx})">Copy</button>
-                        <button class="btn btn-ghost btn-sm" onclick="checkHistoryKeyByIndex(${idx})">Kiểm Tra</button>
-                    </div>
-                </div>`).join("");
+            if (!list.length) { box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-sub);">Chưa có key nào được lưu trên trình duyệt này.</div>`; return; }
+            box.innerHTML = list.map((k, idx) => `<div class="device-row"><div><span class="mono-key">${k.license_key}</span><div style="font-size:0.72rem; color:var(--text-sub);">Gói: ${getDurationLabel(k.duration)} • Tạo lúc: ${formatDateTimeVN(k.created_at)}</div></div><div style="display:flex; gap:6px;"><button class="btn btn-mint btn-sm" onclick="copyHistoryKeyByIndex(${idx})">Copy</button><button class="btn btn-ghost btn-sm" onclick="checkHistoryKeyByIndex(${idx})">Kiểm Tra</button></div></div>`).join("");
         }
 
         function copyHistoryKeyByIndex(idx) {
-            try {
-                const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
-                if (list[idx]) copyTextSafe(list[idx].license_key, "Đã copy key!");
-            } catch (e) {}
+            try { const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); if (list[idx]) copyTextSafe(list[idx].license_key, "Đã copy key!"); } catch (e) {}
         }
-
         function checkHistoryKeyByIndex(idx) {
-            try {
-                const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]");
-                if (list[idx]) {
-                    document.getElementById("checkKeyInput").value = list[idx].license_key;
-                    runPublicCheckKey();
-                }
-            } catch (e) {}
+            try { const list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); if (list[idx]) { document.getElementById("checkKeyInput").value = list[idx].license_key; runPublicCheckKey(); } } catch (e) {}
         }
 
         async function claimTaskKey() {
             const cdMins = parseInt(taskConfig.cooldownMinutes) || 0;
             if (cdMins > 0) {
                 const lastClaim = parseInt(localStorage.getItem("duyah_last_claim_ts") || "0");
-                const elapsedMs = Date.now() - lastClaim;
-                const cdMs = cdMins * 60000;
-                if (lastClaim > 0 && elapsedMs < cdMs) {
-                    const leftMin = Math.ceil((cdMs - elapsedMs) / 60000);
-                    return showToast(`Vui lòng đợi thêm ${leftMin} phút để lấy key tiếp!`, "error");
+                if (lastClaim > 0 && (Date.now() - lastClaim) < cdMins * 60000) {
+                    return showToast(`Vui lòng đợi thêm ${Math.ceil((cdMins * 60000 - (Date.now() - lastClaim)) / 60000)} phút để lấy key tiếp!`, "error");
                 }
             }
-
             const btn = document.getElementById("claimKeyBtn"); btn.disabled = true;
             const newKey = generateKeyCode(), now = new Date();
             const dur = taskConfig.freeDuration || "1_day", devs = taskConfig.freeDevices || "1", days = getDurationDays(dur);
@@ -2861,7 +2654,7 @@
                 document.getElementById("generatedKeyText").textContent = newKey;
                 document.getElementById("generatedKeyMeta").textContent = `Hạn dùng: ${getDurationLabel(dur)} • Thiết bị: ${devs === "unlimited" ? "Không giới hạn" : devs + " Máy"}`;
                 showToast("Cấp key thành công!", "success");
-                sendDiscordLog("🔑 Lấy Key Free Thành Công", `Key: \`${newKey}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}**`, 0x00f5a0);
+                sendDiscordKeyLog("🔑 Lấy Key Free Thành Công", `Key: \`${newKey}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}**`, 0x00f5a0);
             });
         }
 
@@ -2879,7 +2672,7 @@
             document.getElementById("billModalUses").textContent = getUsesText(k);
             document.getElementById("billModalDevices").textContent = k.devices === "unlimited" ? "Không giới hạn" : (k.devices || "1") + " Máy";
             document.getElementById("billModalStatus").textContent = getKeyStatusObj(k).text;
-            document.getElementById("billModalNote").textContent = k.note || "DuyAh VNX";
+            document.getElementById("billModalNote").textContent = (k.note || "DuyAh VNX") + ((k.status === "banned" && k.ban_reason) ? " • Lý do ban: " + k.ban_reason : "");
             document.getElementById("billPreviewModal").style.display = "flex";
         }
         function closeBillModal() { document.getElementById("billPreviewModal").style.display = "none"; }
@@ -2899,14 +2692,14 @@
                 activeBillKeyObj = found;
                 const st = getKeyStatusObj(found);
                 box.innerHTML = `<div class="device-row"><div><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b> • Lượt: <b>${getUsesText(found)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
-                sendDiscordLog("🔍 Kiểm Tra Key", `Key: \`${found.license_key}\` • Trạng thái: **${st.text}** • Còn lại: **${getRemainingText(found.expires_at)}**`, 0x00f2fe);
+                sendDiscordKeyLog("🔍 Kiểm Tra Key", `Key: \`${found.license_key}\` • Trạng thái: **${st.text}** • Còn lại: **${getRemainingText(found.expires_at)}**`, 0x00f2fe);
             });
         }
 
         function switchAdminSubTab(sub) {
-            ["keys", "scripts", "apks", "appearance", "menustyle", "tasks", "contacts"].forEach(t => {
-                const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", contacts: "adminSubContacts" };
-                const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", contacts: "subBtnContacts" };
+            const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", contacts: "adminSubContacts" };
+            const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", contacts: "subBtnContacts" };
+            Object.keys(map).forEach(t => {
                 document.getElementById(map[t]).style.display = sub === t ? "block" : "none";
                 document.getElementById(btn[t]).className = sub === t ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
             });
@@ -2923,38 +2716,38 @@
                 document.getElementById("cfgMarqueeBadge").value = taskConfig.marqueeBadge || "Thông Báo";
                 document.getElementById("cfgMarqueeSpeed").value = taskConfig.marqueeSpeed || 24;
                 document.getElementById("cfgMarqueeStyle").value = taskConfig.marqueeStyle || "white";
-                const tCol = taskConfig.textColor || "#ffffff";
-                const hCol = taskConfig.headingColor || "#ffffff";
-                const tbCol = taskConfig.tabColor || "#ffffff";
-                const sCol = taskConfig.subTextColor || "#e2d9ff";
-                document.getElementById("cfgTextColorPicker").value = tCol;
-                document.getElementById("cfgTextColorHex").value = tCol;
-                document.getElementById("cfgHeadingColorPicker").value = hCol;
-                document.getElementById("cfgHeadingColorHex").value = hCol;
-                document.getElementById("cfgTabColorPicker").value = tbCol;
-                document.getElementById("cfgTabColorHex").value = tbCol;
-                document.getElementById("cfgSubTextColorPicker").value = sCol;
-                document.getElementById("cfgSubTextColorHex").value = sCol;
-                const cCol = taskConfig.cardColor || "#100b22";
-                const iCol = taskConfig.inputColor || "#0b071c";
-                const bCol = taskConfig.borderColor || "#f953c6";
-                document.getElementById("cfgCardColorPicker").value = cCol;
-                document.getElementById("cfgCardColorHex").value = cCol;
-                document.getElementById("cfgInputColorPicker").value = iCol;
-                document.getElementById("cfgInputColorHex").value = iCol;
-                document.getElementById("cfgBorderColorPicker").value = bCol;
-                document.getElementById("cfgBorderColorHex").value = bCol;
+                document.getElementById("cfgTextColorPicker").value = taskConfig.textColor || "#ffffff";
+                document.getElementById("cfgTextColorHex").value = taskConfig.textColor || "#ffffff";
+                document.getElementById("cfgHeadingColorPicker").value = taskConfig.headingColor || "#ffffff";
+                document.getElementById("cfgHeadingColorHex").value = taskConfig.headingColor || "#ffffff";
+                document.getElementById("cfgTabColorPicker").value = taskConfig.tabColor || "#ffffff";
+                document.getElementById("cfgTabColorHex").value = taskConfig.tabColor || "#ffffff";
+                document.getElementById("cfgSubTextColorPicker").value = taskConfig.subTextColor || "#e2d9ff";
+                document.getElementById("cfgSubTextColorHex").value = taskConfig.subTextColor || "#e2d9ff";
+                document.getElementById("cfgCardColorPicker").value = taskConfig.cardColor || "#100b22";
+                document.getElementById("cfgCardColorHex").value = taskConfig.cardColor || "#100b22";
+                document.getElementById("cfgInputColorPicker").value = taskConfig.inputColor || "#0b071c";
+                document.getElementById("cfgInputColorHex").value = taskConfig.inputColor || "#0b071c";
+                document.getElementById("cfgBorderColorPicker").value = taskConfig.borderColor || "#f953c6";
+                document.getElementById("cfgBorderColorHex").value = taskConfig.borderColor || "#f953c6";
                 document.getElementById("cfgBgMode").value = taskConfig.bgMode || "default";
                 document.getElementById("cfgBgUrl").value = taskConfig.bgUrl || "";
                 const ov = taskConfig.bgOverlay !== undefined ? taskConfig.bgOverlay : 36;
                 const cOp = taskConfig.cardOpacity !== undefined ? taskConfig.cardOpacity : 34;
                 const iOp = taskConfig.inputOpacity !== undefined ? taskConfig.inputOpacity : 42;
-                document.getElementById("cfgBgOverlay").value = ov;
-                document.getElementById("bgOverlayValLabel").textContent = ov + "%";
-                document.getElementById("cfgCardOpacity").value = cOp;
-                document.getElementById("cardOpacityValLabel").textContent = cOp + "%";
-                document.getElementById("cfgInputOpacity").value = iOp;
-                document.getElementById("inputOpacityValLabel").textContent = iOp + "%";
+                const gBlur = taskConfig.glassBlur !== undefined ? taskConfig.glassBlur : 14;
+                const cRad = taskConfig.cardRadius !== undefined ? taskConfig.cardRadius : 24;
+                document.getElementById("cfgBgOverlay").value = ov; document.getElementById("bgOverlayValLabel").textContent = ov + "%";
+                document.getElementById("cfgCardOpacity").value = cOp; document.getElementById("cardOpacityValLabel").textContent = cOp + "%";
+                document.getElementById("cfgInputOpacity").value = iOp; document.getElementById("inputOpacityValLabel").textContent = iOp + "%";
+                document.getElementById("cfgGlassBlur").value = gBlur; document.getElementById("glassBlurValLabel").textContent = gBlur + "px";
+                document.getElementById("cfgCardRadius").value = cRad; document.getElementById("cardRadiusValLabel").textContent = cRad + "px";
+                document.getElementById("cfgHeadingFontPreset").value = taskConfig.headingFont || "modern";
+                document.getElementById("cfgMarqueeFontPreset").value = taskConfig.marqueeFont || taskConfig.headingFont || "modern";
+                document.getElementById("cfgBodyFontPreset").value = taskConfig.bodyFont || "modern";
+                document.getElementById("cfgBorderFxEnabled").checked = taskConfig.borderFxEnabled !== false;
+                document.getElementById("cfgParticlesFxEnabled").checked = taskConfig.particlesFxEnabled !== false;
+                document.getElementById("cfgLightFxEnabled").checked = taskConfig.lightFxEnabled !== false;
                 document.getElementById("cfgMusicEnabled").checked = taskConfig.musicEnabled !== false;
                 document.getElementById("cfgMusicUrlInput").value = taskConfig.musicUrl || "";
                 document.getElementById("cfgMusicTitleInput").value = taskConfig.musicTitle || "Nhạc Web";
@@ -2966,18 +2759,14 @@
                 document.getElementById("cfgMenuBrandName").value = taskConfig.menuBrandName || "DuyAh VNX";
                 document.getElementById("cfgMenuHubUrl").value = taskConfig.menuHubUrl || DEFAULT_HUB_URL;
                 document.getElementById("cfgMenuBgUrl").value = taskConfig.menuBgUrl || "";
-                const mBg = taskConfig.menuBgColor || "#0e1222";
-                const mAc = taskConfig.menuAccentColor || "#38bdf8";
-                document.getElementById("cfgMenuBgColorPicker").value = mBg;
-                document.getElementById("cfgMenuBgColorHex").value = mBg;
-                document.getElementById("cfgMenuAccentColorPicker").value = mAc;
-                document.getElementById("cfgMenuAccentColorHex").value = mAc;
+                document.getElementById("cfgMenuBgColorPicker").value = taskConfig.menuBgColor || "#0e1222";
+                document.getElementById("cfgMenuBgColorHex").value = taskConfig.menuBgColor || "#0e1222";
+                document.getElementById("cfgMenuAccentColorPicker").value = taskConfig.menuAccentColor || "#38bdf8";
+                document.getElementById("cfgMenuAccentColorHex").value = taskConfig.menuAccentColor || "#38bdf8";
                 const mShade = taskConfig.menuVideoShade !== undefined ? taskConfig.menuVideoShade : 44;
                 const mBlend = taskConfig.menuBlendTrans !== undefined ? taskConfig.menuBlendTrans : 24;
-                document.getElementById("cfgMenuVideoShade").value = mShade;
-                document.getElementById("menuVideoShadeLabel").textContent = mShade + "%";
-                document.getElementById("cfgMenuBlendTrans").value = mBlend;
-                document.getElementById("menuBlendTransLabel").textContent = mBlend + "%";
+                document.getElementById("cfgMenuVideoShade").value = mShade; document.getElementById("menuVideoShadeLabel").textContent = mShade + "%";
+                document.getElementById("cfgMenuBlendTrans").value = mBlend; document.getElementById("menuBlendTransLabel").textContent = mBlend + "%";
                 document.getElementById("cfgMenuEnableBlend").checked = taskConfig.menuEnableBlend !== false;
             }
             if (sub === "contacts") {
@@ -2999,6 +2788,82 @@
             }
         }
 
+        function getValSafe(id, fb = "") {
+            const el = document.getElementById(id);
+            return el && typeof el.value === "string" ? el.value : fb;
+        }
+        function getBoolSafe(id, fb = true) {
+            const el = document.getElementById(id);
+            return el ? !!el.checked : fb;
+        }
+
+        function saveAppearanceToFirebase() {
+            if (!isAdminLogged) {
+                showToast("Bạn chưa đăng nhập Admin!", "error");
+                return;
+            }
+            const updated = {
+                siteName: (getValSafe("cfgSiteNameInput", taskConfig.siteName) || "DuyAh VNX").trim(),
+                siteSub: (getValSafe("cfgSiteSubInput", taskConfig.siteSub) || "Script Hub • Auto Key • APK Store").trim(),
+                siteAvatarUrl: (getValSafe("cfgSiteAvatarUrlInput", taskConfig.siteAvatarUrl) || DEFAULT_THUMB).trim(),
+                siteFaviconUrl: getValSafe("cfgSiteFaviconUrlInput", taskConfig.siteFaviconUrl).trim(),
+                showVerifiedTick: getBoolSafe("cfgShowVerifiedTick", taskConfig.showVerifiedTick !== false),
+                marqueeEnabled: getBoolSafe("cfgMarqueeEnabled", taskConfig.marqueeEnabled !== false),
+                announcement: getValSafe("cfgAnnouncementText", taskConfig.announcement).trim(),
+                marqueeBadge: (getValSafe("cfgMarqueeBadge", taskConfig.marqueeBadge) || "Thông Báo").trim(),
+                marqueeSpeed: parseInt(getValSafe("cfgMarqueeSpeed", taskConfig.marqueeSpeed)) || 24,
+                marqueeStyle: getValSafe("cfgMarqueeStyle", taskConfig.marqueeStyle || "white"),
+                textColor: (getValSafe("cfgTextColorHex", taskConfig.textColor) || "#ffffff").trim(),
+                headingColor: (getValSafe("cfgHeadingColorHex", taskConfig.headingColor) || "#ffffff").trim(),
+                tabColor: (getValSafe("cfgTabColorHex", taskConfig.tabColor) || "#ffffff").trim(),
+                subTextColor: (getValSafe("cfgSubTextColorHex", taskConfig.subTextColor) || "#e2d9ff").trim(),
+                cardColor: (getValSafe("cfgCardColorHex", taskConfig.cardColor) || "#100b22").trim(),
+                inputColor: (getValSafe("cfgInputColorHex", taskConfig.inputColor) || "#0b071c").trim(),
+                borderColor: (getValSafe("cfgBorderColorHex", taskConfig.borderColor) || "#f953c6").trim(),
+                bgMode: getValSafe("cfgBgMode", taskConfig.bgMode || "default"),
+                bgUrl: getValSafe("cfgBgUrl", taskConfig.bgUrl).trim(),
+                bgOverlay: parseInt(getValSafe("cfgBgOverlay", taskConfig.bgOverlay)) || 36,
+                cardOpacity: parseInt(getValSafe("cfgCardOpacity", taskConfig.cardOpacity)) || 34,
+                inputOpacity: parseInt(getValSafe("cfgInputOpacity", taskConfig.inputOpacity)) || 42,
+                headingFont: getValSafe("cfgHeadingFontPreset", taskConfig.headingFont || "modern"),
+                marqueeFont: getValSafe("cfgMarqueeFontPreset", taskConfig.marqueeFont || "modern"),
+                bodyFont: getValSafe("cfgBodyFontPreset", taskConfig.bodyFont || "modern"),
+                borderFxEnabled: getBoolSafe("cfgBorderFxEnabled", taskConfig.borderFxEnabled !== false),
+                particlesFxEnabled: getBoolSafe("cfgParticlesFxEnabled", taskConfig.particlesFxEnabled !== false),
+                glassBlur: parseInt(getValSafe("cfgGlassBlur", taskConfig.glassBlur)) || 14,
+                cardRadius: parseInt(getValSafe("cfgCardRadius", taskConfig.cardRadius)) || 24,
+                lightFxEnabled: getBoolSafe("cfgLightFxEnabled", taskConfig.lightFxEnabled !== false),
+                musicEnabled: getBoolSafe("cfgMusicEnabled", taskConfig.musicEnabled !== false),
+                musicUrl: getValSafe("cfgMusicUrlInput", taskConfig.musicUrl).trim(),
+                musicTitle: (getValSafe("cfgMusicTitleInput", taskConfig.musicTitle) || "Nhạc Web").trim(),
+                maintenanceEnabled: getBoolSafe("cfgMaintenanceEnabled", !!taskConfig.maintenanceEnabled),
+                maintenanceMessage: (getValSafe("cfgMaintenanceMsgInput", taskConfig.maintenanceMessage) || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!").trim()
+            };
+            taskConfig = Object.assign(taskConfig, updated);
+            applyGlobalAppearance();
+            showToast("Đang lưu cấu hình giao diện...", "info");
+            db.ref("settings/getkey").update(updated)
+                .then(() => showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success"))
+                .catch(err => showToast("Lỗi lưu Firebase: " + (err && err.message ? err.message : "Kiểm tra kết nối"), "error"));
+        }
+
+        function saveMenuStyleToFirebase() {
+            if (!isAdminLogged) return;
+            const updated = {
+                menuBrandName: document.getElementById("cfgMenuBrandName").value.trim() || "DuyAh VNX",
+                menuHubUrl: document.getElementById("cfgMenuHubUrl").value.trim() || DEFAULT_HUB_URL,
+                menuBgUrl: document.getElementById("cfgMenuBgUrl").value.trim(),
+                menuBgColor: (document.getElementById("cfgMenuBgColorHex").value || "#0e1222").trim(),
+                menuAccentColor: (document.getElementById("cfgMenuAccentColorHex").value || "#38bdf8").trim(),
+                menuVideoShade: parseInt(document.getElementById("cfgMenuVideoShade").value) || 44,
+                menuBlendTrans: parseInt(document.getElementById("cfgMenuBlendTrans").value) || 24,
+                menuEnableBlend: document.getElementById("cfgMenuEnableBlend").checked
+            };
+            taskConfig = Object.assign(taskConfig, updated);
+            Promise.all([db.ref("settings/getkey").update(updated), db.ref("settings/hub_url").set(updated.menuHubUrl)])
+                .then(() => showToast("Đã lưu cấu hình Menu Script!", "success"));
+        }
+
         function listenAdminData() {
             db.ref("keys").on("value", snap => {
                 allKeys = []; snap.forEach(c => { const v = c.val(); v.id = c.key; allKeys.push(v); });
@@ -3009,202 +2874,71 @@
                 document.getElementById("statBad").textContent = allKeys.filter(k => k.status === "banned" || (k.expires_at && new Date(k.expires_at) < new Date())).length;
                 renderAdminKeysTable();
             });
-            db.ref("devices").on("value", snap => {
-                allDevices = []; snap.forEach(c => { const v = c.val(); v.id = c.key; allDevices.push(v); });
-                const dEl = document.getElementById("statDeviceCount"); if (dEl) dEl.textContent = allDevices.length;
-                const lEl = document.getElementById("adminDevicesList"); if (lEl) lEl.innerHTML = allDevices.map(d => `<div class="device-row"><div><b>${d.name || "Thiết bị"}</b> (${d.device_id || d.id})</div><button class="btn btn-danger btn-sm" onclick="removeDeviceById('${d.id}')">Xóa</button></div>`).join("") || `<div style="color:var(--text-sub);">Trống</div>`;
-            });
-        }
-
-        function removeDeviceById(id) {
-            if (isAdminLogged && id) db.ref("devices/" + id).remove();
         }
 
         function extendKeyByDays(id, extraDays) {
             if (!isAdminLogged) return;
-            const k = allKeys.find(x => x.id === id);
-            if (!k) return;
+            const k = allKeys.find(x => x.id === id); if (!k) return;
             const baseTime = (k.expires_at && new Date(k.expires_at) > new Date()) ? new Date(k.expires_at).getTime() : Date.now();
             const nextExp = new Date(baseTime + extraDays * 86400000).toISOString();
             db.ref("keys/" + id).update({ expires_at: nextExp }).then(() => {
-                showToast(`Đã gia hạn thêm ${extraDays} ngày cho ${k.license_key}!`, "success");
-                sendDiscordLog("⏳ Gia Hạn Key", `Key: \`${k.license_key}\` + **${extraDays} ngày**\nHết hạn mới: ${formatDateTimeVN(nextExp)}`, 0xffbe0b);
+                showToast(`Đã gia hạn +${extraDays} ngày cho ${k.license_key}!`, "success");
+                sendDiscordKeyLog("⏳ Gia Hạn Key", `Key: \`${k.license_key}\` + **${extraDays} ngày**`, 0xffbe0b);
             });
         }
 
         function resetKeyDevicesAndUses(id) {
             if (!isAdminLogged) return;
-            const k = allKeys.find(x => x.id === id);
-            if (!k) return;
+            const k = allKeys.find(x => x.id === id); if (!k) return;
             db.ref("keys/" + id).update({ used_count: 0, devices_list: null, status: k.status === "used" ? "unused" : k.status }).then(() => {
-                showToast(`Đã reset thiết bị & lượt dùng cho ${k.license_key}!`, "success");
-                sendDiscordLog("🔄 Reset Thiết Bị Key", `Key: \`${k.license_key}\` đã được reset thiết bị & lượt dùng.`, 0x00f2fe);
+                showToast(`Đã reset cho ${k.license_key}!`, "success");
+                sendDiscordKeyLog("🔄 Reset Key", `Key: \`${k.license_key}\` đã được reset.`, 0x00f2fe);
             });
-        }
-
-        function toggleApkBypassFields() {
-            const req = document.getElementById("apkRequireBypassInput").checked;
-            const mode = document.getElementById("apkBypassModeInput").value;
-            document.getElementById("apkBypassConfigFields").style.display = req ? "block" : "none";
-            document.getElementById("apkShortlinkUrlWrap").style.display = (req && mode === "shortlink") ? "block" : "none";
-            document.getElementById("apkBypassWaitWrap").style.display = (req && mode === "countdown") ? "block" : "none";
-        }
-
-        function saveApkToFirebase() {
-            if (!isAdminLogged) return;
-            const editId = document.getElementById("editApkFirebaseId").value.trim();
-            const title = document.getElementById("apkTitleInput").value.trim();
-            let directUrl = document.getElementById("apkDirectUrlInput").value.trim();
-            if (!title || !directUrl) return showToast("Nhập Tên APK và Link Tải!", "error");
-            if (!/^https?:\/\//i.test(directUrl)) directUrl = "https://" + directUrl;
-            const existing = editId ? allApks.find(a => a.id === editId) : null;
-            const payload = {
-                title, version: document.getElementById("apkVersionInput").value.trim() || "v1.0",
-                size: document.getElementById("apkSizeInput").value.trim() || "N/A",
-                status: document.getElementById("apkStatusInput").value,
-                category: document.getElementById("apkCategoryInput").value,
-                thumbnail: normalizeImgUrl(document.getElementById("apkThumbInput").value),
-                direct_url: directUrl, video_url: document.getElementById("apkVideoUrlInput").value.trim(),
-                require_bypass: document.getElementById("apkRequireBypassInput").checked,
-                bypass_mode: document.getElementById("apkBypassModeInput").value,
-                shortlink_url: document.getElementById("apkShortlinkUrlInput").value.trim(),
-                bypass_seconds: parseInt(document.getElementById("apkBypassSecondsInput").value) || 20,
-                desc: document.getElementById("apkDescInput").value.trim(),
-                downloads: existing ? (existing.downloads || 0) : 0,
-                created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString()
-            };
-            (editId ? db.ref("apks/" + editId).update(payload) : db.ref("apks").push(payload)).then(() => {
-                resetApkAdminForm();
-                showToast("Đã lưu APK!", "success");
-            });
-        }
-
-        function editApkItem(id) {
-            const apk = allApks.find(a => a.id === id);
-            if (!apk) return;
-            document.getElementById("editApkFirebaseId").value = apk.id;
-            document.getElementById("apkTitleInput").value = apk.title || "";
-            document.getElementById("apkVersionInput").value = apk.version || "";
-            document.getElementById("apkSizeInput").value = apk.size || "";
-            document.getElementById("apkStatusInput").value = apk.status || "active";
-            document.getElementById("apkCategoryInput").value = apk.category || "Roblox Executor";
-            document.getElementById("apkThumbInput").value = apk.thumbnail || "";
-            updateAdminImgPreview("apkThumbInput", "apkThumbPreviewBox");
-            document.getElementById("apkDirectUrlInput").value = apk.direct_url || "";
-            document.getElementById("apkVideoUrlInput").value = apk.video_url || "";
-            document.getElementById("apkRequireBypassInput").checked = !!apk.require_bypass;
-            document.getElementById("apkBypassModeInput").value = apk.bypass_mode || "shortlink";
-            document.getElementById("apkShortlinkUrlInput").value = apk.shortlink_url || "";
-            document.getElementById("apkBypassSecondsInput").value = apk.bypass_seconds || 20;
-            document.getElementById("apkDescInput").value = apk.desc || "";
-            toggleApkBypassFields();
-            document.getElementById("apkFormHeading").textContent = "✏️ Chỉnh Sửa APK";
-            document.getElementById("apkSaveBtnText").textContent = "LƯU THAY ĐỔI APK";
-            document.getElementById("cancelEditApkBtn").style.display = "inline-flex";
-        }
-
-        function resetApkAdminForm() {
-            document.getElementById("editApkFirebaseId").value = "";
-            ["apkTitleInput", "apkVersionInput", "apkSizeInput", "apkThumbInput", "apkDirectUrlInput", "apkVideoUrlInput", "apkShortlinkUrlInput", "apkDescInput"].forEach(id => document.getElementById(id).value = "");
-            document.getElementById("apkThumbPreviewBox").innerHTML = "Xem trước ảnh bìa APK";
-            document.getElementById("apkRequireBypassInput").checked = false;
-            toggleApkBypassFields();
-            document.getElementById("apkFormHeading").textContent = "➕ Đăng File APK / Mod Mới";
-            document.getElementById("apkSaveBtnText").textContent = "ĐĂNG FILE APK LÊN KHO";
-            document.getElementById("cancelEditApkBtn").style.display = "none";
-        }
-
-        function deleteApkItemById(id) {
-            if (!isAdminLogged || !id) return;
-            db.ref("apks/" + id).remove().then(() => {
-                showToast("Đã xóa APK!", "info");
-            });
-        }
-
-        function renderAdminApksList() {
-            const box = document.getElementById("adminApksListContainer");
-            if (!box) return;
-            box.innerHTML = allApks.map(apk => `
-                <div class="device-row">
-                    <div><b>${apk.title}</b> (${apk.version || 'v1.0'})</div>
-                    <div style="display:flex; gap:6px;">
-                        <button class="btn btn-cyan btn-sm" onclick="editApkItem('${apk.id}')">Sửa</button>
-                        <button class="btn btn-danger btn-sm" onclick="deleteApkItemById('${apk.id}')">Xóa</button>
-                    </div>
-                </div>`).join("") || `<div style="color:var(--text-sub); text-align:center; padding:20px;">Chưa có APK nào.</div>`;
         }
 
         function toggleBanKey(id) {
             if (!isAdminLogged) return;
-            const k = allKeys.find(x => x.id === id);
-            if (!k) return;
+            const k = allKeys.find(x => x.id === id); if (!k) return;
             const isBanned = k.status === "banned";
+            let reason = "";
+            if (!isBanned) {
+                const inputReason = prompt(`Nhập lý do BAN key ${k.license_key} (có thể để trống):`, k.ban_reason || "Vi phạm / hết hạn / thu hồi");
+                if (inputReason === null) return;
+                reason = inputReason.trim();
+            }
             const nextStatus = isBanned ? (k.prev_status || "unused") : "banned";
-            const updates = { status: nextStatus };
+            const updates = { status: nextStatus, ban_reason: isBanned ? "" : reason };
             if (!isBanned) updates.prev_status = k.status || "unused";
             db.ref("keys/" + id).update(updates).then(() => {
-                showToast(isBanned ? `Đã MỞ BAN key ${k.license_key}!` : `Đã BAN key ${k.license_key}!`, isBanned ? "success" : "error");
-                sendDiscordLog(isBanned ? "🔓 Mở Ban Key" : "🔨 Ban Key", `Key: \`${k.license_key}\` → **${isBanned ? "MỞ BAN" : "BỊ BAN"}**`, isBanned ? 0x00f5a0 : 0xff3b6b);
+                showToast(isBanned ? `Đã MỞ BAN ${k.license_key}!` : `Đã BAN ${k.license_key}!`, isBanned ? "success" : "error");
+                const detailLine = (!isBanned && reason) ? `\nLý do: **${reason}**` : "";
+                sendDiscordKeyLog(isBanned ? "🔓 Mở Ban Key" : "🔨 Ban Key", `Key: \`${k.license_key}\` → **${isBanned ? "MỞ BAN" : "BỊ BAN"}**${detailLine}`, isBanned ? 0x00f5a0 : 0xff3b6b);
             });
         }
 
-        function openBillByKeyId(id) {
-            const item = allKeys.find(x => x.id === id);
-            if (item) openBillModal(item);
-        }
-
+        function openBillByKeyId(id) { const item = allKeys.find(x => x.id === id); if (item) openBillModal(item); }
         function deleteKeyById(id) {
             if (!isAdminLogged || !id) return;
             const k = allKeys.find(x => x.id === id);
             db.ref("keys/" + id).remove().then(() => {
                 showToast("Đã xóa key!", "info");
-                sendDiscordLog("🗑️ Xóa Key", `Đã xóa key: \`${k ? k.license_key : id}\``, 0xff3b6b);
+                sendDiscordKeyLog("🗑️ Xóa Key", `Đã xóa key: \`${k ? k.license_key : id}\``, 0xff3b6b);
             });
         }
 
         function renderAdminKeysTable() {
-            const kw = (document.getElementById("adminSearchKey").value || "").trim().toLowerCase();
-            const stFilter = document.getElementById("adminFilterKeyStatus").value;
-            const list = allKeys.filter(k => {
-                const matchKw = !kw || (k.license_key || "").toLowerCase().includes(kw) || (k.note || "").toLowerCase().includes(kw);
-                const matchSt = stFilter === "ALL" || k.status === stFilter;
-                return matchKw && matchSt;
-            });
+            const kw = ((document.getElementById("adminSearchKey") || {}).value || "").trim().toLowerCase();
+            const stFilter = (document.getElementById("adminFilterKeyStatus") || {}).value || "ALL";
+            const list = allKeys.filter(k => (!kw || (k.license_key || "").toLowerCase().includes(kw) || (k.note || "").toLowerCase().includes(kw)) && (stFilter === "ALL" || k.status === stFilter));
             document.getElementById("adminKeysBody").innerHTML = list.map((k, i) => {
-                const st = getKeyStatusObj(k);
-                const isBanned = k.status === "banned";
-                return `
-                    <tr>
-                        <td>${i + 1}</td>
-                        <td>
-                            <div class="mono-key">${k.license_key}</div>
-                            ${k.note ? `<div style="font-size:0.68rem; color:var(--text-sub);">${k.note}</div>` : ''}
-                        </td>
-                        <td>${getDurationLabel(k.duration)}</td>
-                        <td>${getRemainingText(k.expires_at)}</td>
-                        <td>${getUsesText(k)}</td>
-                        <td><span class="badge ${st.cls}">${st.text}</span></td>
-                        <td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td>
-                        <td>
-                            <div style="display:flex; gap:4px; flex-wrap:nowrap;">
-                                <button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button>
-                                <button class="btn btn-ghost btn-sm" title="Gia hạn +7 ngày" onclick="extendKeyByDays('${k.id}', 7)">+7d</button>
-                                <button class="btn btn-ghost btn-sm" title="Reset thiết bị & lượt dùng" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button>
-                                <button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">
-                                    <i class="fas ${isBanned ? 'fa-unlock' : 'fa-ban'}"></i> ${isBanned ? 'Mở Ban' : 'Ban'}
-                                </button>
-                                <button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button>
-                            </div>
-                        </td>
-                    </tr>`;
+                const st = getKeyStatusObj(k), isBanned = k.status === "banned";
+                return `<tr><td>${i + 1}</td><td><div class="mono-key">${k.license_key}</div>${k.note ? `<div style="font-size:0.68rem; color:var(--text-sub);">${k.note}</div>` : ''}${(k.status === 'banned' && k.ban_reason) ? `<div style="font-size:0.68rem; color:#ff9ab3;">Lý do: ${k.ban_reason}</div>` : ''}</td><td>${getDurationLabel(k.duration)}</td><td>${getRemainingText(k.expires_at)}</td><td>${getUsesText(k)}</td><td><span class="badge ${st.cls}">${st.text}</span></td><td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td><td><div style="display:flex; gap:4px; flex-wrap:nowrap;"><button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button><button class="btn btn-ghost btn-sm" onclick="extendKeyByDays('${k.id}', 7)">+7d</button><button class="btn btn-ghost btn-sm" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button><button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">${isBanned ? 'Mở Ban' : 'Ban'}</button><button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button></div></td></tr>`;
             }).join("") || `<tr><td colspan="8" style="text-align:center; padding:20px;">Không có key nào phù hợp</td></tr>`;
         }
 
         function adminCreateKey() {
             const key = document.getElementById("adminCustomKey").value.trim().toUpperCase() || generateKeyCode();
-            const dur = document.getElementById("adminKeyDuration").value;
-            const devs = document.getElementById("adminKeyDevices").value;
-            const maxUses = document.getElementById("adminKeyMaxUses").value;
+            const dur = document.getElementById("adminKeyDuration").value, devs = document.getElementById("adminKeyDevices").value, maxUses = document.getElementById("adminKeyMaxUses").value;
             const note = document.getElementById("adminKeyNote").value.trim() || "Admin";
             const now = new Date(), days = getDurationDays(dur);
             const expires_at = (dur !== "lifetime" && days !== Infinity) ? new Date(now.getTime() + days * 86400000).toISOString() : null;
@@ -3213,17 +2947,14 @@
                 document.getElementById("adminCustomKey").value = "";
                 openBillModal(payload);
                 showToast("Đã tạo key!", "success");
-                sendDiscordLog("➕ Admin Tạo Key", `Key: \`${key}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}** | Lượt: **${maxUses}**\nGhi chú: ${note}`, 0x00f5a0);
+                sendDiscordKeyLog("➕ Admin Tạo Key", `Key: \`${key}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}** | Lượt: **${maxUses}**`, 0x00f5a0);
             });
         }
         function adminDeleteAllKeys() { if (confirm("Xóa tất cả key?")) db.ref("keys").remove(); }
-        function adminClearAllDevices() { if (confirm("Xóa tất cả thiết bị?")) db.ref("devices").remove(); }
 
         async function adminCreateBulkKeys() {
             const count = parseInt(document.getElementById("bulkKeyCount").value) || 10;
-            const dur = document.getElementById("adminKeyDuration").value;
-            const devs = document.getElementById("adminKeyDevices").value;
-            const maxUses = document.getElementById("adminKeyMaxUses").value;
+            const dur = document.getElementById("adminKeyDuration").value, devs = document.getElementById("adminKeyDevices").value, maxUses = document.getElementById("adminKeyMaxUses").value;
             const now = new Date(), days = getDurationDays(dur);
             const expires_at = (dur !== "lifetime" && days !== Infinity) ? new Date(now.getTime() + days * 86400000).toISOString() : null;
             const list = [];
@@ -3232,14 +2963,13 @@
                 await db.ref("keys").push({ license_key: c, status: "unused", duration: dur, devices: devs, max_uses: maxUses, used_count: 0, note: "Bulk", created_at: now.toISOString(), expires_at });
             }
             copyTextSafe(list.join("\n"), `Đã tạo & copy ${count} key!`);
-            sendDiscordLog("📦 Tạo Hàng Loạt Key", `Số lượng: **${count} key** (${getDurationLabel(dur)}, lượt: ${maxUses})`, 0x00f2fe);
+            sendDiscordKeyLog("📦 Tạo Hàng Loạt Key", `Số lượng: **${count} key** (${getDurationLabel(dur)}, lượt: ${maxUses})`, 0x00f2fe);
         }
 
         function exportSystemBackupJson() {
             const blob = new Blob([JSON.stringify({ settings: taskConfig, keys: allKeys, scripts: allScripts, apks: allApks }, null, 2)], { type: "application/json" });
             const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `DuyAhVNX_Backup_${Date.now()}.json`; a.click();
         }
-
         function importSystemBackupJson(e) {
             const f = e.target.files && e.target.files[0]; if (!f) return;
             const r = new FileReader();
@@ -3255,53 +2985,129 @@
             r.readAsText(f);
         }
 
+        function seedDefaultScriptsToFirebase() {
+            if (!isAdminLogged) return;
+            Promise.all(DEFAULT_SCRIPTS_SEED.map(item => db.ref("scripts").push(Object.assign({ created_at: new Date().toISOString() }, item))))
+                .then(() => showToast("Đã nạp 2 mẫu Script!", "success"));
+        }
+        function toggleScriptLinkModeUI() {
+            const mode = document.getElementById("scriptLinkTypeInput").value;
+            const lbl = document.getElementById("scriptMainLinkLabel"), inp = document.getElementById("scriptRawUrlInput");
+            if (mode === "direct_url") { lbl.textContent = "Dán Link Vượt Link / Link4M *"; inp.placeholder = "https://link4m.com/..."; }
+            else if (mode === "raw_code") { lbl.textContent = "Dán Đoạn Code Lua *"; inp.placeholder = 'loadstring(game:HttpGet("..."))()'; }
+            else { lbl.textContent = "Dán Link Raw Script *"; inp.placeholder = "https://raw.githubusercontent.com/..."; }
+        }
+        function saveScriptItemToFirebase() {
+            if (!isAdminLogged) return;
+            const editId = document.getElementById("editScriptFirebaseId").value.trim(), title = document.getElementById("scriptTitleInput").value.trim();
+            const category = document.getElementById("scriptCategoryInput").value, version = document.getElementById("scriptVersionInput").value.trim() || "v1.0";
+            const status = document.getElementById("scriptStatusInput").value, thumbnail = normalizeImgUrl(document.getElementById("scriptThumbInput").value);
+            const linkType = document.getElementById("scriptLinkTypeInput").value; let rawUrl = document.getElementById("scriptRawUrlInput").value.trim();
+            const videoUrl = document.getElementById("scriptVideoUrlInput").value.trim(), desc = document.getElementById("scriptDescInput").value.trim();
+            if (!title || !rawUrl) return showToast("Nhập Tên Script và Link/Code!", "error");
+            if ((linkType === "loadstring" || linkType === "direct_url") && !/^https?:\/\//i.test(rawUrl)) rawUrl = "https://" + rawUrl;
+            const existing = editId ? allScripts.find(s => s.id === editId) : null;
+            const payload = { title, category, version, status, thumbnail, link_type: linkType, raw_url: rawUrl, video_url: videoUrl, desc, copies: existing ? (existing.copies || 0) : 0, created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString() };
+            (editId ? db.ref("scripts/" + editId).update(payload) : db.ref("scripts").push(payload)).then(() => { resetScriptAdminForm(); showToast("Đã lưu Script!", "success"); });
+        }
+        function toggleQuickScriptMaint(id) {
+            if (!isAdminLogged) return;
+            const sc = allScripts.find(s => s.id === id); if (!sc) return;
+            const nextStatus = sc.status === "maint" ? "active" : "maint";
+            db.ref("scripts/" + id).update({ status: nextStatus }).then(() => showToast(nextStatus === "maint" ? "Đã DỪNG HĐ Script!" : "Đã MỞ LẠI Script!", "info"));
+        }
+        function editScriptItem(id) {
+            const sc = allScripts.find(s => s.id === id); if (!sc) return;
+            document.getElementById("editScriptFirebaseId").value = sc.id;
+            document.getElementById("scriptTitleInput").value = sc.title || "";
+            document.getElementById("scriptCategoryInput").value = sc.category || "Blox Fruits";
+            document.getElementById("scriptVersionInput").value = sc.version || "";
+            document.getElementById("scriptStatusInput").value = sc.status || "active";
+            document.getElementById("scriptThumbInput").value = sc.thumbnail || "";
+            document.getElementById("scriptLinkTypeInput").value = sc.link_type || "loadstring";
+            toggleScriptLinkModeUI();
+            document.getElementById("scriptRawUrlInput").value = sc.raw_url || "";
+            document.getElementById("scriptVideoUrlInput").value = sc.video_url || "";
+            document.getElementById("scriptDescInput").value = sc.desc || "";
+            document.getElementById("scriptFormHeading").textContent = "✏️ Đang Sửa: " + sc.title;
+            document.getElementById("scriptSaveBtnText").textContent = "LƯU THAY ĐỔI SCRIPT";
+            document.getElementById("cancelEditScriptBtn").style.display = "inline-flex";
+        }
+        function resetScriptAdminForm() {
+            document.getElementById("editScriptFirebaseId").value = "";
+            ["scriptTitleInput", "scriptVersionInput", "scriptThumbInput", "scriptRawUrlInput", "scriptVideoUrlInput", "scriptDescInput"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById("scriptLinkTypeInput").value = "loadstring"; toggleScriptLinkModeUI();
+            document.getElementById("scriptFormHeading").textContent = "➕ Đăng Script Mới Lên Shop";
+            document.getElementById("scriptSaveBtnText").textContent = "ĐĂNG SCRIPT LÊN SHOP";
+            document.getElementById("cancelEditScriptBtn").style.display = "none";
+        }
+        function deleteScriptItem(id) { if (confirm("Xóa Script này?")) db.ref("scripts/" + id).remove().then(() => showToast("Đã xóa Script!", "info")); }
+        function renderAdminScriptsList() {
+            const box = document.getElementById("adminScriptsListContainer"); if (!box) return;
+            if (!allScripts.length) { box.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:24px;">Danh sách trống.</div>`; return; }
+            box.innerHTML = allScripts.map(sc => `<div class="device-row"><div><b>${sc.title}</b> (${sc.version || 'v1.0'})</div><div style="display:flex; gap:6px;"><button class="btn btn-gold btn-sm" onclick="toggleQuickScriptMaint('${sc.id}')">${sc.status === 'maint' ? 'Mở Lại' : 'Dừng HĐ'}</button><button class="btn btn-cyan btn-sm" onclick="editScriptItem('${sc.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteScriptItem('${sc.id}')">Xóa</button></div></div>`).join("");
+        }
+
+        function toggleApkBypassFields() {
+            const req = document.getElementById("apkRequireBypassInput").checked, mode = document.getElementById("apkBypassModeInput").value;
+            document.getElementById("apkBypassConfigFields").style.display = req ? "block" : "none";
+            document.getElementById("apkShortlinkUrlWrap").style.display = (req && mode === "shortlink") ? "block" : "none";
+            document.getElementById("apkBypassWaitWrap").style.display = (req && mode === "countdown") ? "block" : "none";
+        }
+        function saveApkToFirebase() {
+            if (!isAdminLogged) return;
+            const editId = document.getElementById("editApkFirebaseId").value.trim(), title = document.getElementById("apkTitleInput").value.trim();
+            let directUrl = document.getElementById("apkDirectUrlInput").value.trim();
+            if (!title || !directUrl) return showToast("Nhập Tên APK và Link Tải!", "error");
+            if (!/^https?:\/\//i.test(directUrl)) directUrl = "https://" + directUrl;
+            const existing = editId ? allApks.find(a => a.id === editId) : null;
+            const payload = { title, version: document.getElementById("apkVersionInput").value.trim() || "v1.0", size: document.getElementById("apkSizeInput").value.trim() || "N/A", status: document.getElementById("apkStatusInput").value, category: document.getElementById("apkCategoryInput").value, thumbnail: normalizeImgUrl(document.getElementById("apkThumbInput").value), direct_url: directUrl, video_url: document.getElementById("apkVideoUrlInput").value.trim(), require_bypass: document.getElementById("apkRequireBypassInput").checked, bypass_mode: document.getElementById("apkBypassModeInput").value, shortlink_url: document.getElementById("apkShortlinkUrlInput").value.trim(), bypass_seconds: parseInt(document.getElementById("apkBypassSecondsInput").value) || 20, desc: document.getElementById("apkDescInput").value.trim(), downloads: existing ? (existing.downloads || 0) : 0, created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString() };
+            (editId ? db.ref("apks/" + editId).update(payload) : db.ref("apks").push(payload)).then(() => { resetApkAdminForm(); showToast("Đã lưu APK!", "success"); });
+        }
+        function editApkItem(id) {
+            const apk = allApks.find(a => a.id === id); if (!apk) return;
+            document.getElementById("editApkFirebaseId").value = apk.id; document.getElementById("apkTitleInput").value = apk.title || "";
+            document.getElementById("apkVersionInput").value = apk.version || ""; document.getElementById("apkSizeInput").value = apk.size || "";
+            document.getElementById("apkStatusInput").value = apk.status || "active"; document.getElementById("apkCategoryInput").value = apk.category || "Roblox Executor";
+            document.getElementById("apkThumbInput").value = apk.thumbnail || ""; document.getElementById("apkDirectUrlInput").value = apk.direct_url || "";
+            document.getElementById("apkVideoUrlInput").value = apk.video_url || ""; document.getElementById("apkRequireBypassInput").checked = !!apk.require_bypass;
+            document.getElementById("apkBypassModeInput").value = apk.bypass_mode || "shortlink"; document.getElementById("apkShortlinkUrlInput").value = apk.shortlink_url || "";
+            document.getElementById("apkBypassSecondsInput").value = apk.bypass_seconds || 20; document.getElementById("apkDescInput").value = apk.desc || "";
+            toggleApkBypassFields(); document.getElementById("apkFormHeading").textContent = "✏️ Chỉnh Sửa APK"; document.getElementById("apkSaveBtnText").textContent = "LƯU THAY ĐỔI APK";
+            document.getElementById("cancelEditApkBtn").style.display = "inline-flex";
+        }
+        function resetApkAdminForm() {
+            document.getElementById("editApkFirebaseId").value = "";
+            ["apkTitleInput", "apkVersionInput", "apkSizeInput", "apkThumbInput", "apkDirectUrlInput", "apkVideoUrlInput", "apkShortlinkUrlInput", "apkDescInput"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById("apkRequireBypassInput").checked = false; toggleApkBypassFields();
+            document.getElementById("apkFormHeading").textContent = "➕ Đăng File APK / Mod Mới"; document.getElementById("apkSaveBtnText").textContent = "ĐĂNG FILE APK LÊN KHO";
+            document.getElementById("cancelEditApkBtn").style.display = "none";
+        }
+        function deleteApkItemById(id) { if (isAdminLogged && id) db.ref("apks/" + id).remove().then(() => showToast("Đã xóa APK!", "info")); }
+        function renderAdminApksList() {
+            const box = document.getElementById("adminApksListContainer"); if (!box) return;
+            box.innerHTML = allApks.map(apk => `<div class="device-row"><div><b>${apk.title}</b> (${apk.version || 'v1.0'})</div><div style="display:flex; gap:6px;"><button class="btn btn-cyan btn-sm" onclick="editApkItem('${apk.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteApkItemById('${apk.id}')">Xóa</button></div></div>`).join("") || `<div style="color:var(--text-sub); text-align:center; padding:20px;">Chưa có APK nào.</div>`;
+        }
+
         function renderAdminTaskEditor() {
-            document.getElementById("adminTaskEditorContainer").innerHTML = draftTasks.map((t, i) => `
-                <div class="device-row">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <div class="task-icon" style="width:32px; height:32px; font-size:0.9rem;">${getTaskIconHtml(t.icon)}</div>
-                        <div>
-                            <b>${t.title}</b> <span class="badge badge-unused" style="margin-left:5px;">${getTaskTypeLabel(t.icon)}</span>
-                            <div style="font-size:0.72rem; color:var(--cyber-cyan); word-break:break-all;">${t.url}</div>
-                        </div>
-                    </div>
-                    <button class="btn btn-danger btn-sm" onclick="removeDraftTaskByIndex(${i})">Xóa</button>
-                </div>`).join("");
+            document.getElementById("adminTaskEditorContainer").innerHTML = draftTasks.map((t, i) => `<div class="device-row"><div><b>${t.title}</b> <span class="badge badge-unused">${getTaskTypeLabel(t.icon)}</span><div style="font-size:0.72rem; color:var(--cyber-cyan);">${t.url}</div></div><button class="btn btn-danger btn-sm" onclick="removeDraftTaskByIndex(${i})">Xóa</button></div>`).join("");
         }
-        function removeDraftTaskByIndex(i) {
-            draftTasks.splice(i, 1);
-            renderAdminTaskEditor();
-        }
+        function removeDraftTaskByIndex(i) { draftTasks.splice(i, 1); renderAdminTaskEditor(); }
         function addTaskToConfig() {
-            const title = document.getElementById("newTaskTitleInput").value.trim();
-            let url = document.getElementById("newTaskUrlInput").value.trim();
-            if (!title || !url) return showToast("Nhập đủ tên nhiệm vụ và đường link!", "error");
+            const title = document.getElementById("newTaskTitleInput").value.trim(); let url = document.getElementById("newTaskUrlInput").value.trim();
+            if (!title || !url) return showToast("Nhập đủ tên nhiệm vụ và link!", "error");
             if (!/^https?:\/\//i.test(url)) url = "https://" + url;
             draftTasks.push({ title, url, icon: document.getElementById("newTaskIconInput").value });
             document.getElementById("newTaskTitleInput").value = ""; document.getElementById("newTaskUrlInput").value = "";
             renderAdminTaskEditor();
-            showToast("Đã thêm vào danh sách tạm, nhớ bấm Lưu Cấu Hình!", "info");
         }
         function saveTaskConfigToFirebase() {
             const hubUrl = document.getElementById("cfgTargetHubUrl").value.trim() || DEFAULT_HUB_URL;
-            const whUrl = document.getElementById("cfgWebhookUrl").value.trim();
-            const whEnabled = document.getElementById("cfgWebhookNotifyEnabled").checked;
-            taskConfig.webhookUrl = whUrl;
-            taskConfig.webhookNotifyEnabled = whEnabled;
-            db.ref("settings/getkey").update({
-                tasks: draftTasks,
-                freeDuration: document.getElementById("cfgFreeDuration").value,
-                freeDevices: document.getElementById("cfgFreeDevices").value,
-                waitSeconds: parseInt(document.getElementById("cfgWaitSeconds").value) || 60,
-                cooldownMinutes: parseInt(document.getElementById("cfgCooldownMinutes").value) || 0,
-                webhookUrl: whUrl,
-                webhookNotifyEnabled: whEnabled,
-                targetHubUrl: hubUrl
-            }).then(() => {
-                showToast("Đã lưu cấu hình nhiệm vụ & Discord!", "success");
-            });
+            const whUrl = document.getElementById("cfgWebhookUrl").value.trim(), whEnabled = document.getElementById("cfgWebhookNotifyEnabled").checked;
+            taskConfig.webhookUrl = whUrl; taskConfig.webhookNotifyEnabled = whEnabled;
+            db.ref("settings/getkey").update({ tasks: draftTasks, freeDuration: document.getElementById("cfgFreeDuration").value, freeDevices: document.getElementById("cfgFreeDevices").value, waitSeconds: parseInt(document.getElementById("cfgWaitSeconds").value) || 60, cooldownMinutes: parseInt(document.getElementById("cfgCooldownMinutes").value) || 0, webhookUrl: whUrl, webhookNotifyEnabled: whEnabled, targetHubUrl: hubUrl })
+                .then(() => showToast("Đã lưu cấu hình nhiệm vụ & Discord!", "success"));
         }
-
         async function testDiscordWebhook() {
             const u = document.getElementById("cfgWebhookUrl").value.trim();
             if (!u.startsWith("https://discord.com/api/webhooks/")) return showToast("Webhook không hợp lệ!", "error");
@@ -3318,10 +3124,7 @@
         function renderAdminContactsEditor() {
             document.getElementById("adminContactsListBox").innerHTML = draftContacts.map((c, i) => `<div class="device-row"><div><b>${c.label || c.app}</b> • ${c.url}</div><button class="btn btn-danger btn-sm" onclick="removeDraftContactByIndex(${i})">Xóa</button></div>`).join("");
         }
-        function removeDraftContactByIndex(i) {
-            draftContacts.splice(i, 1);
-            renderAdminContactsEditor();
-        }
+        function removeDraftContactByIndex(i) { draftContacts.splice(i, 1); renderAdminContactsEditor(); }
         function addAdminContactItem() {
             const app = document.getElementById("newContactAppSelect").value, label = document.getElementById("newContactLabelInput").value.trim();
             let url = document.getElementById("newContactUrlInput").value.trim();
@@ -3339,7 +3142,26 @@
 
         db.ref("settings/getkey").on("value", snap => {
             const d = snap.val();
-            if (d && typeof d === "object") taskConfig = Object.assign(taskConfig, d);
+            if (d && typeof d === "object") {
+                taskConfig = Object.assign(taskConfig, d);
+                const mInp = document.getElementById("cfgMusicUrlInput");
+                if (mInp && document.activeElement !== mInp && typeof d.musicUrl === "string") {
+                    mInp.value = d.musicUrl;
+                }
+                const mTitleInp = document.getElementById("cfgMusicTitleInput");
+                if (mTitleInp && document.activeElement !== mTitleInp && typeof d.musicTitle === "string") {
+                    mTitleInp.value = d.musicTitle;
+                }
+                const bgModeSel = document.getElementById("cfgBgMode");
+                if (bgModeSel && document.activeElement !== bgModeSel && typeof d.bgMode === "string") {
+                    bgModeSel.value = d.bgMode;
+                }
+                const bgUrlInp = document.getElementById("cfgBgUrl");
+                if (bgUrlInp && document.activeElement !== bgUrlInp && typeof d.bgUrl === "string") {
+                    bgUrlInp.value = d.bgUrl;
+                }
+                toggleBgPreviewInput();
+            }
             applyGlobalAppearance();
             renderFooterContactsAndPartner();
             document.getElementById("descWaitSec").textContent = (taskConfig.waitSeconds || 60) + " giây";
@@ -3388,6 +3210,6 @@
                 listenAdminData();
             }
         });
-    </script>
+</script>
 </body>
 </html>

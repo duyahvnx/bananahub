@@ -1,5 +1,5 @@
 -- ============================================================================
--- DUYAH VNX • DYNAMIC ISLAND PILL + MIDNIGHT CYAN + PLAYER AVATAR + BLUR UI
+-- DUYAH VNX • DYNAMIC ISLAND PILL + WEB SYNC + BLEND (SAFE BUILD)
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -7,6 +7,7 @@ local okBoot, bootErr = pcall(function()
 	local UserInputService = game:GetService("UserInputService")
 	local TweenService = game:GetService("TweenService")
 	local Lighting = game:GetService("Lighting")
+	local RunService = game:GetService("RunService")
 	local CoreGui = game:GetService("CoreGui")
 
 	local _ENV = (getgenv and getgenv()) or (getrenv and getrenv()) or getfenv()
@@ -16,16 +17,20 @@ local okBoot, bootErr = pcall(function()
 		BrandSub = "DYNAMIC ISLAND • LICENSE SYSTEM",
 		FallbackLogoUrl = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg",
 
-		-- Khoảng cách từ mép trên màn hình xuống viên thuốc (không sát mép)
 		IslandTopOffset = 12,
+		EnableBlendColors = true,
+		DefaultMenuVideoUrl = "",
+		MenuVideoShadeTransparency = 0.44,
+		MenuBlendBgTransparency = 0.24,
 
-		-- Có thể điền key dự phòng trực tiếp ở đây nếu không truyền qua getgenv().Key
 		PresetKey = "",
 		AutoLaunchWithKey = true,
 
-		-- Bảng màu Midnight Cyan dịu mắt, không nhuộm đỏ toàn bộ chữ
 		Theme = {
 			IslandBg = Color3.fromRGB(7, 9, 15),
+			SensorBg = Color3.fromRGB(13, 17, 34),
+			LensCore = Color3.fromRGB(56, 189, 248),
+			LensGlint = Color3.fromRGB(186, 230, 253),
 			CardBg = Color3.fromRGB(11, 15, 25),
 			PanelBg = Color3.fromRGB(18, 25, 40),
 			InputBg = Color3.fromRGB(14, 20, 33),
@@ -37,7 +42,14 @@ local okBoot, bootErr = pcall(function()
 			TextMain = Color3.fromRGB(248, 250, 252),
 			TextSub = Color3.fromRGB(148, 163, 184),
 			BtnLaunchBg = Color3.fromRGB(14, 165, 233),
-			BtnLaunchText = Color3.fromRGB(255, 255, 255)
+			BtnLaunchText = Color3.fromRGB(255, 255, 255),
+			BlendPalette = {
+				Color3.fromRGB(45, 212, 191),
+				Color3.fromRGB(167, 139, 250),
+				Color3.fromRGB(244, 114, 182),
+				Color3.fromRGB(56, 189, 248),
+				Color3.fromRGB(129, 140, 248)
+			}
 		},
 
 		GetKeyWebUrl = "https://duyahvnx.github.io/bananahub/",
@@ -47,14 +59,121 @@ local okBoot, bootErr = pcall(function()
 
 		SaveFileName = "duyah_firebase_key.json",
 		DeviceIdFile = "duyah_device_id.txt",
+		MenuMp4CacheFile = "duyah_menu_bg.mp4",
 		AutoLoadOnTeleport = true,
 		SyncIntervalSeconds = 20,
 		MarkAsUsedOnSuccess = true,
 		EnforceDeviceLimit = true
 	}
 
+	local blendStrokes = {}
+	local blendFills = {}
+	local blendGradients = {}
+
 	local function trimKey(val)
 		return tostring(val or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	end
+
+	local function hexToColor3(hexStr, fallback)
+		local clean = trimKey(hexStr):gsub("^#", "")
+		if #clean ~= 6 or clean:match("[^0-9a-fA-F]") then
+			return fallback
+		end
+		local n = tonumber(clean, 16)
+		if not n then return fallback end
+		return Color3.fromRGB(
+			math.floor(n / 65536) % 256,
+			math.floor(n / 256) % 256,
+			n % 256
+		)
+	end
+
+	local function isValidMp4Url(url)
+		local u = trimKey(url)
+		if u == "" then return false end
+		if u:find("^rbxassetid://") then return true end
+		local noQuery = u:split("?")[1]:lower()
+		return noQuery:sub(-4) == ".mp4"
+	end
+
+	if not _ENV.DuyAhBlendLoopRunning then
+		_ENV.DuyAhBlendLoopRunning = true
+		task.spawn(function()
+			local palette = Config.Theme.BlendPalette
+			local count = #palette
+			local pos = 0
+			local rot = 0
+
+			while true do
+				if Config.EnableBlendColors then
+					pos = (pos + 0.0035) % count
+					rot = (rot + 0.35) % 360
+
+					local i1 = math.floor(pos) + 1
+					local i2 = (i1 % count) + 1
+					local frac = pos - math.floor(pos)
+					local smoothT = frac * frac * (3 - 2 * frac)
+
+					local cMain = palette[i1]:Lerp(palette[i2], smoothT)
+					local cShift = palette[(i1 % count) + 1]:Lerp(palette[(i2 % count) + 1], smoothT)
+
+					for s, _ in pairs(blendStrokes) do
+						if s and s.Parent then
+							s.Color = cMain
+						else
+							blendStrokes[s] = nil
+						end
+					end
+
+					for f, _ in pairs(blendFills) do
+						if f and f.Parent then
+							f.BackgroundColor3 = cShift
+						else
+							blendFills[f] = nil
+						end
+					end
+
+					for g, _ in pairs(blendGradients) do
+						if g and g.Parent then
+							g.Rotation = rot
+						else
+							blendGradients[g] = nil
+						end
+					end
+				end
+
+				RunService.Heartbeat:Wait()
+			end
+		end)
+	end
+
+	local function registerBlendStroke(inst)
+		if inst then
+			if Config.EnableBlendColors then
+				blendStrokes[inst] = true
+			else
+				inst.Color = Config.Theme.PrimaryAccent
+			end
+		end
+		return inst
+	end
+
+	local function registerBlendFill(inst)
+		if inst then
+			if Config.EnableBlendColors then
+				blendFills[inst] = true
+			else
+				inst.BackgroundColor3 = Config.Theme.BtnLaunchBg
+			end
+		end
+		return inst
+	end
+
+	local function registerBlendGradient(inst)
+		if inst and Config.EnableBlendColors then
+			blendGradients[inst] = true
+		end
+		return inst
 	end
 
 	local function getPresetKey()
@@ -183,6 +302,43 @@ local okBoot, bootErr = pcall(function()
 		return false, tostring(res or "HttpGet failed")
 	end
 
+	local function syncWebConfigOnly()
+		local ok, body = safeHttpGetNoCache(Config.FirebaseBaseUrl .. "/settings/getkey.json")
+		if ok and trimKey(body) ~= "null" then
+			local okJ, cfg = pcall(function()
+				return HttpService:JSONDecode(body)
+			end)
+			if okJ and type(cfg) == "table" then
+				if trimKey(cfg.menuBrandName or "") ~= "" then
+					Config.BrandName = trimKey(cfg.menuBrandName)
+				end
+				if trimKey(cfg.menuHubUrl or "") ~= "" then
+					Config.TargetHubUrl = trimKey(cfg.menuHubUrl)
+				end
+				if cfg.menuBgColor and trimKey(cfg.menuBgColor) ~= "" then
+					local bgCol = hexToColor3(cfg.menuBgColor, Config.Theme.CardBg)
+					Config.Theme.CardBg = bgCol
+					Config.Theme.IslandBg = bgCol
+				end
+				if cfg.menuAccentColor and trimKey(cfg.menuAccentColor) ~= "" then
+					local accCol = hexToColor3(cfg.menuAccentColor, Config.Theme.PrimaryAccent)
+					Config.Theme.PrimaryAccent = accCol
+					Config.Theme.LensCore = accCol
+					Config.Theme.BtnLaunchBg = accCol
+				end
+				if tonumber(cfg.menuBlendTrans) then
+					Config.MenuBlendBgTransparency = math.clamp(tonumber(cfg.menuBlendTrans) / 100, 0.05, 0.7)
+				end
+				if tonumber(cfg.menuVideoShade) then
+					Config.MenuVideoShadeTransparency = math.clamp(tonumber(cfg.menuVideoShade) / 100, 0.15, 0.85)
+				end
+				if cfg.menuEnableBlend ~= nil then
+					Config.EnableBlendColors = not not cfg.menuEnableBlend
+				end
+			end
+		end
+	end
+
 	local function resolvePlayerAvatarAsset()
 		local lp = Players.LocalPlayer
 		if lp and lp.UserId and lp.UserId > 0 then
@@ -250,250 +406,6 @@ local okBoot, bootErr = pcall(function()
 		end)
 	end
 
-	local ViToEnPairs = {
-		{ "Lần xuất hiện tiếp theo của Fist of Darkness hoặc God's Chalice", "Next spawn of Fist of Darkness or God's Chalice" },
-		{ "Lần xuất hiện tiếp theo của", "Next spawn of" },
-		{ "Trái, đột kích và hầm ngục", "Fruit, Raid & Dungeon" },
-		{ "Dịch chuyển đến Biển 1", "Teleport to Sea 1" },
-		{ "Dịch chuyển đến Biển 2", "Teleport to Sea 2" },
-		{ "Dịch chuyển đến Biển 3", "Teleport to Sea 3" },
-		{ "Trạng thái và máy chủ", "Status & Server" },
-		{ "Chọn và giữ kỹ năng", "Select & Hold Skills" },
-		{ "Các kiểu cày khác", "Other Farm Modes" },
-		{ "Cửa hàng tổng hợp", "General Shop" },
-		{ "Đổi tộc ngẫu nhiên", "Random Race Reroll" },
-		{ "Mua Dual Flintlock", "Buy Dual Flintlock" },
-		{ "Thời gian máy chủ", "Server Time" },
-		{ "Thời gian chơi", "Play Time" },
-		{ "Cài đặt cày", "Farm Settings" },
-		{ "Cày kết hợp", "Combo Farm" },
-		{ "Sự kiện biển", "Sea Events" },
-		{ "Bắt đầu cày", "Start Farm" },
-		{ "Đảo Ảo Ảnh", "Mirage Island" },
-		{ "Trái ác quỷ", "Devil Fruit" },
-		{ "Chọn vũ khí", "Select Weapon" },
-		{ "Đánh quái gần", "Kill Aura / Farm Nearby" },
-		{ "Tự động cày", "Auto Farm" },
-		{ "Cửa hàng", "Shop" },
-		{ "Nhân vật", "Player" },
-		{ "Trạng thái", "Status" },
-		{ "Săn Elite", "Elite Hunter" },
-		{ "Mắt Tyrant", "Tyrant Eyes" },
-		{ "Đổi mã", "Redeem Codes" },
-		{ "Cài đặt", "Settings" },
-		{ "Đột kích", "Raid" },
-		{ "Hầm ngục", "Dungeon" },
-		{ "Dịch chuyển", "Teleport" },
-		{ "Tự động", "Auto" },
-		{ "Vũ khí", "Weapon" },
-		{ "Kỹ năng", "Skill" },
-		{ "Cấp độ", "Level" },
-		{ "Máy chủ", "Server" },
-		{ "Cày", "Farm" },
-		{ "Mua", "Buy" },
-		{ "giờ", "h" },
-		{ "phút", "m" },
-		{ "giây", "s" }
-	}
-
-	local function escapePattern(s)
-		return s:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1")
-	end
-
-	local function translateAndBrandText(rawText)
-		local txt = tostring(rawText or "")
-		if txt == "" then return txt end
-
-		txt = txt:gsub("[Bb]anana%s*[Cc]at%s*[Hh]ub", Config.BrandName)
-		txt = txt:gsub("[Bb]anana%s*[Hh]ub", Config.BrandName)
-
-		for _, pair in ipairs(ViToEnPairs) do
-			if string.find(txt, pair[1], 1, true) then
-				txt = txt:gsub(escapePattern(pair[1]), pair[2])
-			end
-		end
-
-		return txt
-	end
-
-	local function toMidnightThemeColor(c, isTextOrStroke)
-		local _, s, v = c:ToHSV()
-		if s > 0.28 then
-			if isTextOrStroke then
-				return (v > 0.75) and Config.Theme.TextMain or Config.Theme.PrimaryAccent
-			else
-				return (v > 0.55) and Config.Theme.PrimaryAccent or Config.Theme.PanelBg
-			end
-		end
-		return c
-	end
-
-	local function snapshotExecutorGuis()
-		local existing = setmetatable({}, { __mode = "k" })
-		for _, container in ipairs(getExecutorContainers()) do
-			for _, child in ipairs(container:GetChildren()) do
-				if child:IsA("ScreenGui") then
-					existing[child] = true
-				end
-			end
-		end
-		return existing
-	end
-
-	local function applyBrandAndMidnightTheme(customAssetUri, preExistingGuis)
-		if _ENV.DuyAhBrandHooked then return end
-		_ENV.DuyAhBrandHooked = true
-
-		local hookedText = setmetatable({}, { __mode = "k" })
-		local hookedImages = setmetatable({}, { __mode = "k" })
-		local hubScreenGuis = setmetatable({}, { __mode = "k" })
-		local knownLogoAssetIds = {}
-
-		local function isSmallLogoIcon(imgObj)
-			local cur = tostring(imgObj.Image or "")
-			if cur == "" or cur == customAssetUri then return false end
-			if string.find(cur, "^rbxasset://") or string.find(cur, "^rbxthumb://") then
-				return false
-			end
-			if imgObj.ScaleType == Enum.ScaleType.Slice or imgObj.ScaleType == Enum.ScaleType.Tile then
-				return false
-			end
-
-			local sz = imgObj.AbsoluteSize
-			if sz.X == 0 and sz.Y == 0 then
-				local ud = imgObj.Size
-				if ud.X.Scale == 0 and ud.Y.Scale == 0 then
-					sz = Vector2.new(ud.X.Offset, ud.Y.Offset)
-				elseif imgObj.Parent and imgObj.Parent:IsA("GuiObject") then
-					sz = imgObj.Parent.AbsoluteSize
-				end
-			end
-
-			if sz.X >= 22 and sz.X <= 85 and sz.Y >= 22 and sz.Y <= 85 then
-				return math.abs(sz.X - sz.Y) <= 10
-			end
-			return false
-		end
-
-		local function replaceLogoOnly(imgObj)
-			if not customAssetUri then return end
-			local cur = tostring(imgObj.Image or "")
-			if cur == "" or cur == customAssetUri then return end
-
-			if knownLogoAssetIds[cur] or isSmallLogoIcon(imgObj) then
-				knownLogoAssetIds[cur] = true
-				imgObj.Image = customAssetUri
-				if not hookedImages[imgObj] then
-					hookedImages[imgObj] = true
-					imgObj:GetPropertyChangedSignal("Image"):Connect(function()
-						if tostring(imgObj.Image or "") ~= customAssetUri then
-							imgObj.Image = customAssetUri
-						end
-					end)
-				end
-			elseif not hookedImages[imgObj] then
-				hookedImages[imgObj] = true
-				imgObj:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-					if tostring(imgObj.Image or "") ~= customAssetUri and isSmallLogoIcon(imgObj) then
-						knownLogoAssetIds[tostring(imgObj.Image or "")] = true
-						imgObj.Image = customAssetUri
-					end
-				end)
-			end
-		end
-
-		local function styleHubObjectMidnight(obj)
-			if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
-				obj.TextColor3 = toMidnightThemeColor(obj.TextColor3, true)
-				if obj.BackgroundTransparency < 1 then
-					obj.BackgroundColor3 = toMidnightThemeColor(obj.BackgroundColor3, false)
-				end
-			elseif obj:IsA("Frame") or obj:IsA("ScrollingFrame") then
-				if obj.BackgroundTransparency < 1 then
-					local sz = obj.AbsoluteSize
-					local isThinLine = (sz.Y > 0 and sz.Y <= 4) or (sz.X > 0 and sz.X <= 4)
-					obj.BackgroundColor3 = toMidnightThemeColor(obj.BackgroundColor3, isThinLine)
-				end
-			elseif obj:IsA("UIStroke") then
-				obj.Color = toMidnightThemeColor(obj.Color, true)
-			elseif obj:IsA("UIGradient") then
-				obj.Color = ColorSequence.new({
-					ColorSequenceKeypoint.new(0, Config.Theme.PrimaryAccent),
-					ColorSequenceKeypoint.new(1, Config.Theme.SecondaryAccent)
-				})
-			end
-		end
-
-		local function patchHubDescendant(obj)
-			local parentGui = obj:FindFirstAncestorWhichIsA("ScreenGui")
-			if not parentGui
-				or parentGui.Name == "FirebaseKeySystemGui"
-				or parentGui.Name == "DuyAhLoadingBarGui"
-				or parentGui.Name == "DuyAhDynamicIslandGui"
-			then
-				return
-			end
-
-			if preExistingGuis and not preExistingGuis[parentGui] then
-				hubScreenGuis[parentGui] = true
-			end
-
-			if not hubScreenGuis[parentGui] then
-				return
-			end
-
-			if obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
-				replaceLogoOnly(obj)
-				return
-			end
-
-			if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
-				local currentText = tostring(obj.Text or "")
-				local updated = translateAndBrandText(currentText)
-				if updated ~= currentText then
-					obj.Text = updated
-				end
-
-				if not hookedText[obj] then
-					hookedText[obj] = true
-					obj:GetPropertyChangedSignal("Text"):Connect(function()
-						local t = tostring(obj.Text or "")
-						local nextText = translateAndBrandText(t)
-						if nextText ~= t then
-							obj.Text = nextText
-						end
-						pcall(styleHubObjectMidnight, obj)
-					end)
-				end
-			end
-
-			pcall(styleHubObjectMidnight, obj)
-		end
-
-		for _, container in ipairs(getExecutorContainers()) do
-			for _, desc in ipairs(container:GetDescendants()) do
-				pcall(patchHubDescendant, desc)
-			end
-			container.DescendantAdded:Connect(function(desc)
-				task.defer(function()
-					pcall(patchHubDescendant, desc)
-				end)
-			end)
-		end
-
-		task.spawn(function()
-			local deadline = os.clock() + 15
-			while os.clock() < deadline do
-				for _, container in ipairs(getExecutorContainers()) do
-					for _, desc in ipairs(container:GetDescendants()) do
-						pcall(patchHubDescendant, desc)
-					end
-				end
-				task.wait(0.4)
-			end
-		end)
-	end
-
 	local function createDynamicIslandHud(uiParent, avatarUri)
 		for _, c in ipairs(getExecutorContainers()) do
 			local old = c:FindFirstChild("DuyAhDynamicIslandGui")
@@ -511,9 +423,9 @@ local okBoot, bootErr = pcall(function()
 		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 		local topPad = Config.IslandTopOffset or 12
 
-		local pillW = isMobile and 136 or 154
-		local pillH = isMobile and 30 or 32
-		local expW = isMobile and 430 or 548
+		local pillW = isMobile and 156 or 176
+		local pillH = isMobile and 32 or 34
+		local expW = isMobile and 434 or 552
 		local expH = isMobile and 42 or 44
 
 		local island = Instance.new("Frame")
@@ -521,7 +433,7 @@ local okBoot, bootErr = pcall(function()
 		island.Size = UDim2.new(0, pillW, 0, pillH)
 		island.Position = UDim2.new(0.5, -math.floor(pillW / 2), 0, topPad)
 		island.BackgroundColor3 = Config.Theme.IslandBg
-		island.BackgroundTransparency = 0.04
+		island.BackgroundTransparency = 0.03
 		island.BorderSizePixel = 0
 		island.ClipsDescendants = true
 		island.Parent = hudGui
@@ -531,26 +443,40 @@ local okBoot, bootErr = pcall(function()
 		corner.Parent = island
 
 		local stroke = Instance.new("UIStroke")
-		stroke.Thickness = 1.4
+		stroke.Thickness = 1.5
 		stroke.Color = Config.Theme.PrimaryAccent
 		stroke.Parent = island
+		registerBlendStroke(stroke)
 
-		local strokeGrad = Instance.new("UIGradient")
-		strokeGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Config.Theme.PrimaryAccent),
-			ColorSequenceKeypoint.new(0.5, Config.Theme.SecondaryAccent),
-			ColorSequenceKeypoint.new(1, Config.Theme.PrimaryAccent)
-		})
-		strokeGrad.Parent = stroke
+		-- Cụm cảm biến camera góc phải viên thuốc
+		local sensorRing = Instance.new("Frame")
+		sensorRing.Name = "CameraSensor"
+		sensorRing.Size = UDim2.new(0, 22, 0, 22)
+		sensorRing.Position = UDim2.new(1, -28, 0.5, -11)
+		sensorRing.BackgroundColor3 = Config.Theme.SensorBg
+		sensorRing.BorderSizePixel = 0
+		sensorRing.ZIndex = 6
+		sensorRing.Parent = island
+		Instance.new("UICorner", sensorRing).CornerRadius = UDim.new(1, 0)
 
-		task.spawn(function()
-			local rot = 0
-			while hudGui and hudGui.Parent do
-				rot = (rot + 3) % 360
-				strokeGrad.Rotation = rot
-				task.wait(0.04)
-			end
-		end)
+		local lensCore = Instance.new("Frame")
+		lensCore.Size = UDim2.new(0, 8, 0, 8)
+		lensCore.Position = UDim2.new(0.5, -4, 0.5, -4)
+		lensCore.BackgroundColor3 = Config.Theme.LensCore
+		lensCore.BorderSizePixel = 0
+		lensCore.ZIndex = 7
+		lensCore.Parent = sensorRing
+		Instance.new("UICorner", lensCore).CornerRadius = UDim.new(1, 0)
+		registerBlendFill(lensCore)
+
+		local lensGlint = Instance.new("Frame")
+		lensGlint.Size = UDim2.new(0, 3, 0, 3)
+		lensGlint.Position = UDim2.new(0.5, -3, 0.5, -3)
+		lensGlint.BackgroundColor3 = Config.Theme.LensGlint
+		lensGlint.BorderSizePixel = 0
+		lensGlint.ZIndex = 8
+		lensGlint.Parent = sensorRing
+		Instance.new("UICorner", lensGlint).CornerRadius = UDim.new(1, 0)
 
 		local hitBtn = Instance.new("TextButton")
 		hitBtn.Name = "IslandToggleButton"
@@ -558,13 +484,13 @@ local okBoot, bootErr = pcall(function()
 		hitBtn.BackgroundTransparency = 1
 		hitBtn.Text = ""
 		hitBtn.AutoButtonColor = false
-		hitBtn.ZIndex = 10
+		hitBtn.ZIndex = 12
 		hitBtn.Parent = island
 
 		local compactRow = Instance.new("Frame")
 		compactRow.Name = "CompactView"
-		compactRow.Size = UDim2.new(1, -14, 1, 0)
-		compactRow.Position = UDim2.new(0, 7, 0, 0)
+		compactRow.Size = UDim2.new(1, -40, 1, 0)
+		compactRow.Position = UDim2.new(0, 8, 0, 0)
 		compactRow.BackgroundTransparency = 1
 		compactRow.Parent = island
 
@@ -589,7 +515,7 @@ local okBoot, bootErr = pcall(function()
 
 		local expandedRow = Instance.new("Frame")
 		expandedRow.Name = "ExpandedView"
-		expandedRow.Size = UDim2.new(1, -16, 1, 0)
+		expandedRow.Size = UDim2.new(1, -44, 1, 0)
 		expandedRow.Position = UDim2.new(0, 8, 0, 0)
 		expandedRow.BackgroundTransparency = 1
 		expandedRow.Visible = false
@@ -607,6 +533,7 @@ local okBoot, bootErr = pcall(function()
 		avtStroke.Thickness = 1.3
 		avtStroke.Color = Config.Theme.PrimaryAccent
 		avtStroke.Parent = avtHolder
+		registerBlendStroke(avtStroke)
 
 		if avatarUri then
 			local avtImg = Instance.new("ImageLabel")
@@ -619,7 +546,7 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		local statsFrame = Instance.new("Frame")
-		statsFrame.Size = UDim2.new(1, -56, 1, 0)
+		statsFrame.Size = UDim2.new(1, -36, 1, 0)
 		statsFrame.Position = UDim2.new(0, 36, 0, 0)
 		statsFrame.BackgroundTransparency = 1
 		statsFrame.Parent = expandedRow
@@ -654,16 +581,6 @@ local okBoot, bootErr = pcall(function()
 		local sep3 = makeStatLabel("•", Config.Theme.TextSub)
 		local fragLbl = makeStatLabel("ƒ ---", Config.Theme.FragColor)
 		local _ = { sep1, sep2, sep3 }
-
-		local collapseHint = Instance.new("TextLabel")
-		collapseHint.Size = UDim2.new(0, 18, 1, 0)
-		collapseHint.Position = UDim2.new(1, -18, 0, 0)
-		collapseHint.BackgroundTransparency = 1
-		collapseHint.TextColor3 = Config.Theme.TextSub
-		applySafeFont(collapseHint, "BuilderSans", Enum.Font.SourceSansBold)
-		collapseHint.TextSize = 11
-		collapseHint.Text = "▴"
-		collapseHint.Parent = expandedRow
 
 		local isExpanded = false
 		local pinnedOpen = false
@@ -1043,7 +960,7 @@ local okBoot, bootErr = pcall(function()
 				if not currentKey then break end
 
 				local stillValid, reason = verifyKeyFromFirebase(currentKey, false)
-				if not stillValid then
+				if not stillValid and (reason == "This key has been BANNED." or reason == "This key has expired." or reason == "Key does not exist or has been deleted.") then
 					clearSavedKey()
 					_ENV.DuyAhHubLoaded = false
 					_ENV.KeySyncLoopStarted = false
@@ -1100,13 +1017,7 @@ local okBoot, bootErr = pcall(function()
 		st.Thickness = 1.6
 		st.Color = Config.Theme.PrimaryAccent
 		st.Parent = box
-
-		local stGrad = Instance.new("UIGradient")
-		stGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Config.Theme.PrimaryAccent),
-			ColorSequenceKeypoint.new(1, Config.Theme.SecondaryAccent)
-		})
-		stGrad.Parent = st
+		registerBlendStroke(st)
 
 		local avtFrame = Instance.new("Frame")
 		avtFrame.Size = UDim2.new(0, 42, 0, 42)
@@ -1120,6 +1031,7 @@ local okBoot, bootErr = pcall(function()
 		avtStroke.Thickness = 1.6
 		avtStroke.Color = Config.Theme.PrimaryAccent
 		avtStroke.Parent = avtFrame
+		registerBlendStroke(avtStroke)
 
 		if avatarUri then
 			local img = Instance.new("ImageLabel")
@@ -1167,13 +1079,7 @@ local okBoot, bootErr = pcall(function()
 		fill.BorderSizePixel = 0
 		fill.Parent = track
 		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
-
-		local fillGrad = Instance.new("UIGradient")
-		fillGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Config.Theme.PrimaryAccent),
-			ColorSequenceKeypoint.new(1, Config.Theme.SecondaryAccent)
-		})
-		fillGrad.Parent = fill
+		registerBlendFill(fill)
 
 		local pctText = Instance.new("TextLabel")
 		pctText.Size = UDim2.new(1, -32, 0, 16)
@@ -1197,20 +1103,28 @@ local okBoot, bootErr = pcall(function()
 
 		local function finishAndClose()
 			setPct(100, "Completed! Launching Hub...")
-			task.wait(0.35)
+			task.wait(0.3)
 			setScreenBlur(false)
 			if backdrop and backdrop.Parent then
-				TweenService:Create(backdrop, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				TweenService:Create(backdrop, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 					BackgroundTransparency = 1
 				}):Play()
-				task.wait(0.22)
+				task.wait(0.2)
 			end
 			if barGui and barGui.Parent then
 				barGui:Destroy()
 			end
 		end
 
-		return { SetPct = setPct, Close = finishAndClose }
+		return {
+			SetPct = setPct,
+			Close = finishAndClose,
+			RefreshTheme = function()
+				box.BackgroundColor3 = Config.Theme.CardBg
+				title.Text = Config.BrandName .. " • Initializing"
+				lbl.TextColor3 = Config.Theme.PrimaryAccent
+			end
+		}
 	end
 
 	local function openDuyAhHub(uiParent, logoAssetUri)
@@ -1219,19 +1133,14 @@ local okBoot, bootErr = pcall(function()
 
 		task.spawn(function()
 			local bar = showBlurredLoadingOverlay(uiParent, logoAssetUri)
-			bar.SetPct(18, "Checking game & PlayerGui...")
+			bar.SetPct(20, "Checking game & PlayerGui...")
 			waitForGameAndPlayerGui(25)
 
-			bar.SetPct(36, "Setting language & theme...")
-			_ENV.Language = "English"
-			_ENV.Lang = "English"
-			_ENV.language = "English"
-			if _G then
-				_G.Language = "English"
-				_G.Lang = "English"
-			end
+			bar.SetPct(40, "Syncing web style...")
+			pcall(syncWebConfigOnly)
+			bar.RefreshTheme()
 
-			bar.SetPct(62, "Downloading script package...")
+			bar.SetPct(68, "Downloading script package...")
 			local okGet, source = safeHttpGetNoCache(Config.TargetHubUrl)
 			if not okGet then
 				_ENV.DuyAhHubLoaded = false
@@ -1240,7 +1149,7 @@ local okBoot, bootErr = pcall(function()
 				return
 			end
 
-			bar.SetPct(84, "Compiling script...")
+			bar.SetPct(86, "Compiling script...")
 			local fn, syntaxErr = loadstring(source)
 			if type(fn) ~= "function" then
 				_ENV.DuyAhHubLoaded = false
@@ -1249,20 +1158,16 @@ local okBoot, bootErr = pcall(function()
 				return
 			end
 
-			local preGuis = snapshotExecutorGuis()
-			applyBrandAndMidnightTheme(logoAssetUri, preGuis)
 			createDynamicIslandHud(uiParent, logoAssetUri)
+			bar.SetPct(96, "Starting Hub...")
+			bar.Close()
 
-			bar.SetPct(95, "Starting Hub...")
 			task.spawn(function()
 				local okRun, runErr = pcall(fn)
 				if not okRun then
 					warn("[" .. Config.BrandName .. "] Runtime warning:", runErr)
 				end
 			end)
-
-			task.wait(0.45)
-			bar.Close()
 		end)
 	end
 
@@ -1357,14 +1262,7 @@ local okBoot, bootErr = pcall(function()
 		cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		cardStroke.Color = Config.Theme.PrimaryAccent
 		cardStroke.Parent = mainFrame
-
-		local cardGrad = Instance.new("UIGradient")
-		cardGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Config.Theme.PrimaryAccent),
-			ColorSequenceKeypoint.new(0.5, Config.Theme.SecondaryAccent),
-			ColorSequenceKeypoint.new(1, Config.Theme.PrimaryAccent)
-		})
-		cardGrad.Parent = cardStroke
+		registerBlendStroke(cardStroke)
 
 		local topAccent = Instance.new("Frame")
 		topAccent.Size = UDim2.new(1, 0, 0, 3)
@@ -1372,13 +1270,7 @@ local okBoot, bootErr = pcall(function()
 		topAccent.BackgroundColor3 = Config.Theme.PrimaryAccent
 		topAccent.BorderSizePixel = 0
 		topAccent.Parent = mainFrame
-
-		local topGrad = Instance.new("UIGradient")
-		topGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Config.Theme.PrimaryAccent),
-			ColorSequenceKeypoint.new(1, Config.Theme.SecondaryAccent)
-		})
-		topGrad.Parent = topAccent
+		registerBlendFill(topAccent)
 
 		local headerFrame = Instance.new("Frame")
 		headerFrame.Size = UDim2.new(1, -28, 0, 56)
@@ -1398,6 +1290,7 @@ local okBoot, bootErr = pcall(function()
 		ringStroke.Thickness = 1.8
 		ringStroke.Color = Config.Theme.PrimaryAccent
 		ringStroke.Parent = avatarRing
+		registerBlendStroke(ringStroke)
 
 		if logoAssetUri then
 			local avatarImg = Instance.new("ImageLabel")
@@ -1582,6 +1475,7 @@ local okBoot, bootErr = pcall(function()
 		getKeyStroke.Thickness = 1.3
 		getKeyStroke.Color = Config.Theme.PrimaryAccent
 		getKeyStroke.Parent = getKeyBtn
+		registerBlendStroke(getKeyStroke)
 
 		local verifyBtn = Instance.new("TextButton")
 		verifyBtn.Size = UDim2.new(0.55, -5, 1, 0)
@@ -1593,6 +1487,7 @@ local okBoot, bootErr = pcall(function()
 		verifyBtn.Text = "LAUNCH SCRIPT"
 		verifyBtn.Parent = btnRow
 		Instance.new("UICorner", verifyBtn).CornerRadius = UDim.new(0, 10)
+		registerBlendFill(verifyBtn)
 
 		local footerLabel = Instance.new("TextLabel")
 		footerLabel.Size = UDim2.new(1, -28, 0, 20)
@@ -1640,7 +1535,6 @@ local okBoot, bootErr = pcall(function()
 			activateVerifiedSession(uiParent, cleaned, logoAssetUri, screenGui)
 		end)
 
-		-- Tự kiểm tra & mở thẳng nếu có truyền key sẵn và bật AutoLaunchWithKey
 		if shouldAutoLaunch() and trimKey(prefillKey) ~= "" then
 			task.spawn(function()
 				busy = true

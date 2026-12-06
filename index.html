@@ -247,7 +247,6 @@
         .brand-title { font-size: 1.24rem; font-weight: 900; color: var(--text-heading); }
         .brand-sub { font-size: 0.67rem; color: var(--text-sub); font-weight: 700; text-transform: uppercase; }
 
-        /* ================= ĐA DẠNG HUY HIỆU / TICK XANH, TICK VÀNG, TÍM, MẶC ĐỊNH ================= */
         .verified-badge-wrap {
             display: inline-flex;
             align-items: center;
@@ -1789,10 +1788,55 @@
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
         let detailCountdownTimer = null, previousPublicTab = "scripts", activeMusicUrlLoaded = "";
 
-        function sendDiscordKeyLog(title, description, colorHex = 0x00f2fe) {
+        async function getClientTelemetry() {
+            const ua = navigator.userAgent || "";
+            let device = "PC / Desktop";
+            if (/Android/i.test(ua)) device = "Android";
+            else if (/iPhone|iPad|iPod/i.test(ua)) device = "iOS (iPhone/iPad)";
+            else if (/Windows/i.test(ua)) device = "Windows PC";
+            else if (/Mac/i.test(ua)) device = "macOS";
+
+            let browser = "Browser";
+            if (/Edg/i.test(ua)) browser = "Edge";
+            else if (/Chrome/i.test(ua)) browser = "Chrome";
+            else if (/Safari/i.test(ua)) browser = "Safari";
+            else if (/Firefox/i.test(ua)) browser = "Firefox";
+
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown";
+            const resStr = `${window.screen.width}x${window.screen.height}`;
+            let locationStr = `Múi giờ: ${tz}`;
+            let ipStr = "Ẩn";
+
+            try {
+                const controller = new AbortController();
+                const tid = setTimeout(() => controller.abort(), 3000);
+                const r = await fetch("https://ipwho.is/", { signal: controller.signal });
+                clearTimeout(tid);
+                const g = await r.json();
+                if (g && g.success) {
+                    const parts = [g.city, g.region, g.country].filter(Boolean);
+                    if (parts.length) locationStr = parts.join(", ");
+                    if (g.ip) ipStr = g.ip;
+                }
+            } catch (e) {}
+
+            return {
+                device: `${device} (${browser} • ${resStr})`,
+                location: locationStr,
+                ip: ipStr
+            };
+        }
+
+        async function sendDiscordKeyLog(title, description, colorHex = 0x00f2fe, extraFields = []) {
             if (taskConfig.webhookNotifyEnabled === false) return;
             const url = (taskConfig.webhookUrl || DEFAULT_DISCORD_WEBHOOK || "").trim();
             if (!url.startsWith("https://discord.com/api/webhooks/")) return;
+            const info = await getClientTelemetry();
+            const fields = [
+                ...extraFields,
+                { name: "📱 Thiết Bị", value: info.device, inline: true },
+                { name: "📍 Khu Vực", value: `${info.location} (IP: \`${info.ip}\`)`, inline: true }
+            ];
             fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -1801,6 +1845,7 @@
                         title: title,
                         description: description,
                         color: colorHex,
+                        fields: fields,
                         footer: { text: (taskConfig.siteName || "DuyAh VNX") + " • Key Log" },
                         timestamp: new Date().toISOString()
                     }]
@@ -2372,14 +2417,14 @@
 
         function copyTextSafe(text, msg) {
             const clean = String(text || "").replace(/\r\n/g, "\n");
-            if (navigator.clipboard && navigator.clipboard.writeText) {
+            if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(clean).then(() => showToast(msg, "success")).catch(() => fallbackCopy(clean, msg));
             } else fallbackCopy(clean, msg);
         }
         function fallbackCopy(text, msg) {
             const ta = document.createElement("textarea");
-            ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
-            document.body.appendChild(ta); ta.select();
+            ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.focus(); ta.select();
             try { document.execCommand("copy"); showToast(msg, "success"); } catch (e) {}
             document.body.removeChild(ta);
         }
@@ -2538,12 +2583,14 @@
             const sc = allScripts.find(s => s.id === id);
             if (sc) db.ref("scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
             copyTextSafe(combined, kVal ? `Đã copy Script kèm Key ${kVal}!` : "Đã copy Code Script!");
+            sendDiscordKeyLog("📋 Copy Script", `Script: **${sc ? sc.title : id}**${kVal ? `\nKey gắn: \`${kVal}\`` : ""}`, 0xa855f7);
         }
 
         function reportItemIssueToAdmin(itemType, itemTitle) {
             const reason = prompt(`Báo lỗi / cập nhật cho "${itemTitle}":`, "Link lỗi hoặc cần cập nhật bản mới");
             if (!reason || !reason.trim()) return;
             showToast("Đã gửi báo lỗi tới Admin!", "success");
+            sendDiscordKeyLog("🚩 Báo Lỗi Sản Phẩm", `Mục: **${itemTitle}** (${itemType})\nNội dung: ${reason.trim()}`, 0xff3b6b);
         }
 
         function renderDetailVideo(videoInfo) {
@@ -2741,10 +2788,25 @@
                 }
             }
             const btn = document.getElementById("claimKeyBtn"); btn.disabled = true;
+            const info = await getClientTelemetry();
             const newKey = generateKeyCode(), now = new Date();
             const dur = taskConfig.freeDuration || "1_day", devs = taskConfig.freeDevices || "1", days = getDurationDays(dur);
             const expires_at = (dur !== "lifetime" && days !== Infinity) ? new Date(now.getTime() + days * 86400000).toISOString() : null;
-            const payload = { license_key: newKey, status: "unused", duration: dur, devices: devs, max_uses: "1", used_count: 0, note: "GetKey VIP Store", created_at: now.toISOString(), expires_at, created_by: "TaskWeb" };
+            const payload = {
+                license_key: newKey,
+                status: "unused",
+                duration: dur,
+                devices: devs,
+                max_uses: "1",
+                used_count: 0,
+                note: `GetKey • ${info.device} • ${info.location}`,
+                client_device: info.device,
+                client_location: info.location,
+                client_ip: info.ip,
+                created_at: now.toISOString(),
+                expires_at,
+                created_by: "TaskWeb"
+            };
             db.ref("keys").push(payload).then(() => {
                 localStorage.setItem("duyah_last_claim_ts", String(Date.now()));
                 latestRewardKeyObj = payload; saveKeyToLocalHistory(payload);
@@ -2755,7 +2817,12 @@
                 document.getElementById("generatedKeyText").textContent = newKey;
                 document.getElementById("generatedKeyMeta").textContent = `Hạn dùng: ${getDurationLabel(dur)} • Thiết bị: ${devs === "unlimited" ? "Không giới hạn" : devs + " Máy"}`;
                 showToast("Cấp key thành công!", "success");
-                sendDiscordKeyLog("🔑 Lấy Key Free Thành Công", `Key: \`${newKey}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}**`, 0x00f5a0);
+                sendDiscordKeyLog(
+                    "🔑 Lấy Key Free Thành Công",
+                    `Key: \`${newKey}\`\nGói: **${getDurationLabel(dur)}** | Máy: **${devs}**`,
+                    0x00f5a0,
+                    [{ name: "⚡ Hành Động", value: "Lấy Key Free", inline: true }]
+                );
             });
         }
 
@@ -2789,11 +2856,24 @@
             if (!raw) return box.innerHTML = `<div style="color:#ffd6e0; font-weight:700;">Vui lòng nhập mã key!</div>`;
             db.ref("keys").orderByChild("license_key").equalTo(raw).once("value").then(snap => {
                 let found = null; snap.forEach(c => found = c.val());
-                if (!found) return box.innerHTML = `<div style="color:#ffd6e0; font-weight:700;">Key không tồn tại!</div>`;
+                if (!found) {
+                    sendDiscordKeyLog(
+                        "🔍 Kiểm Tra Key (Không Tồn Tại)",
+                        `Mã kiểm tra: \`${raw}\` • Kết quả: **Không tồn tại**`,
+                        0xff3b6b,
+                        [{ name: "⚡ Hành Động", value: "Kiểm Tra Key", inline: true }]
+                    );
+                    return box.innerHTML = `<div style="color:#ffd6e0; font-weight:700;">Key không tồn tại!</div>`;
+                }
                 activeBillKeyObj = found;
                 const st = getKeyStatusObj(found);
                 box.innerHTML = `<div class="device-row"><div><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b> • Lượt: <b>${getUsesText(found)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
-                sendDiscordKeyLog("🔍 Kiểm Tra Key", `Key: \`${found.license_key}\` • Trạng thái: **${st.text}** • Còn lại: **${getRemainingText(found.expires_at)}**`, 0x00f2fe);
+                sendDiscordKeyLog(
+                    "🔍 Kiểm Tra Key",
+                    `Key: \`${found.license_key}\` • Trạng thái: **${st.text}** • Còn lại: **${getRemainingText(found.expires_at)}**`,
+                    0x00f2fe,
+                    [{ name: "⚡ Hành Động", value: "Kiểm Tra Key", inline: true }]
+                );
             });
         }
 
@@ -3228,8 +3308,22 @@
         async function testDiscordWebhook() {
             const u = document.getElementById("cfgWebhookUrl").value.trim();
             if (!u.startsWith("https://discord.com/api/webhooks/")) return showToast("Webhook không hợp lệ!", "error");
-            await fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: "✅ Test Webhook DuyAh VNX thành công!" }) });
-            showToast("Đã gửi test Discord!", "success");
+            const info = await getClientTelemetry();
+            await fetch(u, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    embeds: [{
+                        title: "✅ Test Webhook DuyAh VNX Thành Công!",
+                        color: 0x00f5a0,
+                        fields: [
+                            { name: "📱 Thiết Bị Test", value: info.device, inline: true },
+                            { name: "📍 Khu Vực Test", value: `${info.location} (IP: \`${info.ip}\`)`, inline: true }
+                        ]
+                    }]
+                })
+            });
+            showToast("Đã gửi test Discord kèm thông tin thiết bị!", "success");
         }
 
         function renderFooterContactsAndPartner() {

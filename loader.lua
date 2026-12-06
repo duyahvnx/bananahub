@@ -10,13 +10,16 @@ local okRoot, rootErr = pcall(function()
 	local G = (getgenv and getgenv()) or _G
 	local SH = (type(shared) == "table" and shared) or G
 
-	-- Reset khóa cũ nếu đang chạy lại script thủ công
-	G.DuyAh_HubActive = false
-	SH.DuyAh_HubActive = false
-	G.DuyAh_Booting = false
-	SH.DuyAh_Booting = false
-	G.DuyAh_HubStarted = false
-	SH.DuyAh_HubStarted = false
+	-- Nếu đã vào hub thành công trong phiên này thì không mở lại màn hình nhập key nữa
+	if G.DuyAh_HubCompleted == true or SH.DuyAh_HubCompleted == true then
+		return
+	end
+
+	if G.DuyAh_Booting == true or SH.DuyAh_Booting == true then
+		return
+	end
+	G.DuyAh_Booting = true
+	SH.DuyAh_Booting = true
 
 	local Config = {
 		BrandName = "DuyAh VNX",
@@ -650,18 +653,25 @@ local okRoot, rootErr = pcall(function()
 		return false, "Invalid key."
 	end
 
-	local function setupTeleport()
+	local function setupTeleport(verifiedKey)
 		local qtp = queue_on_teleport or (syn and syn.queue_on_teleport)
-		if not Config.AutoLoadOnTeleport or type(qtp) ~= "function" then return end
-		local presetK = getPresetKey()
-		local prefix = presetK and (([[
+		if not Config.AutoLoadOnTeleport or G.DuyAh_TeleportHooked or type(qtp) ~= "function" then return end
+		local keyToKeep = trim(verifiedKey or getPresetKey() or "")
+		local prefix = keyToKeep ~= "" and (([[
 			getgenv().Key = %q
-			getgenv().AutoLaunchWithKey = %s
-		]]):format(presetK, tostring(shouldAutoLaunch()))) or ""
+			getgenv().AutoLaunchWithKey = true
+		]]):format(keyToKeep)) or ""
 
+		G.DuyAh_TeleportHooked = true
 		pcall(qtp, ([[
 			repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")
 			task.wait(1)
+			getgenv().DuyAh_HubCompleted = false
+			shared.DuyAh_HubCompleted = false
+			getgenv().DuyAh_Booting = false
+			shared.DuyAh_Booting = false
+			getgenv().DuyAh_HubStarted = false
+			shared.DuyAh_HubStarted = false
 			%s
 			loadstring(game:HttpGet("%s", true))()
 		]]):format(prefix, Config.LoaderUrl))
@@ -908,6 +918,8 @@ local okRoot, rootErr = pcall(function()
 				warn("[DuyAh VNX] Fetch Hub failed:", Config.TargetHubUrl, src)
 				mountDynamicIsland(parent, avatarUri, lp)
 				G.DuyAh_HubStarted = false
+				G.DuyAh_Booting = false
+				SH.DuyAh_Booting = false
 				setBlur(false)
 				pcall(function() gui:Destroy() end)
 				return
@@ -918,14 +930,16 @@ local okRoot, rootErr = pcall(function()
 				warn("[DuyAh VNX] Compile Hub error:", synErr)
 				mountDynamicIsland(parent, avatarUri, lp)
 				G.DuyAh_HubStarted = false
+				G.DuyAh_Booting = false
+				SH.DuyAh_Booting = false
 				setBlur(false)
 				pcall(function() gui:Destroy() end)
 				return
 			end
 
 			step(92, "Starting Hub")
-			G.DuyAh_HubActive = true
-			SH.DuyAh_HubActive = true
+			G.DuyAh_HubCompleted = true
+			SH.DuyAh_HubCompleted = true
 			mountDynamicIsland(parent, avatarUri, lp)
 			applyLightBrandAvatarAndBg(Config.BrandName, avatarUri, mp4AssetUri, shadeAlpha)
 			if lastBgWarning then
@@ -937,6 +951,8 @@ local okRoot, rootErr = pcall(function()
 				warn("[DuyAh VNX] Hub runtime error:", runErr)
 			end
 
+			G.DuyAh_Booting = false
+			SH.DuyAh_Booting = false
 			step(100, "Ready")
 			task.wait(0.35)
 			setBlur(false)
@@ -946,6 +962,7 @@ local okRoot, rootErr = pcall(function()
 
 	local function openKeyUi(parent, avatarUri, lp, savedKey, errMsg)
 		if not parent then return end
+		if G.DuyAh_HubCompleted == true or G.DuyAh_HubStarted == true then return end
 		local existingKeyGui = parent:FindFirstChild("DuyAhKeyGui")
 		if existingKeyGui then
 			pcall(function() existingKeyGui:Destroy() end)
@@ -1080,9 +1097,10 @@ local okRoot, rootErr = pcall(function()
 				goBtn.Text = "LAUNCH"
 				return false
 			end
-			saveKey(keyText)
-			setupTeleport()
-			G.ActiveVerifiedKey = trim(keyText):upper()
+			local cleanKey = trim(keyText):upper()
+			saveKey(cleanKey)
+			setupTeleport(cleanKey)
+			G.ActiveVerifiedKey = cleanKey
 			pcall(function() gui:Destroy() end)
 			runBlurLoadingAndHub(parent, avatarUri, lp)
 			return true
@@ -1090,7 +1108,7 @@ local okRoot, rootErr = pcall(function()
 
 		local busy = false
 		goBtn.MouseButton1Click:Connect(function()
-			if busy then return end
+			if busy or G.DuyAh_HubCompleted == true then return end
 			busy = true
 			goBtn.Text = "CHECKING..."
 			if not tryLaunch(box.Text) then busy = false end
@@ -1098,6 +1116,7 @@ local okRoot, rootErr = pcall(function()
 
 		if shouldAutoLaunch() and trim(savedKey) ~= "" then
 			task.spawn(function()
+				if G.DuyAh_HubCompleted == true then return end
 				busy = true
 				goBtn.Text = "AUTO..."
 				info.Text = "Auto launching with key..."
@@ -1107,9 +1126,16 @@ local okRoot, rootErr = pcall(function()
 	end
 
 	task.spawn(function()
+		if G.DuyAh_HubCompleted == true or SH.DuyAh_HubCompleted == true then
+			G.DuyAh_Booting = false
+			SH.DuyAh_Booting = false
+			return
+		end
 		local lp = waitReady()
 		local parent = getUiParent()
 		if not parent then
+			G.DuyAh_Booting = false
+			SH.DuyAh_Booting = false
 			warn("[DuyAh VNX] No valid UI parent found.")
 			return
 		end
@@ -1118,6 +1144,8 @@ local okRoot, rootErr = pcall(function()
 		local preset = getPresetKey()
 		local saved = loadSavedKey()
 		local chosen = preset or saved or ""
+		G.DuyAh_Booting = false
+		SH.DuyAh_Booting = false
 		openKeyUi(parent, avt, lp, chosen, chosen ~= "" and "Key loaded." or nil)
 	end)
 end)

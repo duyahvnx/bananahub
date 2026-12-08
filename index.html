@@ -231,6 +231,31 @@
         }
 
         
+        
+        .update-history-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .update-history-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 242, 254, 0.24);
+            border-radius: 13px;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .key-sample-preview {
+            background: rgba(6, 3, 17, 0.88);
+            border: 1px solid rgba(0, 245, 160, 0.42);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--neon-mint);
+            word-break: break-all;
+            margin-top: 8px;
+        }
+
         /* Quick 3-Step Guide */
         .quick-guide-card {
             background: linear-gradient(135deg, rgba(16, 11, 34, 0.72) 0%, rgba(11, 7, 28, 0.85) 100%);
@@ -874,7 +899,7 @@
                     </div>
                     <div class="hero-stat-pill">
                         <div class="hero-stat-icon" style="color:var(--sunset-gold);"><i class="fas fa-key"></i></div>
-                        <div><div class="hero-stat-lbl">Định Dạng Key</div><div class="hero-stat-val mono" style="font-size:0.68rem;">DUYAH-VNX-XXXXX... (29 ký tự)</div></div>
+                        <div><div class="hero-stat-lbl">Định Dạng Key</div><div class="hero-stat-val mono" id="heroKeyFormatDisplay" style="font-size:0.68rem;">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div></div>
                     </div>
                     <div class="hero-stat-pill">
                         <div class="hero-stat-icon" style="color:var(--cyber-magenta);"><i class="fas fa-code-branch"></i></div>
@@ -934,11 +959,11 @@
         <section id="viewGetKey" style="display:none;">
             <div class="glass-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-                    <h2 class="section-heading" style="margin-bottom:0;">🔑 Lấy Key Tự Động (DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX)</h2>
+                    <h2 class="section-heading" id="getKeyHeadingTitle" style="margin-bottom:0;">🔑 Lấy Key Tự Động (DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX)</h2>
                     <button class="btn btn-ghost btn-sm" id="resetGetKeyProgressBtn" style="display:none;" onclick="resetSavedGetKeyProgress(true)"><i class="fas fa-rotate-left"></i> Làm Lại Tiến Độ</button>
                 </div>
                 <p class="section-desc">
-                    Hoàn thành các nhiệm vụ bên dưới (hỗ trợ cả vượt <b>Link4M / Rút gọn</b>) và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để nhận mã <b class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</b>. <b>Tiến độ tự động lưu</b> ngay cả khi tải lại trang.
+                    Hoàn thành các nhiệm vụ bên dưới (hỗ trợ cả vượt <b>Link4M / Rút gọn</b>) và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để nhận mã <b class="mono" id="getKeyDescFormatText" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</b>. <b>Tiến độ tự động lưu</b> ngay cả khi tải lại trang.
                 </p>
 
                 <div class="step-bar">
@@ -948,7 +973,7 @@
                 </div>
 
                 <div class="meta-strip">
-                    <div class="meta-box"><span>Định Dạng Key</span><strong class="mono" style="color:var(--neon-mint); font-size:0.68rem;">DUYAH-VNX-XXXXX... (29)</strong></div>
+                    <div class="meta-box"><span>Định Dạng Key</span><strong class="mono" id="metaKeyFormatText" style="color:var(--neon-mint); font-size:0.68rem;">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</strong></div>
                     <div class="meta-box"><span>Thời Hạn</span><strong id="metaFreeDuration">1 Ngày</strong></div>
                     <div class="meta-box"><span>Thiết Bị</span><strong id="metaFreeDevices">1 Máy</strong></div>
                 </div>
@@ -1007,7 +1032,7 @@
         <section id="viewCheckKey" style="display:none;">
             <div class="glass-card">
                 <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
-                <p class="section-desc">Dán mã <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span> để kiểm tra thời hạn, lượt dùng, thiết bị & trạng thái Ban.</p>
+                <p class="section-desc">Dán mã <span class="mono" id="checkKeyDescFormatText" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span> để kiểm tra thời hạn, lượt dùng, thiết bị & trạng thái Ban.</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
                     <input type="text" class="input-field mono" id="checkKeyInput" style="flex:1; min-width:200px;" placeholder="DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
                     <button class="btn btn-grad" style="padding:12px 24px;" onclick="runPublicCheckKey()"><i class="fas fa-search"></i> Kiểm Tra</button>
@@ -1054,7 +1079,7 @@
 
                 <div id="adminSubKeys">
                     <div class="admin-key-grid" style="display:grid; grid-template-columns: 1.25fr 0.85fr 0.85fr 0.75fr 1fr auto; gap:8px; margin-bottom:14px;">
-                        <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX... (29)">
+                        <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX">
                         <select class="select-field" id="adminKeyDuration">
                             <option value="2_hours">2 Giờ</option>
                             <option value="1_day">1 Ngày</option>
@@ -1301,6 +1326,16 @@
                                     <span class="slider"></span>
                                 </label>
                             </div>
+                            <div class="switch-row" style="grid-column:1 / -1;">
+                                <div>
+                                    <div style="font-size:0.84rem; font-weight:800;">Lưu Thêm Vào Lịch Sử Các Lần Cập Nhật</div>
+                                    <div style="font-size:0.71rem; color:var(--text-sub);">Mỗi lần lưu sẽ cộng thêm một mục cập nhật vào bảng lịch sử cho khách xem lại</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgUpdateAppendHistory" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
                         </div>
                         <div class="cfg-grid-3">
                             <div>
@@ -1318,7 +1353,7 @@
                         </div>
                         <div>
                             <label class="cfg-label">Nội Dung Chi Tiết Update / Changelog (Xuống dòng tự động)</label>
-                            <textarea class="textarea-field" id="cfgUpdateContent" style="min-height:92px;" placeholder="• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (29 ký tự)&#10;• Cập nhật Script Auto Farm & Kaitun mới nhất&#10;• Tối ưu tốc độ tải web và sửa lỗi hiển thị"></textarea>
+                            <textarea class="textarea-field" id="cfgUpdateContent" style="min-height:92px;" placeholder="• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX&#10;• Cập nhật Script Auto Farm & Kaitun mới nhất&#10;• Tối ưu tốc độ tải web và sửa lỗi hiển thị"></textarea>
                         </div>
                     </div>
 
@@ -1713,6 +1748,29 @@
                 </div>
 
                 <div id="adminSubTasks" style="display:none;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,245,160,0.36); border-radius:16px; padding:16px; margin-bottom:16px;">
+                        <div style="font-size:0.92rem; font-weight:800; color:var(--neon-mint); margin-bottom:10px;">
+                            🔑 Tùy Chỉnh Định Dạng Key (Prefix + Số Ký Tự Ngẫu Nhiên)
+                        </div>
+                        <div class="cfg-grid-2">
+                            <div>
+                                <label class="cfg-label">Tiền Tố Key (Mặc định: DUYAH-VNX-)</label>
+                                <input type="text" class="input-field mono" id="cfgKeyPrefixInput" value="DUYAH-VNX-" placeholder="DUYAH-VNX-" oninput="updateAdminKeySamplePreview()">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Số Ký Tự Ngẫu Nhiên Phía Sau (1 - 64)</label>
+                                <input type="number" class="input-field mono" id="cfgKeyRandomLenInput" value="29" min="1" max="64" oninput="updateAdminKeySamplePreview()">
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                            <div style="font-size:0.74rem; color:var(--text-sub);">
+                                Mã mẫu: <span id="adminKeySampleLenBadge" class="mono" style="color:var(--sunset-gold);">29 ký tự ngẫu nhiên</span>
+                            </div>
+                            <button type="button" class="btn btn-cyan btn-sm" onclick="updateAdminKeySamplePreview()"><i class="fas fa-rotate"></i> Đổi Mã Mẫu</button>
+                        </div>
+                        <div class="key-sample-preview" id="adminKeySamplePreview">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</div>
+                    </div>
+
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.25); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div class="cfg-grid-2">
                             <div>
@@ -1839,7 +1897,7 @@
             <div class="footer-bottom-note">
                 <span>© <span id="footerCopyrightBrandText">DuyAh VNX</span> • VIP Script & APK Store</span>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <span>Key chuẩn: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX... (29 ký tự)</strong></span>
+                    <span>Định dạng key: <strong class="mono" id="footerKeyFormatText" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</strong></span>
                     <button class="footer-admin-trigger" id="footerAdminBtn" onclick="handleAdminTabClick()">
                         <i class="fas fa-shield-alt"></i> <span id="footerAdminLabel">Quản Trị</span>
                     </button>
@@ -1879,9 +1937,15 @@
                 <span id="modalUpdateDateText" style="font-size:0.75rem; color:var(--text-sub);"></span>
             </div>
             <h3 class="section-heading" id="modalUpdateTitleText" style="font-size:1.22rem;">🔔 Cập Nhật Hệ Thống Mới Nhất</h3>
-            <div class="update-changelog-body" id="modalUpdateContentBody">• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (29 ký tự)
+            <div class="update-changelog-body" id="modalUpdateContentBody">• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 • Cập nhật Script Auto Farm & Kaitun mới nhất
 • Tối ưu tốc độ tải web và sửa lỗi hiển thị</div>
+            <div id="modalUpdateHistorySection" style="margin-bottom:12px; display:none;">
+                <div style="font-size:0.76rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:6px;">
+                    <i class="fas fa-clock-rotate-left"></i> Lịch Sử Các Lần Cập Nhật
+                </div>
+                <div class="update-history-list" id="modalUpdateHistoryList"></div>
+            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                 <button class="btn btn-gold" onclick="closeUpdateChangelogModal(); switchPublicTab('getkey');"><i class="fas fa-key"></i> Lấy Key Ngay</button>
                 <button class="btn btn-mint" onclick="closeUpdateChangelogModal()"><i class="fas fa-check"></i> Đã Hiểu</button>
@@ -1998,7 +2062,7 @@
             updateVersion: "v3.5",
             updateDate: "08/12/2026",
             updateTitle: "Cập Nhật Hệ Thống Mới Nhất",
-            updateContent: "• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (29 ký tự)\n• Cập nhật Script Auto Farm & Kaitun mới nhất\n• Tối ưu tốc độ tải web và sửa lỗi hiển thị",
+            updateContent: "• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n• Cập nhật Script Auto Farm & Kaitun mới nhất\n• Tối ưu tốc độ tải web và sửa lỗi hiển thị",
             siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
             siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true, verifiedBadgeStyle: "blue_star",
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX tự động & Kho File APK Mod mới nhất!",
@@ -2012,6 +2076,10 @@
             menuBrandName: "DuyAh VNX", menuHubUrl: DEFAULT_HUB_URL, menuBgUrl: "",
             menuBgColor: "#0e1222", menuAccentColor: "#38bdf8",
             menuVideoShade: 44, menuBlendTrans: 24, menuEnableBlend: true,
+            keyPrefix: "DUYAH-VNX-",
+            keyRandomLen: 29,
+            updateAppendHistory: true,
+            updateHistory: [],
             contacts: DEFAULT_CONTACTS.slice(), contactInfo: "", partnerInfo: ""
         };
 
@@ -2051,6 +2119,27 @@
             if (mdText) mdText.textContent = dt;
             if (mtText) mtText.textContent = "🔔 " + title;
             if (mcBody) mcBody.textContent = content;
+
+            const histSec = document.getElementById("modalUpdateHistorySection");
+            const histListEl = document.getElementById("modalUpdateHistoryList");
+            const histArr = Array.isArray(taskConfig.updateHistory) ? taskConfig.updateHistory : [];
+            if (histSec && histListEl) {
+                if (histArr.length > 0) {
+                    histSec.style.display = "block";
+                    histListEl.innerHTML = histArr.slice(0, 12).map(h => `
+                        <div class="update-history-item">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <strong style="font-size:0.8rem; color:var(--cyber-cyan);">🔔 ${h.title || "Cập Nhật"} (${h.version || ""})</strong>
+                                <span style="font-size:0.69rem; color:var(--text-sub);">${h.date || ""}</span>
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-sub); margin-top:4px; white-space:pre-line; line-height:1.45;">${h.content || ""}</div>
+                        </div>
+                    `).join("");
+                } else {
+                    histSec.style.display = "none";
+                    histListEl.innerHTML = "";
+                }
+            }
 
             if (enabled && taskConfig.updateAutoPopup !== false && !isAdminLogged) {
                 const seenKey = "duyah_seen_update_" + ver + "_" + title;
@@ -2337,6 +2426,7 @@
             taskConfig.bgOverlay = ov;
             applyBoxThemeVariables(taskConfig.cardColor, taskConfig.inputColor, cardOp, inputOp, taskConfig.borderColor);
             applyGlobalAppearance();
+            applyKeyFormatDisplayToUI();
             showToast("Đã bật chế độ trong suốt ngắm nền!", "success");
         }
 
@@ -2714,13 +2804,73 @@
             document.body.removeChild(ta);
         }
 
+        function getActiveKeyPrefix() {
+            const p = String((taskConfig && taskConfig.keyPrefix) || SHORT_KEY_PREFIX).trim().toUpperCase();
+            return p || SHORT_KEY_PREFIX;
+        }
+        function getActiveKeyRandomLen() {
+            const raw = parseInt((taskConfig && taskConfig.keyRandomLen) || SHORT_KEY_RANDOM_LEN, 10);
+            if (isNaN(raw)) return SHORT_KEY_RANDOM_LEN;
+            return Math.max(1, Math.min(64, raw));
+        }
+        function updateAdminKeySamplePreview() {
+            const pInp = document.getElementById("cfgKeyPrefixInput");
+            const lInp = document.getElementById("cfgKeyRandomLenInput");
+            const prevEl = document.getElementById("adminKeySamplePreview");
+            const badgeEl = document.getElementById("adminKeySampleLenBadge");
+            const prefix = ((pInp && pInp.value) ? pInp.value : getActiveKeyPrefix()).trim().toUpperCase() || SHORT_KEY_PREFIX;
+            const len = Math.max(1, Math.min(64, parseInt((lInp && lInp.value) || getActiveKeyRandomLen(), 10) || SHORT_KEY_RANDOM_LEN));
+            if (lInp) lInp.value = String(len);
+            let randPart = "";
+            for (let i = 0; i < len; i++) {
+                randPart += SHORT_KEY_CHARS[Math.floor(Math.random() * SHORT_KEY_CHARS.length)];
+            }
+            if (prevEl) prevEl.textContent = prefix + randPart;
+            if (badgeEl) badgeEl.textContent = `${len} ký tự ngẫu nhiên (tổng ${(prefix + randPart).length} ký tự)`;
+        }
         function generateKeyCode() {
+            const prefix = getActiveKeyPrefix();
+            const len = getActiveKeyRandomLen();
             let s = "";
-            for (let i = 0; i < SHORT_KEY_RANDOM_LEN; i++) {
+            for (let i = 0; i < len; i++) {
                 s += SHORT_KEY_CHARS[Math.floor(Math.random() * SHORT_KEY_CHARS.length)];
             }
-            return SHORT_KEY_PREFIX + s;
+            return prefix + s;
         }
+
+        function getKeyPatternTemplate() {
+            const prefix = getActiveKeyPrefix();
+            const len = getActiveKeyRandomLen();
+            return prefix + "X".repeat(len);
+        }
+
+        function applyKeyFormatDisplayToUI() {
+            const pattern = getKeyPatternTemplate();
+            const heroEl = document.getElementById("heroKeyFormatDisplay");
+            if (heroEl) heroEl.textContent = pattern;
+
+            const gkH2 = document.getElementById("getKeyHeadingTitle");
+            if (gkH2) gkH2.textContent = `🔑 Lấy Key Tự Động (${pattern})`;
+
+            const gkDesc = document.getElementById("getKeyDescFormatText");
+            if (gkDesc) gkDesc.textContent = pattern;
+
+            const metaFmt = document.getElementById("metaKeyFormatText");
+            if (metaFmt) metaFmt.textContent = pattern;
+
+            const ckDesc = document.getElementById("checkKeyDescFormatText");
+            if (ckDesc) ckDesc.textContent = pattern;
+
+            const ckInp = document.getElementById("checkKeyInput");
+            if (ckInp) ckInp.placeholder = pattern;
+
+            const adminCustomInp = document.getElementById("adminCustomKey");
+            if (adminCustomInp) adminCustomInp.placeholder = `Để trống tự tạo ${pattern}`;
+
+            const footerFmt = document.getElementById("footerKeyFormatText");
+            if (footerFmt) footerFmt.textContent = pattern;
+        }
+
         function getDurationLabel(d) {
             return ({ "2_hours": "2 Giờ", "1_day": "1 Ngày", "3_days": "3 Ngày", "7_days": "7 Ngày", "30_days": "1 Tháng", "lifetime": "Vĩnh Viễn" })[d] || d || "1 Ngày";
         }
@@ -2923,7 +3073,7 @@
                     actionZone.innerHTML = `
                         <div style="margin-bottom:8px;">
                             <label class="cfg-label">🔑 Nhập Key (Có Key Sẽ Tự Gắn Vào <code>getgenv().Key = "..."</code>)</label>
-                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX... (hoặc để trống)" oninput="refreshDetailScriptPreview('${encCode}')">
+                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-... (hoặc để trống)" oninput="refreshDetailScriptPreview('${encCode}')">
                         </div>
                         <div class="script-quick-box">
                             <span class="script-code-text" id="detailScriptPreviewCode">${initialPreview.replace(/</g, "&lt;")}</span>
@@ -3101,62 +3251,9 @@
             } catch (e) {}
         }
 
-        function checkUrlBypassCallbackOnLoad() {
-            try {
-                const params = new URLSearchParams(window.location.search || "");
-                const isDoneParam = params.get("l4m_done") === "1" || params.get("bypass_ok") === "1";
-                if (!isDoneParam) return;
-
-                const tasks = taskConfig.tasks || DEFAULT_TASKS;
-                let completedAny = false;
-                tasks.forEach((t, idx) => {
-                    if (isBypassOrLink4mTask(t) && taskProgress[idx] !== "done") {
-                        taskProgress[idx] = "done";
-                        completedAny = true;
-                    }
-                });
-                if (completedAny) {
-                    pendingBypassTaskIdx = null;
-                    pendingBypassLeftAt = 0;
-                    saveGetKeyProgressState();
-                    showToast("Đã xác nhận vượt link thành công!", "success");
-                }
-            } catch (e) {}
-        }
-
         document.addEventListener("visibilitychange", () => {
-            if (pendingBypassTaskIdx === null) return;
-            const idx = pendingBypassTaskIdx;
-            const item = (taskConfig.tasks || DEFAULT_TASKS)[idx];
-            if (!item) {
-                pendingBypassTaskIdx = null;
-                pendingBypassLeftAt = 0;
-                saveGetKeyProgressState();
-                return;
-            }
-            if (document.hidden) {
-                if (!pendingBypassLeftAt) {
-                    pendingBypassLeftAt = Date.now();
-                    saveGetKeyProgressState();
-                }
-            } else {
-                const awayMs = pendingBypassLeftAt ? (Date.now() - pendingBypassLeftAt) : 0;
-                const requiredAwayMs = 10000;
-                if (awayMs >= requiredAwayMs) {
-                    pendingBypassTaskIdx = null;
-                    pendingBypassLeftAt = 0;
-                    taskProgress[idx] = "done";
-                    saveGetKeyProgressState();
-                    renderPublicTaskWall();
-                    showToast(`Đã xác minh nhiệm vụ #${idx + 1} (${Math.floor(awayMs / 1000)}s)!`, "success");
-                } else {
-                    const remSec = Math.max(1, Math.ceil((requiredAwayMs - awayMs) / 1000));
-                    taskProgress[idx] = "pending";
-                    pendingBypassLeftAt = 0;
-                    saveGetKeyProgressState();
-                    renderPublicTaskWall();
-                    showToast(`Bạn quay lại quá nhanh! Hãy vượt link đủ ít nhất 10s (còn ~${remSec}s).`, "error");
-                }
+            if (!document.hidden) {
+                handleBypassReturnVerification();
             }
         });
 
@@ -3201,7 +3298,7 @@
                 const st = taskProgress[idx] || "pending";
                 if (st === "done") doneCount++;
                 const isBypass = isBypassOrLink4mTask(t);
-                const subNote = isBypass ? " • Vượt link (tối thiểu 10s)" : " • Nhiệm vụ nhanh";
+                const subNote = isBypass ? " • Cần quay về URL có ?l4m_done=1" : " • Nhiệm vụ nhanh";
                 let actHtml = "";
                 if (st === "done") {
                     actHtml = `<span class="badge badge-used">✅ Đã Xong</span>`;
@@ -3232,11 +3329,10 @@
             if (isBypass) {
                 pendingBypassTaskIdx = idx;
                 pendingBypassLeftAt = 0;
-                taskProgress[idx] = "checking";
                 saveGetKeyProgressState();
                 renderPublicTaskWall();
                 window.open(item.url, "_blank");
-                showToast("Hãy vượt link ít nhất 10 giây rồi quay lại trang này!", "info");
+                showToast("Hãy vượt link tới trang đích có ?l4m_done=1 để hoàn thành nhiệm vụ!", "info");
                 return;
             }
 
@@ -3437,6 +3533,7 @@
             if (sub === "appearance") {
                 document.getElementById("cfgUpdateEnabled").checked = taskConfig.updateEnabled !== false;
                 document.getElementById("cfgUpdateAutoPopup").checked = taskConfig.updateAutoPopup !== false;
+                if (document.getElementById("cfgUpdateAppendHistory")) document.getElementById("cfgUpdateAppendHistory").checked = taskConfig.updateAppendHistory !== false;
                 document.getElementById("cfgUpdateVersion").value = taskConfig.updateVersion || "v3.5";
                 document.getElementById("cfgUpdateDate").value = taskConfig.updateDate || "08/12/2026";
                 document.getElementById("cfgUpdateTitle").value = taskConfig.updateTitle || "Cập Nhật Hệ Thống Mới Nhất";
@@ -3520,6 +3617,9 @@
                 document.getElementById("cfgWebhookUrl").value = taskConfig.webhookUrl || DEFAULT_DISCORD_WEBHOOK;
                 document.getElementById("cfgWebhookNotifyEnabled").checked = taskConfig.webhookNotifyEnabled !== false;
                 document.getElementById("cfgTargetHubUrl").value = taskConfig.targetHubUrl || DEFAULT_HUB_URL;
+                if (document.getElementById("cfgKeyPrefixInput")) document.getElementById("cfgKeyPrefixInput").value = getActiveKeyPrefix();
+                if (document.getElementById("cfgKeyRandomLenInput")) document.getElementById("cfgKeyRandomLenInput").value = String(getActiveKeyRandomLen());
+                updateAdminKeySamplePreview();
                 renderAdminTaskEditor();
             }
         }
@@ -3545,6 +3645,7 @@
                 updateDate: (getValSafe("cfgUpdateDate", taskConfig.updateDate) || "").trim(),
                 updateTitle: (getValSafe("cfgUpdateTitle", taskConfig.updateTitle) || "Cập Nhật Hệ Thống Mới Nhất").trim(),
                 updateContent: (getValSafe("cfgUpdateContent", taskConfig.updateContent) || "").trim(),
+                updateAppendHistory: getBoolSafe("cfgUpdateAppendHistory", taskConfig.updateAppendHistory !== false),
                 siteName: (getValSafe("cfgSiteNameInput", taskConfig.siteName) || "DuyAh VNX").trim(),
                 siteSub: (getValSafe("cfgSiteSubInput", taskConfig.siteSub) || "Script Hub • Auto Key • APK Store").trim(),
                 siteAvatarUrl: (getValSafe("cfgSiteAvatarUrlInput", taskConfig.siteAvatarUrl) || DEFAULT_THUMB).trim(),
@@ -3581,6 +3682,24 @@
                 maintenanceEnabled: getBoolSafe("cfgMaintenanceEnabled", !!taskConfig.maintenanceEnabled),
                 maintenanceMessage: (getValSafe("cfgMaintenanceMsgInput", taskConfig.maintenanceMessage) || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!").trim()
             };
+            if (updated.updateAppendHistory) {
+                const prevHist = Array.isArray(taskConfig.updateHistory) ? taskConfig.updateHistory.slice() : [];
+                const entry = {
+                    version: updated.updateVersion || "v3.5",
+                    date: updated.updateDate || new Date().toLocaleDateString("vi-VN"),
+                    title: updated.updateTitle || "Cập Nhật Hệ Thống",
+                    content: updated.updateContent || "",
+                    savedAt: new Date().toISOString()
+                };
+                const topItem = prevHist[0];
+                const isSameAsTop = topItem && topItem.version === entry.version && topItem.title === entry.title && topItem.content === entry.content;
+                if (!isSameAsTop) {
+                    prevHist.unshift(entry);
+                }
+                updated.updateHistory = prevHist.slice(0, 20);
+            } else {
+                updated.updateHistory = Array.isArray(taskConfig.updateHistory) ? taskConfig.updateHistory : [];
+            }
             taskConfig = Object.assign(taskConfig, updated);
             applyGlobalAppearance();
             showToast("Đang lưu cấu hình giao diện & Update...", "info");
@@ -3857,7 +3976,12 @@
             const hubUrl = document.getElementById("cfgTargetHubUrl").value.trim() || DEFAULT_HUB_URL;
             const whUrl = document.getElementById("cfgWebhookUrl").value.trim(), whEnabled = document.getElementById("cfgWebhookNotifyEnabled").checked;
             taskConfig.webhookUrl = whUrl; taskConfig.webhookNotifyEnabled = whEnabled;
-            db.ref("settings/getkey").update({ tasks: draftTasks, freeDuration: document.getElementById("cfgFreeDuration").value, freeDevices: document.getElementById("cfgFreeDevices").value, waitSeconds: parseInt(document.getElementById("cfgWaitSeconds").value) || 60, cooldownMinutes: parseInt(document.getElementById("cfgCooldownMinutes").value) || 0, webhookUrl: whUrl, webhookNotifyEnabled: whEnabled, targetHubUrl: hubUrl })
+            const kPrefix = (getValSafe("cfgKeyPrefixInput", taskConfig.keyPrefix) || SHORT_KEY_PREFIX).trim().toUpperCase() || SHORT_KEY_PREFIX;
+            const kLen = Math.max(1, Math.min(64, parseInt(getValSafe("cfgKeyRandomLenInput", taskConfig.keyRandomLen), 10) || SHORT_KEY_RANDOM_LEN));
+            taskConfig.keyPrefix = kPrefix;
+            taskConfig.keyRandomLen = kLen;
+            applyKeyFormatDisplayToUI();
+            db.ref("settings/getkey").update({ tasks: draftTasks, freeDuration: document.getElementById("cfgFreeDuration").value, freeDevices: document.getElementById("cfgFreeDevices").value, waitSeconds: parseInt(document.getElementById("cfgWaitSeconds").value) || 60, cooldownMinutes: parseInt(document.getElementById("cfgCooldownMinutes").value) || 0, webhookUrl: whUrl, webhookNotifyEnabled: whEnabled, targetHubUrl: hubUrl, keyPrefix: kPrefix, keyRandomLen: kLen })
                 .then(() => showToast("Đã lưu cấu hình nhiệm vụ & Discord!", "success"));
         }
         async function testDiscordWebhook() {
@@ -3906,6 +4030,29 @@
             db.ref("settings/getkey").update({ contacts: taskConfig.contacts, contactInfo: cInfo, partnerInfo: pInfo }).then(() => showToast("Đã lưu Liên Hệ & Hợp Tác!", "success"));
         }
 
+        function checkUrlBypassCallbackOnLoad() {
+            try {
+                const params = new URLSearchParams(window.location.search || "");
+                const isDoneParam = params.get("l4m_done") === "1" || params.get("bypass_ok") === "1";
+                if (!isDoneParam) return false;
+                const tasks = taskConfig.tasks || DEFAULT_TASKS;
+                let completedAny = false;
+                tasks.forEach((t, idx) => {
+                    if (isBypassOrLink4mTask(t) && taskProgress[idx] !== "done") {
+                        taskProgress[idx] = "done";
+                        completedAny = true;
+                    }
+                });
+                pendingBypassTaskIdx = null;
+                pendingBypassLeftAt = 0;
+                saveGetKeyProgressState();
+                if (completedAny) renderPublicTaskWall();
+                return completedAny;
+            } catch (e) {
+                return false;
+            }
+        }
+
         db.ref("settings/getkey").on("value", snap => {
             const d = snap.val();
             if (d && typeof d === "object") {
@@ -3934,6 +4081,7 @@
             document.getElementById("chipWaitText").textContent = (taskConfig.waitSeconds || 60) + "s";
             document.getElementById("metaFreeDuration").textContent = getDurationLabel(taskConfig.freeDuration);
             document.getElementById("metaFreeDevices").textContent = taskConfig.freeDevices === "unlimited" ? "Không Giới Hạn" : ((taskConfig.freeDevices || 1) + " Máy");
+            applyKeyFormatDisplayToUI();
             loadGetKeyProgressState();
             checkUrlBypassCallbackOnLoad();
             renderPublicTaskWall();

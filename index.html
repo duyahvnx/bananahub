@@ -58,7 +58,7 @@
             font-family: var(--font-heading);
         }
 
-        .mono { font-family: 'JetBrains Mono', monospace; }
+        .mono { font-family: 'JetBrains Mono', monospace; word-break: break-all; }
 
         html, body {
             width: 100%;
@@ -230,6 +230,101 @@
             100% { background-position: 0% 50%; }
         }
 
+        
+        /* Quick 3-Step Guide */
+        .quick-guide-card {
+            background: linear-gradient(135deg, rgba(16, 11, 34, 0.72) 0%, rgba(11, 7, 28, 0.85) 100%);
+            border: 1px solid rgba(255, 190, 11, 0.35);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        .quick-guide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .quick-guide-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .guide-step-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .guide-step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: var(--grad-gold);
+            color: #160900;
+            font-weight: 900;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-shadow: none;
+        }
+        @media (max-width: 780px) {
+            .quick-guide-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Update Changelog Banner & Badge */
+        .update-notice-banner {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.13) 0%, rgba(249, 83, 198, 0.12) 50%, rgba(255, 190, 11, 0.12) 100%);
+            border: 1px solid rgba(0, 242, 254, 0.42);
+            border-radius: 18px;
+            padding: 13px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+        }
+        .update-pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--neon-mint);
+            box-shadow: 0 0 10px var(--neon-mint);
+            display: inline-block;
+            flex-shrink: 0;
+            animation: pulseDot 1.6s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+        .update-changelog-body {
+            background: rgba(6, 3, 17, 0.78);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 15px;
+            padding: 14px 16px;
+            margin: 12px 0;
+            font-size: 0.84rem;
+            line-height: 1.65;
+            color: var(--text-main);
+            white-space: pre-line;
+            max-height: 46vh;
+            overflow-y: auto;
+        }
+
         .wrapper { position: relative; z-index: 2; width: 100%; max-width: 1220px; margin: 0 auto; padding: 14px 14px 96px; }
         .navbar {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -377,7 +472,7 @@
             font-family: 'JetBrains Mono', monospace;
             color: #fff;
         }
-        .mobile-quick-actions { display: none; gap: 8px; align-items: center; }
+        .mobile-quick-actions { display: none; gap: 6px; align-items: center; }
 
         .mobile-bottom-nav {
             display: none;
@@ -471,7 +566,7 @@
         .hero-stat-pill { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; }
         .hero-stat-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); flex-shrink: 0; }
         .hero-stat-lbl { font-size: 0.64rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
-        .hero-stat-val { font-size: 0.82rem; font-weight: 800; color: var(--text-main); }
+        .hero-stat-val { font-size: 0.78rem; font-weight: 800; color: var(--text-main); }
 
         .apk-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
         .apk-cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
@@ -513,7 +608,7 @@
         .meta-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
         .meta-box { background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; padding: 11px 8px; text-align: center; }
         .meta-box span { display: block; font-size: 0.65rem; color: var(--text-sub); text-transform: uppercase; font-weight: 700; }
-        .meta-box strong { display: block; font-size: 0.88rem; margin-top: 4px; color: var(--sunset-gold); }
+        .meta-box strong { display: block; font-size: 0.85rem; margin-top: 4px; color: var(--sunset-gold); }
         .task-grid { display: grid; gap: 9px; margin-bottom: 16px; }
         .task-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-input); border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; padding: 12px 14px; }
         .task-card.done { border-color: var(--neon-mint); background: rgba(0,245,160,0.08); }
@@ -524,7 +619,7 @@
         .timer-panel, .reward-panel { display: none; text-align: center; background: var(--bg-input); border: 1px solid var(--cyber-cyan); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
         .reward-panel { border-color: var(--neon-mint); background: rgba(0,245,160,0.08); margin-top: 14px; }
         .timer-ring { width: 74px; height: 74px; border-radius: 50%; margin: 10px auto; border: 3px solid var(--cyber-magenta); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--neon-mint); }
-        .key-display-box { background: rgba(6, 3, 17, 0.85); border: 2px dashed var(--neon-mint); border-radius: 14px; padding: 14px; margin: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 1.06rem; font-weight: 800; color: var(--neon-mint); word-break: break-all; }
+        .key-display-box { background: rgba(6, 3, 17, 0.85); border: 2px dashed var(--neon-mint); border-radius: 14px; padding: 14px; margin: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.96rem; font-weight: 800; color: var(--neon-mint); word-break: break-all; }
         .script-quick-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(6, 3, 17, 0.85); border: 1px solid rgba(0,242,254,0.34); border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
         .script-code-text { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--cyber-cyan); word-break: break-all; flex: 1; white-space: pre-wrap; }
         .video-embed-box { width: 100%; aspect-ratio: 16 / 9; border-radius: 15px; overflow: hidden; border: 1px solid var(--border-cyan); background: #04020a; margin: 10px 0; }
@@ -567,7 +662,7 @@
         table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 0.83rem; }
         th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--text-main); }
         th { color: var(--text-sub); font-size: 0.7rem; text-transform: uppercase; }
-        .mono-key { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--sunset-gold); font-size: 0.81rem; }
+        .mono-key { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--sunset-gold); font-size: 0.78rem; word-break: break-all; }
         .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.67rem; font-weight: 800; text-transform: uppercase; display: inline-block; }
         .badge-unused { background: rgba(255,190,11,0.22); color: var(--sunset-gold); }
         .badge-used { background: rgba(0,245,160,0.22); color: var(--neon-mint); }
@@ -655,7 +750,7 @@
     <div class="marquee-bar" id="marqueeBarWrap">
         <span class="marquee-tag" id="marqueeTagBadge"><i class="fas fa-bullhorn"></i> Thông Báo</span>
         <div class="marquee-track">
-            <span class="marquee-content" id="marqueeDisplay">⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!</span>
+            <span class="marquee-content" id="marqueeDisplay">⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX tự động & Kho File APK Mod mới nhất!</span>
         </div>
     </div>
 
@@ -676,6 +771,7 @@
             </div>
 
             <div class="mobile-quick-actions">
+                <button class="btn btn-cyan btn-sm" id="mobileUpdateBtn" onclick="openUpdateChangelogModal(true)"><i class="fas fa-bell"></i> Update</button>
                 <button class="btn btn-gold btn-sm" onclick="switchPublicTab('getkey')"><i class="fas fa-key"></i> Key Free</button>
             </div>
 
@@ -695,6 +791,58 @@
                 </button>
             </nav>
         </header>
+
+        <div class="update-notice-banner" id="publicUpdateBanner">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+                <span class="update-pulse-dot"></span>
+                <div style="min-width:0;">
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                        <span class="badge badge-used" id="publicUpdateVersionBadge">UPDATE v3.5</span>
+                        <strong id="publicUpdateTitleText" style="font-size:0.88rem; color:var(--text-heading);">Cập Nhật Hệ Thống Mới Nhất</strong>
+                        <span id="publicUpdateDateText" style="font-size:0.71rem; color:var(--text-sub);"></span>
+                    </div>
+                    <div id="publicUpdateShortPreview" style="font-size:0.77rem; color:var(--text-sub); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:660px;">
+                        Nâng cấp định dạng Key bảo mật 29 ký tự & tối ưu toàn bộ Script mới nhất.
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-cyan btn-sm" onclick="openUpdateChangelogModal(true)">
+                <i class="fas fa-sparkles"></i> Xem Chi Tiết Update
+            </button>
+        </div>
+
+                <div class="quick-guide-card" id="quickGuideCard">
+            <div class="quick-guide-header" onclick="toggleQuickGuideBox()">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="color:var(--sunset-gold); font-size:0.95rem;"><i class="fas fa-book-open"></i></span>
+                    <strong style="font-size:0.86rem; color:var(--text-heading);">Hướng Dẫn Sử Dụng Nhanh (3 Bước Đơn Giản)</strong>
+                </div>
+                <span class="btn btn-ghost btn-sm" style="padding:4px 10px; font-size:0.7rem;" id="quickGuideToggleLabel">Thu Gọn</span>
+            </div>
+            <div class="quick-guide-steps" id="quickGuideStepsGrid">
+                <div class="guide-step-item">
+                    <div class="guide-step-num">1</div>
+                    <div>
+                        <div style="font-size:0.8rem; font-weight:800; color:var(--neon-mint);">Lấy Key Free (Tự Lưu Tiến Độ)</div>
+                        <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px; line-height:1.45;">Vào mục <b>Lấy Key Free</b>, làm nhiệm vụ (TikTok, YouTube hoặc vượt <b>Link4M</b>) và đợi xác minh để nhận mã 29 ký tự.</div>
+                    </div>
+                </div>
+                <div class="guide-step-item">
+                    <div class="guide-step-num">2</div>
+                    <div>
+                        <div style="font-size:0.8rem; font-weight:800; color:var(--cyber-cyan);">Chọn Script & Tự Gắn Key</div>
+                        <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px; line-height:1.45;">Mở <b>Kho Script</b>, chọn bản muốn chạy — hệ thống tự điền sẵn Key vừa lấy vào code, chỉ cần bấm <b>COPY CODE</b>.</div>
+                    </div>
+                </div>
+                <div class="guide-step-item">
+                    <div class="guide-step-num">3</div>
+                    <div>
+                        <div style="font-size:0.8rem; font-weight:800; color:var(--sunset-gold);">Dán Vào Executor & Chạy</div>
+                        <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px; line-height:1.45;">Mở Roblox + Executor (tải ở <b>Kho File APK</b> nếu chưa có), dán đoạn code vừa copy và bấm <b>Execute</b>.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <main id="viewScripts">
             <div class="glass-card">
@@ -726,7 +874,7 @@
                     </div>
                     <div class="hero-stat-pill">
                         <div class="hero-stat-icon" style="color:var(--sunset-gold);"><i class="fas fa-key"></i></div>
-                        <div><div class="hero-stat-lbl">Định Dạng Key</div><div class="hero-stat-val mono">DUYAH-VNX-XXXXX</div></div>
+                        <div><div class="hero-stat-lbl">Định Dạng Key</div><div class="hero-stat-val mono" style="font-size:0.68rem;">DUYAH-VNX-XXXXX... (29 ký tự)</div></div>
                     </div>
                     <div class="hero-stat-pill">
                         <div class="hero-stat-icon" style="color:var(--cyber-magenta);"><i class="fas fa-code-branch"></i></div>
@@ -785,9 +933,12 @@
 
         <section id="viewGetKey" style="display:none;">
             <div class="glass-card">
-                <h2 class="section-heading">🔑 Lấy Key Tự Động (DUYAH-VNX-XXXXX)</h2>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                    <h2 class="section-heading" style="margin-bottom:0;">🔑 Lấy Key Tự Động (DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX)</h2>
+                    <button class="btn btn-ghost btn-sm" id="resetGetKeyProgressBtn" style="display:none;" onclick="resetSavedGetKeyProgress(true)"><i class="fas fa-rotate-left"></i> Làm Lại Tiến Độ</button>
+                </div>
                 <p class="section-desc">
-                    Hoàn thành các nhiệm vụ bên dưới và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để nhận mã <b class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</b>.
+                    Hoàn thành các nhiệm vụ bên dưới (hỗ trợ cả vượt <b>Link4M / Rút gọn</b>) và giữ trang mở trong <b id="descWaitSec" style="color:var(--sunset-gold);">60 giây</b> để nhận mã <b class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</b>. <b>Tiến độ tự động lưu</b> ngay cả khi tải lại trang.
                 </p>
 
                 <div class="step-bar">
@@ -797,7 +948,7 @@
                 </div>
 
                 <div class="meta-strip">
-                    <div class="meta-box"><span>Định Dạng Key</span><strong class="mono" style="color:var(--neon-mint); font-size:0.76rem;">DUYAH-VNX-XXXXX</strong></div>
+                    <div class="meta-box"><span>Định Dạng Key</span><strong class="mono" style="color:var(--neon-mint); font-size:0.68rem;">DUYAH-VNX-XXXXX... (29)</strong></div>
                     <div class="meta-box"><span>Thời Hạn</span><strong id="metaFreeDuration">1 Ngày</strong></div>
                     <div class="meta-box"><span>Thiết Bị</span><strong id="metaFreeDevices">1 Máy</strong></div>
                 </div>
@@ -816,7 +967,7 @@
 
                 <div class="reward-panel" id="rewardPanel">
                     <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint);">🎉 Xác Minh Thành Công! Mã Key Của Bạn:</div>
-                    <div class="key-display-box" id="generatedKeyText">DUYAH-VNX-00000</div>
+                    <div class="key-display-box" id="generatedKeyText">DUYAH-VNX-00000000000000000000000000000</div>
                     <div style="font-size:0.78rem; color:var(--text-sub); margin-bottom:14px;" id="generatedKeyMeta"></div>
                     <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
                         <button class="btn btn-grad btn-sm" style="padding:12px;" onclick="copyGeneratedKey()"><i class="fas fa-copy"></i> COPY KEY</button>
@@ -856,9 +1007,9 @@
         <section id="viewCheckKey" style="display:none;">
             <div class="glass-card">
                 <h2 class="section-heading">🔍 Kiểm Tra Trạng Thái Key</h2>
-                <p class="section-desc">Dán mã <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</span> để kiểm tra thời hạn, lượt dùng, thiết bị & trạng thái Ban.</p>
+                <p class="section-desc">Dán mã <span class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span> để kiểm tra thời hạn, lượt dùng, thiết bị & trạng thái Ban.</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <input type="text" class="input-field mono" id="checkKeyInput" style="flex:1; min-width:200px;" placeholder="DUYAH-VNX-A8K3M" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
+                    <input type="text" class="input-field mono" id="checkKeyInput" style="flex:1; min-width:200px;" placeholder="DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX" onkeydown="if(event.key==='Enter') runPublicCheckKey()">
                     <button class="btn btn-grad" style="padding:12px 24px;" onclick="runPublicCheckKey()"><i class="fas fa-search"></i> Kiểm Tra</button>
                 </div>
                 <div id="checkKeyResultBox" style="margin-top:18px; display:none;"></div>
@@ -877,7 +1028,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
                     <div>
                         <h2 class="section-heading" style="margin-bottom:2px;">👑 Bảng Điều Khiển Admin</h2>
-                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key (Tạo / Gia Hạn / Reset Máy / Ban / Giới Hạn Lượt), Script, APK, Giao Diện & Discord Log</div>
+                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key (Tạo / Gia Hạn / Reset Máy / Ban / Giới Hạn Lượt), Script, APK, Giao Diện, Update & Discord Log</div>
                     </div>
                     <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</button>
                 </div>
@@ -895,7 +1046,7 @@
                     <button class="btn btn-grad btn-sm" id="subBtnKeys" onclick="switchAdminSubTab('keys')"><i class="fas fa-key"></i> Quản Lý Key</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnScripts" onclick="switchAdminSubTab('scripts')"><i class="fas fa-code"></i> Script (<span id="subTabScriptCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnApks" onclick="switchAdminSubTab('apks')"><i class="fab fa-android"></i> Kho APK (<span id="subTabApkCount">0</span>)</button>
-                    <button class="btn btn-ghost btn-sm" id="subBtnAppearance" onclick="switchAdminSubTab('appearance')"><i class="fas fa-palette"></i> Giao Diện & Thanh Chạy</button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnAppearance" onclick="switchAdminSubTab('appearance')"><i class="fas fa-palette"></i> Giao Diện, Update & Thanh Chạy</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnMenuStyle" onclick="switchAdminSubTab('menustyle')"><i class="fas fa-window-restore"></i> Giao Diện Menu Script</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnTasks" onclick="switchAdminSubTab('tasks')"><i class="fas fa-sliders-h"></i> Nhiệm Vụ & Discord</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnContacts" onclick="switchAdminSubTab('contacts')"><i class="fas fa-address-book"></i> Liên Hệ</button>
@@ -903,7 +1054,7 @@
 
                 <div id="adminSubKeys">
                     <div class="admin-key-grid" style="display:grid; grid-template-columns: 1.25fr 0.85fr 0.85fr 0.75fr 1fr auto; gap:8px; margin-bottom:14px;">
-                        <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX">
+                        <input type="text" class="input-field mono" id="adminCustomKey" placeholder="Để trống tự tạo DUYAH-VNX-XXXXX... (29)">
                         <select class="select-field" id="adminKeyDuration">
                             <option value="2_hours">2 Giờ</option>
                             <option value="1_day">1 Ngày</option>
@@ -1025,7 +1176,7 @@
 
                             <div style="margin-bottom:14px;">
                                 <label class="cfg-label">Mô Tả Chi Tiết & Tính Năng (Hiển thị trong Tab Chi Tiết)</label>
-                                <textarea class="textarea-field" id="scriptDescInput" placeholder="• Auto Farm Level, Boss, Sea Event&#10;• Hỗ trợ Key DUYAH-VNX-XXXXX..."></textarea>
+                                <textarea class="textarea-field" id="scriptDescInput" placeholder="• Auto Farm Level, Boss, Sea Event&#10;• Hỗ trợ Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..."></textarea>
                             </div>
 
                             <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveScriptItemToFirebase()">
@@ -1120,6 +1271,57 @@
                 </div>
 
                 <div id="adminSubAppearance" style="display:none;">
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.45); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                            <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);">
+                                🔔 Thông Báo Update / Cập Nhật Mới (Hiển Thị Cho Khách)
+                            </div>
+                            <button type="button" class="btn btn-cyan btn-sm" onclick="openUpdateChangelogModal(true)">
+                                <i class="fas fa-eye"></i> Xem Thử Bảng Update
+                            </button>
+                        </div>
+                        <div class="cfg-grid-2" style="margin-bottom:10px;">
+                            <div class="switch-row">
+                                <div>
+                                    <div style="font-size:0.84rem; font-weight:800;">Hiển Thị Thanh Thông Báo Update</div>
+                                    <div style="font-size:0.71rem; color:var(--text-sub);">Hiện thanh thông báo cập nhật ngay trên trang chủ</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgUpdateEnabled" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="switch-row">
+                                <div>
+                                    <div style="font-size:0.84rem; font-weight:800;">Tự Động Bật Popup Khi Có Update Mới</div>
+                                    <div style="font-size:0.71rem; color:var(--text-sub);">Tự hiện 1 lần cho mỗi phiên bản mới khi khách vào web</div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="cfgUpdateAutoPopup" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="cfg-grid-3">
+                            <div>
+                                <label class="cfg-label">Phiên Bản Update</label>
+                                <input type="text" class="input-field mono" id="cfgUpdateVersion" placeholder="v3.5">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Ngày Cập Nhật</label>
+                                <input type="text" class="input-field" id="cfgUpdateDate" placeholder="08/12/2026">
+                            </div>
+                            <div>
+                                <label class="cfg-label">Tiêu Đề Update</label>
+                                <input type="text" class="input-field" id="cfgUpdateTitle" placeholder="Cập Nhật Hệ Thống Mới Nhất">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="cfg-label">Nội Dung Chi Tiết Update / Changelog (Xuống dòng tự động)</label>
+                            <textarea class="textarea-field" id="cfgUpdateContent" style="min-height:92px;" placeholder="• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (29 ký tự)&#10;• Cập nhật Script Auto Farm & Kaitun mới nhất&#10;• Tối ưu tốc độ tải web và sửa lỗi hiển thị"></textarea>
+                        </div>
+                    </div>
+
                     <div style="background:var(--bg-input); border:1px solid rgba(29,155,240,0.4); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="font-size:0.95rem; font-weight:800; color:#7dd3fc; margin-bottom:12px;">
                             🏷️ Tên Web, Các Loại Tick Xác Minh, Avatar Web & Logo Link Web (Favicon)
@@ -1434,7 +1636,7 @@
                     </div>
 
                     <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveAppearanceToFirebase()">
-                        <i class="fas fa-save"></i> LƯU GIAO DIỆN & ĐỒNG BỘ CHO TẤT CẢ MỌI NGƯỜI
+                        <i class="fas fa-save"></i> LƯU GIAO DIỆN, UPDATE & ĐỒNG BỘ CHO TẤT CẢ MỌI NGƯỜI
                     </button>
                     <div id="appearanceSaveStatusMsg" style="display:none; margin-top:10px; text-align:center; font-size:0.84rem; font-weight:800;"></div>
                 </div>
@@ -1538,7 +1740,13 @@
                     </div>
 
                     <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:16px; margin-bottom:16px;">
-                        <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold); margin-bottom:10px;">➕ Thêm Nhiệm Vụ Lấy Key (Hỗ trợ Link4M, Yeumoney, TikTok, YouTube, Web khác...)</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold);">➕ Thêm Nhiệm Vụ Lấy Key (Hỗ trợ Link4M, Yeumoney, TikTok, YouTube, Web khác...)</div>
+                            <button type="button" class="btn btn-gold btn-sm" onclick="fillLink4mTaskPreset()"><i class="fas fa-link"></i> Điền Mẫu Link4M</button>
+                        </div>
+                        <div style="font-size:0.74rem; color:var(--text-sub); margin-bottom:10px; line-height:1.5;">
+                            💡 <b>Cách gắn vượt Link4M:</b> Tạo link rút gọn trên Link4M (trỏ đích về chính trang web này hoặc trang cảm ơn), chọn loại <b>🔗 Vượt Link (Link4M / Rút gọn)</b> rồi bấm <b>Thêm</b> và <b>Lưu Cấu Hình</b>. Hệ thống sẽ tự kiểm tra tối thiểu <b>12 giây</b> khi khách vượt Link4M.
+                        </div>
                         <div class="task-add-grid" style="display:grid; grid-template-columns: 1.1fr 1.3fr 185px auto; gap:8px;">
                             <input type="text" class="input-field" id="newTaskTitleInput" placeholder="VD: Vượt Link4M lấy Key">
                             <input type="text" class="input-field" id="newTaskUrlInput" placeholder="https://link4m.com/... hoặc https://...">
@@ -1631,7 +1839,7 @@
             <div class="footer-bottom-note">
                 <span>© <span id="footerCopyrightBrandText">DuyAh VNX</span> • VIP Script & APK Store</span>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <span>Key chuẩn: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX</strong></span>
+                    <span>Key chuẩn: <strong class="mono" style="color:var(--neon-mint);">DUYAH-VNX-XXXXX... (29 ký tự)</strong></span>
                     <button class="footer-admin-trigger" id="footerAdminBtn" onclick="handleAdminTabClick()">
                         <i class="fas fa-shield-alt"></i> <span id="footerAdminLabel">Quản Trị</span>
                     </button>
@@ -1664,6 +1872,23 @@
         </div>
     </nav>
 
+    <div class="modal-backdrop" id="updateChangelogModal" onclick="if(event.target===this) closeUpdateChangelogModal()">
+        <div class="modal-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
+                <span class="badge badge-used" id="modalUpdateVersionBadge">UPDATE v3.5</span>
+                <span id="modalUpdateDateText" style="font-size:0.75rem; color:var(--text-sub);"></span>
+            </div>
+            <h3 class="section-heading" id="modalUpdateTitleText" style="font-size:1.22rem;">🔔 Cập Nhật Hệ Thống Mới Nhất</h3>
+            <div class="update-changelog-body" id="modalUpdateContentBody">• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (29 ký tự)
+• Cập nhật Script Auto Farm & Kaitun mới nhất
+• Tối ưu tốc độ tải web và sửa lỗi hiển thị</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="btn btn-gold" onclick="closeUpdateChangelogModal(); switchPublicTab('getkey');"><i class="fas fa-key"></i> Lấy Key Ngay</button>
+                <button class="btn btn-mint" onclick="closeUpdateChangelogModal()"><i class="fas fa-check"></i> Đã Hiểu</button>
+            </div>
+        </div>
+    </div>
+
     <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this) closeAdminModal()">
         <div class="modal-box">
             <h3 class="section-heading" style="text-align:center;">🔐 Đăng Nhập Quản Trị</h3>
@@ -1681,7 +1906,7 @@
             <div class="bill-ticket">
                 <div style="background:#04020a; border:1px solid var(--neon-mint); border-radius:12px; padding:11px; text-align:center; margin-bottom:10px;">
                     <div style="font-size:0.66rem; color:var(--text-sub); text-transform:uppercase;">🔑 Mã License Key</div>
-                    <div id="billModalKey" class="mono" style="font-size:1.02rem; font-weight:800; color:var(--neon-mint); margin-top:3px; word-break:break-all;">---</div>
+                    <div id="billModalKey" class="mono" style="font-size:0.94rem; font-weight:800; color:var(--neon-mint); margin-top:3px; word-break:break-all;">---</div>
                 </div>
                 <div class="bill-row"><span class="bill-label">📅 Ngày Tạo:</span><span class="bill-val" id="billModalCreated">---</span></div>
                 <div class="bill-row"><span class="bill-label">⏳ Hết Hạn:</span><span class="bill-val" id="billModalExpires">---</span></div>
@@ -1720,6 +1945,7 @@
         const DEFAULT_HUB_URL = "https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua";
         const DEFAULT_THUMB = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg";
         const SHORT_KEY_PREFIX = "DUYAH-VNX-";
+        const SHORT_KEY_RANDOM_LEN = 29;
         const SHORT_KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         const DEFAULT_LUA_TEMPLATE = 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()';
 
@@ -1734,7 +1960,7 @@
                 raw_url: DEFAULT_LUA_TEMPLATE,
                 video_url: "",
                 copies: 0,
-                desc: "• Chạy tự động farm cấp, boss và nhiệm vụ.\n• Dùng chung Key DUYAH-VNX-XXXXX (lấy ở mục Lấy Key Free)."
+                desc: "• Chạy tự động farm cấp, boss và nhiệm vụ.\n• Dùng chung Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (lấy ở mục Lấy Key Free)."
             },
             {
                 title: "DuyAh VNX • Script Kaitun",
@@ -1746,7 +1972,7 @@
                 raw_url: DEFAULT_LUA_TEMPLATE,
                 video_url: "",
                 copies: 0,
-                desc: "• Tự động treo Kaitun liên tục, nhập Key 1 lần tự lưu load lần sau.\n• Dùng chung Key DUYAH-VNX-XXXXX."
+                desc: "• Tự động treo Kaitun liên tục, nhập Key 1 lần tự lưu load lần sau.\n• Dùng chung Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX."
             }
         ];
 
@@ -1767,9 +1993,15 @@
             webhookUrl: DEFAULT_DISCORD_WEBHOOK, webhookNotifyEnabled: true, targetHubUrl: DEFAULT_HUB_URL,
             musicEnabled: true, musicUrl: "", musicTitle: "Nhạc Web",
             maintenanceEnabled: false, maintenanceMessage: "Hệ thống đang được cập nhật tính năng mới để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút!",
+            updateEnabled: true,
+            updateAutoPopup: true,
+            updateVersion: "v3.5",
+            updateDate: "08/12/2026",
+            updateTitle: "Cập Nhật Hệ Thống Mới Nhất",
+            updateContent: "• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX (29 ký tự)\n• Cập nhật Script Auto Farm & Kaitun mới nhất\n• Tối ưu tốc độ tải web và sửa lỗi hiển thị",
             siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
             siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true, verifiedBadgeStyle: "blue_star",
-            announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXX tự động & Kho File APK Mod mới nhất!",
+            announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX tự động & Kho File APK Mod mới nhất!",
             marqueeEnabled: true, marqueeBadge: "Thông Báo", marqueeSpeed: 24, marqueeStyle: "white",
             textColor: "#ffffff", headingColor: "#ffffff", tabColor: "#ffffff", subTextColor: "#e2d9ff",
             cardColor: "#100b22", inputColor: "#0b071c", borderColor: "#f953c6",
@@ -1787,6 +2019,58 @@
         let draftTasks = [], draftContacts = [], taskProgress = {}, timerInterval = null, timerStarted = false;
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
         let detailCountdownTimer = null, previousPublicTab = "scripts", activeMusicUrlLoaded = "";
+
+        function applyUpdateNoticeUI() {
+            const banner = document.getElementById("publicUpdateBanner");
+            const mobileBtn = document.getElementById("mobileUpdateBtn");
+            const enabled = taskConfig.updateEnabled !== false;
+            const ver = (taskConfig.updateVersion || "v3.5").trim();
+            const dt = (taskConfig.updateDate || "").trim();
+            const title = (taskConfig.updateTitle || "Cập Nhật Hệ Thống Mới Nhất").trim();
+            const content = (taskConfig.updateContent || "• Cập nhật tính năng mới.").trim();
+
+            if (banner) banner.style.display = enabled ? "flex" : "none";
+            if (mobileBtn) mobileBtn.style.display = enabled ? "inline-flex" : "none";
+
+            const vBadge = document.getElementById("publicUpdateVersionBadge");
+            const tText = document.getElementById("publicUpdateTitleText");
+            const dText = document.getElementById("publicUpdateDateText");
+            const sPrev = document.getElementById("publicUpdateShortPreview");
+
+            if (vBadge) vBadge.textContent = "UPDATE " + ver;
+            if (tText) tText.textContent = title;
+            if (dText) dText.textContent = dt ? ("• " + dt) : "";
+            if (sPrev) sPrev.textContent = content.split("\n")[0].replace(/^[•\-*]\s*/, "");
+
+            const mvBadge = document.getElementById("modalUpdateVersionBadge");
+            const mdText = document.getElementById("modalUpdateDateText");
+            const mtText = document.getElementById("modalUpdateTitleText");
+            const mcBody = document.getElementById("modalUpdateContentBody");
+
+            if (mvBadge) mvBadge.textContent = "UPDATE " + ver;
+            if (mdText) mdText.textContent = dt;
+            if (mtText) mtText.textContent = "🔔 " + title;
+            if (mcBody) mcBody.textContent = content;
+
+            if (enabled && taskConfig.updateAutoPopup !== false && !isAdminLogged) {
+                const seenKey = "duyah_seen_update_" + ver + "_" + title;
+                if (!localStorage.getItem(seenKey)) {
+                    localStorage.setItem(seenKey, "1");
+                    setTimeout(() => openUpdateChangelogModal(false), 600);
+                }
+            }
+        }
+
+        function openUpdateChangelogModal(manualClick) {
+            if (manualClick) applyUpdateNoticeUI();
+            const modal = document.getElementById("updateChangelogModal");
+            if (modal) modal.style.display = "flex";
+        }
+
+        function closeUpdateChangelogModal() {
+            const modal = document.getElementById("updateChangelogModal");
+            if (modal) modal.style.display = "none";
+        }
 
         async function getClientTelemetry() {
             const ua = navigator.userAgent || "";
@@ -2219,6 +2503,7 @@
         function applyGlobalAppearance() {
             applyBrandingAndFavicon();
             applyMaintenanceModeUI();
+            applyUpdateNoticeUI();
             syncBackgroundMusicPlayer();
             applyTextColorTheme(taskConfig.textColor, taskConfig.headingColor, taskConfig.tabColor, taskConfig.subTextColor);
             applyFontBlurAndFx();
@@ -2431,7 +2716,9 @@
 
         function generateKeyCode() {
             let s = "";
-            for (let i = 0; i < 5; i++) s += SHORT_KEY_CHARS[Math.floor(Math.random() * SHORT_KEY_CHARS.length)];
+            for (let i = 0; i < SHORT_KEY_RANDOM_LEN; i++) {
+                s += SHORT_KEY_CHARS[Math.floor(Math.random() * SHORT_KEY_CHARS.length)];
+            }
             return SHORT_KEY_PREFIX + s;
         }
         function getDurationLabel(d) {
@@ -2636,7 +2923,7 @@
                     actionZone.innerHTML = `
                         <div style="margin-bottom:8px;">
                             <label class="cfg-label">🔑 Nhập Key (Có Key Sẽ Tự Gắn Vào <code>getgenv().Key = "..."</code>)</label>
-                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX (hoặc để trống)" oninput="refreshDetailScriptPreview('${encCode}')">
+                            <input type="text" class="input-field mono" id="detailInjectKeyInput" value="${savedPresetKey}" placeholder="DUYAH-VNX-XXXXX... (hoặc để trống)" oninput="refreshDetailScriptPreview('${encCode}')">
                         </div>
                         <div class="script-quick-box">
                             <span class="script-code-text" id="detailScriptPreviewCode">${initialPreview.replace(/</g, "&lt;")}</span>
@@ -2721,42 +3008,297 @@
             return map[iconKey] || "🔗 Liên Kết";
         }
 
+        const GETKEY_STATE_STORAGE = "duyah_getkey_progress_v1";
+        let timerEndTimestamp = 0;
+        let activeCheckTimeouts = {};
+        let pendingBypassTaskIdx = null;
+        let pendingBypassLeftAt = 0;
+
+        function toggleQuickGuideBox() {
+            const grid = document.getElementById("quickGuideStepsGrid");
+            const lbl = document.getElementById("quickGuideToggleLabel");
+            if (!grid || !lbl) return;
+            const hidden = grid.style.display === "none";
+            grid.style.display = hidden ? "grid" : "none";
+            lbl.textContent = hidden ? "Thu Gọn" : "Mở Hướng Dẫn";
+            localStorage.setItem("duyah_guide_collapsed", hidden ? "0" : "1");
+        }
+
+        function fillLink4mTaskPreset() {
+            const tInp = document.getElementById("newTaskTitleInput");
+            const uInp = document.getElementById("newTaskUrlInput");
+            const iSel = document.getElementById("newTaskIconInput");
+            const originBase = window.location.origin + window.location.pathname;
+            if (tInp) tInp.value = "Vượt Link4M lấy Key";
+            if (uInp) uInp.value = `https://link4m.com/st?api=YOUR_API&url=${encodeURIComponent(originBase + "?l4m_done=1")}`;
+            if (iSel) iSel.value = "link4m";
+            showToast("Đã điền mẫu Link4M! Thay YOUR_API bằng API/link của bạn rồi bấm Thêm.", "info");
+        }
+
+        function isBypassOrLink4mTask(item) {
+            if (!item) return false;
+            const combined = `${item.icon || ""} ${item.url || ""} ${item.title || ""}`;
+            return item.icon === "link4m" || /link4m|yeumoney|laymangay|traffic|bypass|shortlink/i.test(combined);
+        }
+
+        function getTaskSignature() {
+            const tasks = taskConfig.tasks || DEFAULT_TASKS;
+            return tasks.map(t => `${t.title || ""}|${t.url || ""}|${t.icon || ""}`).join(";");
+        }
+
+        function saveGetKeyProgressState() {
+            try {
+                const normalizedProgress = {};
+                Object.keys(taskProgress).forEach(k => {
+                    normalizedProgress[k] = taskProgress[k] === "done" ? "done" : "pending";
+                });
+                const state = {
+                    sig: getTaskSignature(),
+                    progress: normalizedProgress,
+                    timerStarted: !!timerStarted,
+                    timerEndTimestamp: timerEndTimestamp || 0,
+                    pendingBypassTaskIdx: pendingBypassTaskIdx,
+                    pendingBypassLeftAt: pendingBypassLeftAt || 0,
+                    updatedAt: Date.now()
+                };
+                localStorage.setItem(GETKEY_STATE_STORAGE, JSON.stringify(state));
+            } catch (e) {}
+            updateResetProgressBtnVisibility();
+        }
+
+        function updateResetProgressBtnVisibility() {
+            const btn = document.getElementById("resetGetKeyProgressBtn");
+            if (!btn) return;
+            const hasAny = Object.values(taskProgress).some(v => v === "done" || v === "checking") || timerStarted || pendingBypassTaskIdx !== null;
+            btn.style.display = hasAny ? "inline-flex" : "none";
+        }
+
+        function loadGetKeyProgressState() {
+            try {
+                const raw = localStorage.getItem(GETKEY_STATE_STORAGE);
+                if (!raw) return;
+                const st = JSON.parse(raw);
+                if (!st || typeof st !== "object") return;
+                if (st.updatedAt && (Date.now() - st.updatedAt) > 6 * 3600 * 1000) {
+                    localStorage.removeItem(GETKEY_STATE_STORAGE);
+                    return;
+                }
+                if (st.sig && st.sig !== getTaskSignature()) {
+                    localStorage.removeItem(GETKEY_STATE_STORAGE);
+                    return;
+                }
+                taskProgress = Object.assign({}, st.progress || {});
+                timerStarted = !!st.timerStarted;
+                timerEndTimestamp = parseInt(st.timerEndTimestamp) || 0;
+                pendingBypassTaskIdx = (typeof st.pendingBypassTaskIdx === "number") ? st.pendingBypassTaskIdx : null;
+                pendingBypassLeftAt = parseInt(st.pendingBypassLeftAt) || 0;
+
+                Object.keys(taskProgress).forEach(k => {
+                    if (taskProgress[k] === "checking") {
+                        taskProgress[k] = "pending";
+                    }
+                });
+            } catch (e) {}
+        }
+
+        function checkUrlBypassCallbackOnLoad() {
+            try {
+                const params = new URLSearchParams(window.location.search || "");
+                const isDoneParam = params.get("l4m_done") === "1" || params.get("bypass_ok") === "1";
+                if (!isDoneParam) return;
+
+                const tasks = taskConfig.tasks || DEFAULT_TASKS;
+                let completedAny = false;
+                tasks.forEach((t, idx) => {
+                    if (isBypassOrLink4mTask(t) && taskProgress[idx] !== "done") {
+                        taskProgress[idx] = "done";
+                        completedAny = true;
+                    }
+                });
+                if (completedAny) {
+                    pendingBypassTaskIdx = null;
+                    pendingBypassLeftAt = 0;
+                    saveGetKeyProgressState();
+                    showToast("Đã xác nhận vượt link thành công!", "success");
+                }
+            } catch (e) {}
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (pendingBypassTaskIdx === null) return;
+            const idx = pendingBypassTaskIdx;
+            const item = (taskConfig.tasks || DEFAULT_TASKS)[idx];
+            if (!item) {
+                pendingBypassTaskIdx = null;
+                pendingBypassLeftAt = 0;
+                saveGetKeyProgressState();
+                return;
+            }
+            if (document.hidden) {
+                if (!pendingBypassLeftAt) {
+                    pendingBypassLeftAt = Date.now();
+                    saveGetKeyProgressState();
+                }
+            } else {
+                const awayMs = pendingBypassLeftAt ? (Date.now() - pendingBypassLeftAt) : 0;
+                const requiredAwayMs = 10000;
+                if (awayMs >= requiredAwayMs) {
+                    pendingBypassTaskIdx = null;
+                    pendingBypassLeftAt = 0;
+                    taskProgress[idx] = "done";
+                    saveGetKeyProgressState();
+                    renderPublicTaskWall();
+                    showToast(`Đã xác minh nhiệm vụ #${idx + 1} (${Math.floor(awayMs / 1000)}s)!`, "success");
+                } else {
+                    const remSec = Math.max(1, Math.ceil((requiredAwayMs - awayMs) / 1000));
+                    taskProgress[idx] = "pending";
+                    pendingBypassLeftAt = 0;
+                    saveGetKeyProgressState();
+                    renderPublicTaskWall();
+                    showToast(`Bạn quay lại quá nhanh! Hãy vượt link đủ ít nhất 10s (còn ~${remSec}s).`, "error");
+                }
+            }
+        });
+
+        function resetSavedGetKeyProgress(notify) {
+            Object.values(activeCheckTimeouts).forEach(tid => clearTimeout(tid));
+            activeCheckTimeouts = {};
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            taskProgress = {};
+            timerStarted = false;
+            timerEndTimestamp = 0;
+            pendingBypassTaskIdx = null;
+            pendingBypassLeftAt = 0;
+            localStorage.removeItem(GETKEY_STATE_STORAGE);
+            const c1 = document.getElementById("chipStep1");
+            const c2 = document.getElementById("chipStep2");
+            const c3 = document.getElementById("chipStep3");
+            if (c1) c1.className = "step-chip active";
+            if (c2) c2.className = "step-chip";
+            if (c3) c3.className = "step-chip";
+            const tPanel = document.getElementById("timerPanel");
+            const rPanel = document.getElementById("rewardPanel");
+            if (tPanel) tPanel.style.display = "none";
+            if (rPanel) rPanel.style.display = "none";
+            const btn = document.getElementById("claimKeyBtn");
+            if (btn) {
+                btn.style.display = "inline-flex";
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-lock"></i> HOÀN THÀNH NHIỆM VỤ ĐỂ MỞ KHÓA KEY';
+            }
+            renderPublicTaskWall();
+            updateResetProgressBtnVisibility();
+            if (notify) showToast("Đã đặt lại tiến độ làm nhiệm vụ!", "info");
+        }
+
         function renderPublicTaskWall() {
+            const listEl = document.getElementById("publicTaskList");
+            if (!listEl) return;
             const tasks = taskConfig.tasks || DEFAULT_TASKS;
             let doneCount = 0;
-            document.getElementById("publicTaskList").innerHTML = tasks.map((t, idx) => {
+
+            listEl.innerHTML = tasks.map((t, idx) => {
                 const st = taskProgress[idx] || "pending";
                 if (st === "done") doneCount++;
-                const act = st === "done" ? `<span class="badge badge-used">✅ Xong</span>` : (st === "checking" ? `<span style="color:var(--cyber-cyan); font-size:0.78rem; font-weight:700;">Đang xác minh...</span>` : `<button class="btn btn-grad btn-sm" onclick="startSingleTask(${idx})">Làm ngay</button>`);
-                return `<div class="task-card ${st}"><div class="task-left"><div class="task-icon">${getTaskIconHtml(t.icon)}</div><div><div class="task-title">${t.title}</div><div class="task-sub">Bước #${idx + 1} • ${getTaskTypeLabel(t.icon)}</div></div></div>${act}</div>`;
+                const isBypass = isBypassOrLink4mTask(t);
+                const subNote = isBypass ? " • Vượt link (tối thiểu 10s)" : " • Nhiệm vụ nhanh";
+                let actHtml = "";
+                if (st === "done") {
+                    actHtml = `<span class="badge badge-used">✅ Đã Xong</span>`;
+                } else if (st === "checking") {
+                    actHtml = `<span style="color:var(--cyber-cyan); font-size:0.78rem; font-weight:700;"><i class="fas fa-spinner fa-spin"></i> Đang xác minh...</span>`;
+                } else {
+                    actHtml = `<button class="btn ${isBypass ? 'btn-gold' : 'btn-grad'} btn-sm" onclick="startSingleTask(${idx})">${isBypass ? 'Vượt Link' : 'Làm ngay'}</button>`;
+                }
+                return `<div class="task-card ${st}"><div class="task-left"><div class="task-icon">${getTaskIconHtml(t.icon)}</div><div><div class="task-title">${t.title}</div><div class="task-sub">Bước #${idx + 1} • ${getTaskTypeLabel(t.icon)}${subNote}</div></div></div>${actHtml}</div>`;
             }).join("");
-            document.getElementById("taskCounterText").textContent = `${doneCount}/${tasks.length}`;
-            if (doneCount === tasks.length && tasks.length > 0 && !timerStarted) beginCountdownVerification();
+
+            const counterEl = document.getElementById("taskCounterText");
+            if (counterEl) counterEl.textContent = `${doneCount}/${tasks.length}`;
+            updateResetProgressBtnVisibility();
+
+            if (doneCount === tasks.length && tasks.length > 0) {
+                if (!timerStarted || !timerInterval) {
+                    beginCountdownVerification();
+                }
+            }
         }
 
         function startSingleTask(idx) {
             const item = (taskConfig.tasks || DEFAULT_TASKS)[idx];
-            if (!item || taskProgress[idx]) return;
+            if (!item || taskProgress[idx] === "done" || taskProgress[idx] === "checking") return;
+
+            const isBypass = isBypassOrLink4mTask(item);
+            if (isBypass) {
+                pendingBypassTaskIdx = idx;
+                pendingBypassLeftAt = 0;
+                taskProgress[idx] = "checking";
+                saveGetKeyProgressState();
+                renderPublicTaskWall();
+                window.open(item.url, "_blank");
+                showToast("Hãy vượt link ít nhất 10 giây rồi quay lại trang này!", "info");
+                return;
+            }
+
             window.open(item.url, "_blank");
             taskProgress[idx] = "checking";
             renderPublicTaskWall();
-            setTimeout(() => { taskProgress[idx] = "done"; renderPublicTaskWall(); }, 5000);
+            if (activeCheckTimeouts[idx]) clearTimeout(activeCheckTimeouts[idx]);
+            activeCheckTimeouts[idx] = setTimeout(() => {
+                delete activeCheckTimeouts[idx];
+                taskProgress[idx] = "done";
+                saveGetKeyProgressState();
+                renderPublicTaskWall();
+                showToast(`Hoàn thành nhiệm vụ #${idx + 1} (đã lưu tiến độ)!`, "success");
+            }, 5000);
         }
 
         function beginCountdownVerification() {
             timerStarted = true;
-            let left = parseInt(taskConfig.waitSeconds) || 60;
-            document.getElementById("chipStep1").className = "step-chip done";
-            document.getElementById("chipStep2").className = "step-chip active";
-            document.getElementById("timerPanel").style.display = "block";
-            const disp = document.getElementById("countdownDisplay"), btn = document.getElementById("claimKeyBtn");
-            disp.textContent = left;
-            timerInterval = setInterval(() => {
-                if (document.hidden) return;
-                left--;
-                disp.textContent = Math.max(0, left);
-                if (left <= 0) { clearInterval(timerInterval); timerInterval = null; disp.innerHTML = '<i class="fas fa-check"></i>'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> NHẬN KEY NGAY BÂY GIỜ'; }
-            }, 1000);
+            const totalWait = Math.max(1, parseInt(taskConfig.waitSeconds) || 60);
+            if (!timerEndTimestamp || isNaN(timerEndTimestamp)) {
+                timerEndTimestamp = Date.now() + totalWait * 1000;
+            }
+            saveGetKeyProgressState();
+
+            const c1 = document.getElementById("chipStep1");
+            const c2 = document.getElementById("chipStep2");
+            const tPanel = document.getElementById("timerPanel");
+            const disp = document.getElementById("countdownDisplay");
+            const btn = document.getElementById("claimKeyBtn");
+
+            if (c1) c1.className = "step-chip done";
+            if (c2) c2.className = "step-chip active";
+            if (tPanel) tPanel.style.display = "block";
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            const tick = () => {
+                const left = Math.ceil((timerEndTimestamp - Date.now()) / 1000);
+                if (left <= 0) {
+                    if (timerInterval) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                    }
+                    if (disp) disp.innerHTML = '<i class="fas fa-check"></i>';
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-key"></i> NHẬN KEY NGAY BÂY GIỜ';
+                    }
+                } else {
+                    if (disp) disp.textContent = left;
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = `<i class="fas fa-clock"></i> ĐỢI XÁC MINH (${left}s)`;
+                    }
+                }
+            };
+
+            tick();
+            timerInterval = setInterval(tick, 1000);
         }
 
         function saveKeyToLocalHistory(keyObj) {
@@ -2769,7 +3311,7 @@
             let list = [];
             try { list = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); } catch (e) {}
             if (!list.length) { box.innerHTML = `<div style="font-size:0.78rem; color:var(--text-sub);">Chưa có key nào được lưu trên trình duyệt này.</div>`; return; }
-            box.innerHTML = list.map((k, idx) => `<div class="device-row"><div><span class="mono-key">${k.license_key}</span><div style="font-size:0.72rem; color:var(--text-sub);">Gói: ${getDurationLabel(k.duration)} • Tạo lúc: ${formatDateTimeVN(k.created_at)}</div></div><div style="display:flex; gap:6px;"><button class="btn btn-mint btn-sm" onclick="copyHistoryKeyByIndex(${idx})">Copy</button><button class="btn btn-ghost btn-sm" onclick="checkHistoryKeyByIndex(${idx})">Kiểm Tra</button></div></div>`).join("");
+            box.innerHTML = list.map((k, idx) => `<div class="device-row"><div style="min-width:0; flex:1;"><span class="mono-key">${k.license_key}</span><div style="font-size:0.72rem; color:var(--text-sub);">Gói: ${getDurationLabel(k.duration)} • Tạo lúc: ${formatDateTimeVN(k.created_at)}</div></div><div style="display:flex; gap:6px;"><button class="btn btn-mint btn-sm" onclick="copyHistoryKeyByIndex(${idx})">Copy</button><button class="btn btn-ghost btn-sm" onclick="checkHistoryKeyByIndex(${idx})">Kiểm Tra</button></div></div>`).join("");
         }
 
         function copyHistoryKeyByIndex(idx) {
@@ -2810,7 +3352,7 @@
             db.ref("keys").push(payload).then(() => {
                 localStorage.setItem("duyah_last_claim_ts", String(Date.now()));
                 latestRewardKeyObj = payload; saveKeyToLocalHistory(payload);
-                taskProgress = {}; timerStarted = false;
+                taskProgress = {}; timerStarted = false; timerEndTimestamp = 0; localStorage.removeItem(GETKEY_STATE_STORAGE); updateResetProgressBtnVisibility();
                 document.getElementById("timerPanel").style.display = "none"; btn.style.display = "none";
                 document.getElementById("rewardPanel").style.display = "block";
                 document.getElementById("chipStep3").className = "step-chip active";
@@ -2867,7 +3409,7 @@
                 }
                 activeBillKeyObj = found;
                 const st = getKeyStatusObj(found);
-                box.innerHTML = `<div class="device-row"><div><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b> • Lượt: <b>${getUsesText(found)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
+                box.innerHTML = `<div class="device-row"><div style="min-width:0; flex:1;"><span class="mono-key">${found.license_key}</span> • <span class="badge ${st.cls}">${st.text}</span><div style="font-size:0.78rem; color:var(--text-sub); margin-top:4px;">Còn lại: <b>${getRemainingText(found.expires_at)}</b> • Lượt: <b>${getUsesText(found)}</b></div></div><button class="btn btn-gold btn-sm" onclick="openBillModal(activeBillKeyObj)">Xem Bill</button></div>`;
                 sendDiscordKeyLog(
                     "🔍 Kiểm Tra Key",
                     `Key: \`${found.license_key}\` • Trạng thái: **${st.text}** • Còn lại: **${getRemainingText(found.expires_at)}**`,
@@ -2893,6 +3435,13 @@
                 updateAdminImgPreview("apkThumbInput", "apkThumbPreviewBox");
             }
             if (sub === "appearance") {
+                document.getElementById("cfgUpdateEnabled").checked = taskConfig.updateEnabled !== false;
+                document.getElementById("cfgUpdateAutoPopup").checked = taskConfig.updateAutoPopup !== false;
+                document.getElementById("cfgUpdateVersion").value = taskConfig.updateVersion || "v3.5";
+                document.getElementById("cfgUpdateDate").value = taskConfig.updateDate || "08/12/2026";
+                document.getElementById("cfgUpdateTitle").value = taskConfig.updateTitle || "Cập Nhật Hệ Thống Mới Nhất";
+                document.getElementById("cfgUpdateContent").value = taskConfig.updateContent || "";
+
                 document.getElementById("cfgSiteNameInput").value = taskConfig.siteName || "DuyAh VNX";
                 document.getElementById("cfgSiteSubInput").value = taskConfig.siteSub || "Script Hub • Auto Key • APK Store";
                 document.getElementById("cfgSiteAvatarUrlInput").value = taskConfig.siteAvatarUrl || DEFAULT_THUMB;
@@ -2990,6 +3539,12 @@
                 return;
             }
             const updated = {
+                updateEnabled: getBoolSafe("cfgUpdateEnabled", taskConfig.updateEnabled !== false),
+                updateAutoPopup: getBoolSafe("cfgUpdateAutoPopup", taskConfig.updateAutoPopup !== false),
+                updateVersion: (getValSafe("cfgUpdateVersion", taskConfig.updateVersion) || "v3.5").trim(),
+                updateDate: (getValSafe("cfgUpdateDate", taskConfig.updateDate) || "").trim(),
+                updateTitle: (getValSafe("cfgUpdateTitle", taskConfig.updateTitle) || "Cập Nhật Hệ Thống Mới Nhất").trim(),
+                updateContent: (getValSafe("cfgUpdateContent", taskConfig.updateContent) || "").trim(),
                 siteName: (getValSafe("cfgSiteNameInput", taskConfig.siteName) || "DuyAh VNX").trim(),
                 siteSub: (getValSafe("cfgSiteSubInput", taskConfig.siteSub) || "Script Hub • Auto Key • APK Store").trim(),
                 siteAvatarUrl: (getValSafe("cfgSiteAvatarUrlInput", taskConfig.siteAvatarUrl) || DEFAULT_THUMB).trim(),
@@ -3028,9 +3583,9 @@
             };
             taskConfig = Object.assign(taskConfig, updated);
             applyGlobalAppearance();
-            showToast("Đang lưu cấu hình giao diện...", "info");
+            showToast("Đang lưu cấu hình giao diện & Update...", "info");
             db.ref("settings/getkey").update(updated)
-                .then(() => showToast("Đã lưu & đồng bộ giao diện cho tất cả mọi người!", "success"))
+                .then(() => showToast("Đã lưu & đồng bộ giao diện, Update cho tất cả mọi người!", "success"))
                 .catch(err => showToast("Lỗi lưu Firebase: " + (err && err.message ? err.message : "Kiểm tra kết nối"), "error"));
         }
 
@@ -3379,7 +3934,9 @@
             document.getElementById("chipWaitText").textContent = (taskConfig.waitSeconds || 60) + "s";
             document.getElementById("metaFreeDuration").textContent = getDurationLabel(taskConfig.freeDuration);
             document.getElementById("metaFreeDevices").textContent = taskConfig.freeDevices === "unlimited" ? "Không Giới Hạn" : ((taskConfig.freeDevices || 1) + " Máy");
-            if (!timerStarted && Object.keys(taskProgress).length === 0) renderPublicTaskWall();
+            loadGetKeyProgressState();
+            checkUrlBypassCallbackOnLoad();
+            renderPublicTaskWall();
         });
 
         db.ref("scripts").on("value", snap => {
@@ -3403,6 +3960,14 @@
         });
 
         window.addEventListener("load", () => {
+            if (localStorage.getItem("duyah_guide_collapsed") === "1") {
+                const gGrid = document.getElementById("quickGuideStepsGrid");
+                const gLbl = document.getElementById("quickGuideToggleLabel");
+                if (gGrid) gGrid.style.display = "none";
+                if (gLbl) gLbl.textContent = "Mở Hướng Dẫn";
+            }
+            loadGetKeyProgressState();
+            checkUrlBypassCallbackOnLoad();
             applyGlobalAppearance();
             renderPublicScriptsStore();
             renderPublicTaskWall();

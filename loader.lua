@@ -16,6 +16,12 @@ local okBoot, bootErr = pcall(function()
 		BrandSub = "DYNAMIC ISLAND • LICENSE SYSTEM",
 		FallbackLogoUrl = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg",
 
+		-- Giảm hiệu ứng đồ họa & làm trong suốt map để đỡ lag
+		ReduceGraphics = true,
+		TransparentMap = true,
+		MapFloorTransparency = 0.45,
+		HideMapDecorations = true,
+
 		-- Khoảng cách từ mép trên màn hình xuống viên thuốc (không sát mép)
 		IslandTopOffset = 12,
 
@@ -70,7 +76,7 @@ local okBoot, bootErr = pcall(function()
 			return not not _ENV.AutoLaunchWithKey
 		end
 		if _G and _G.AutoLaunchWithKey ~= nil then
-			return not not _G.AutoLaunchWithKey
+			return not not _ENV.AutoLaunchWithKey
 		end
 		return not not Config.AutoLaunchWithKey
 	end
@@ -245,6 +251,115 @@ local okBoot, bootErr = pcall(function()
 							blur:Destroy()
 						end
 					end)
+				end
+			end
+		end)
+	end
+
+	local function applyMapPerformanceAndTransparency(obj)
+		pcall(function()
+			local ancModel = obj:FindFirstAncestorOfClass("Model")
+			local isCharacterOrEntity = ancModel and (ancModel:FindFirstChildOfClass("Humanoid") ~= nil)
+			if isCharacterOrEntity then return end
+
+			if obj:IsA("BasePart") then
+				if Config.ReduceGraphics then
+					obj.CastShadow = false
+					obj.Material = Enum.Material.SmoothPlastic
+					obj.Reflectance = 0
+				end
+
+				if Config.TransparentMap then
+					local lowName = string.lower(tostring(obj.Name or ""))
+					local isFloor = lowName:find("ground", 1, true)
+						or lowName:find("floor", 1, true)
+						or lowName:find("island", 1, true)
+						or lowName:find("base", 1, true)
+						or lowName:find("sand", 1, true)
+						or lowName:find("grass", 1, true)
+						or lowName:find("road", 1, true)
+						or lowName:find("bridge", 1, true)
+						or lowName:find("dock", 1, true)
+					local isDecoration = Config.HideMapDecorations and (
+						lowName:find("tree", 1, true)
+						or lowName:find("leaf", 1, true)
+						or lowName:find("leaves", 1, true)
+						or lowName:find("bush", 1, true)
+						or lowName:find("rock", 1, true)
+						or lowName:find("cloud", 1, true)
+						or lowName:find("flower", 1, true)
+						or lowName:find("decor", 1, true)
+						or lowName:find("foliage", 1, true)
+					)
+
+					if isDecoration and not isFloor then
+						obj.Transparency = 1
+						obj.CanCollide = false
+					elseif isFloor then
+						local targetTrans = math.clamp(tonumber(Config.MapFloorTransparency) or 0.45, 0, 0.92)
+						if obj.Transparency < targetTrans then
+							obj.Transparency = targetTrans
+						end
+					end
+				end
+			elseif Config.ReduceGraphics and (obj:IsA("Decal") or obj:IsA("Texture") or obj:IsA("SurfaceAppearance")) then
+				obj:Destroy()
+			elseif Config.ReduceGraphics and (
+				obj:IsA("ParticleEmitter")
+				or obj:IsA("Trail")
+				or obj:IsA("Beam")
+				or obj:IsA("Smoke")
+				or obj:IsA("Fire")
+				or obj:IsA("Sparkles")
+			) then
+				obj.Enabled = false
+			end
+		end)
+	end
+
+	local function optimizeGraphicsPerformance()
+		if (not Config.ReduceGraphics and not Config.TransparentMap) or _ENV.DuyAhGraphicsReduced then
+			return
+		end
+		_ENV.DuyAhGraphicsReduced = true
+
+		task.spawn(function()
+			if Config.ReduceGraphics then
+				pcall(function()
+					if type(settings) == "function" then
+						settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+					end
+				end)
+
+				pcall(function()
+					Lighting.GlobalShadows = false
+					Lighting.FogEnd = 9e9
+					Lighting.Brightness = 1
+					for _, eff in ipairs(Lighting:GetChildren()) do
+						if eff:IsA("PostEffect") and eff.Name ~= "DuyAhScreenBlur" then
+							eff.Enabled = false
+						elseif eff:IsA("Sky") or eff:IsA("Atmosphere") or eff:IsA("Clouds") then
+							eff:Destroy()
+						end
+					end
+				end)
+			end
+
+			if Config.TransparentMap and not _ENV.DuyAhMapAddedHooked then
+				_ENV.DuyAhMapAddedHooked = true
+				workspace.DescendantAdded:Connect(function(desc)
+					task.defer(function()
+						applyMapPerformanceAndTransparency(desc)
+					end)
+				end)
+			end
+
+			local stepCount = 0
+			for _, obj in ipairs(workspace:GetDescendants()) do
+				applyMapPerformanceAndTransparency(obj)
+				stepCount = stepCount + 1
+				if stepCount % 400 == 0 then
+					task.wait()
 				end
 			end
 		end)
@@ -1252,6 +1367,7 @@ local okBoot, bootErr = pcall(function()
 			local preGuis = snapshotExecutorGuis()
 			applyBrandAndMidnightTheme(logoAssetUri, preGuis)
 			createDynamicIslandHud(uiParent, logoAssetUri)
+			optimizeGraphicsPerformance()
 
 			bar.SetPct(95, "Starting Hub...")
 			task.spawn(function()
@@ -1640,7 +1756,6 @@ local okBoot, bootErr = pcall(function()
 			activateVerifiedSession(uiParent, cleaned, logoAssetUri, screenGui)
 		end)
 
-		-- Tự kiểm tra & mở thẳng nếu có truyền key sẵn và bật AutoLaunchWithKey
 		if shouldAutoLaunch() and trimKey(prefillKey) ~= "" then
 			task.spawn(function()
 				busy = true

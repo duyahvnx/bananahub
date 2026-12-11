@@ -1,5 +1,5 @@
 -- ============================================================================
--- DUYAH VNX • KAITUN DUNGEON (AVATAR ICON BUTTON + CARD DASHBOARD + 20s LOAD)
+-- DUYAH VNX • KAITUN DUNGEON (SESSION KEY + AUTO MAP RECOVERY + AVATAR CARD)
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -12,7 +12,7 @@ local okBoot, bootErr = pcall(function()
 
 	local _ENV = (getgenv and getgenv()) or (getrenv and getrenv()) or getfenv()
 
-	-- Cấu hình Kaitun Dungeon của bạn (giữ nguyên cấu trúc)
+	-- Cấu hình Kaitun Dungeon của bạn (giữ nguyên tên field)
 	getgenv().Config = {
 		Owner = " ",
 		Helper = {" "},
@@ -37,13 +37,12 @@ local okBoot, bootErr = pcall(function()
 		LoaderUrl = "https://raw.githubusercontent.com/duyahvnx/bananahub/main/dungeon.lua",
 
 		PresetKey = "",
-		-- Luôn yêu cầu bấm nút để check key mỗi lần load lên
-		AutoLaunchWithKey = false,
+		-- Lần đầu mở game luôn yêu cầu bấm TIẾP TỤC; sau đó chuyển map / vào lại map tự load luôn
+		RequireContinueOnFreshLaunch = true,
 
-		-- Tải menu ngay trong 20 giây kể từ lúc chọn phe / bắt đầu
+		-- Tải menu ngay trong 20 giây kể từ lúc chọn phe / bắt đầu (nếu chưa ở Dungeon)
 		DungeonLoadDelaySeconds = 20,
 
-		-- Bảng màu tối hiện đại với các ô thẻ nhiều sắc độ
 		Theme = {
 			CardBg = Color3.fromRGB(11, 15, 26),
 			TileBg = Color3.fromRGB(16, 22, 38),
@@ -65,6 +64,7 @@ local okBoot, bootErr = pcall(function()
 		FirebaseBaseUrl = "https://shopcuttay-default-rtdb.asia-southeast1.firebasedatabase.app",
 
 		SaveFileName = "duyah_firebase_key.json",
+		SessionFileName = "duyah_active_session.json",
 		DeviceIdFile = "duyah_device_id.txt",
 		AutoLoadOnTeleport = true,
 		SyncIntervalSeconds = 20,
@@ -269,6 +269,69 @@ local okBoot, bootErr = pcall(function()
 		end)
 	end
 
+	-- Nhận diện phiên Roblox hiện tại (giữ trạng thái khi đổi map / vào lại map, reset khi thoát hẳn game)
+	local function getCurrentClientBootToken()
+		-- Thời điểm Roblox client khởi động gần đúng từ os.time() - time()
+		local bootApprox = math.floor(os.time() - time())
+		local lp = Players.LocalPlayer
+		local uid = lp and tostring(lp.UserId) or "0"
+		return uid, bootApprox
+	end
+
+	local function markSessionVerified(cleanedKey)
+		_ENV.SessionVerifiedKey = cleanedKey
+		_ENV.ActiveVerifiedKey = cleanedKey
+		if type(writefile) == "function" then
+			local uid, bootApprox = getCurrentClientBootToken()
+			pcall(function()
+				writefile(Config.SessionFileName, HttpService:JSONEncode({
+					key = cleanedKey,
+					uid = uid,
+					bootApprox = bootApprox,
+					updatedAt = os.time()
+				}))
+			end)
+		end
+	end
+
+	local function clearSessionVerified()
+		_ENV.SessionVerifiedKey = nil
+		_ENV.ActiveVerifiedKey = nil
+		if type(isfile) == "function" and type(delfile) == "function" then
+			pcall(function()
+				if isfile(Config.SessionFileName) then delfile(Config.SessionFileName) end
+			end)
+		end
+	end
+
+	local function getActiveVerifiedSessionKey()
+		local envSess = trimKey(_ENV.SessionVerifiedKey)
+		if envSess ~= "" then
+			return envSess
+		end
+
+		if type(isfile) == "function" and type(readfile) == "function" then
+			local okRead, raw = pcall(function()
+				return isfile(Config.SessionFileName) and readfile(Config.SessionFileName) or nil
+			end)
+			if okRead and type(raw) == "string" and #raw > 0 then
+				local okDec, data = pcall(function() return HttpService:JSONDecode(raw) end)
+				if okDec and type(data) == "table" and type(data.key) == "string" then
+					local uid, bootApprox = getCurrentClientBootToken()
+					local savedKey = trimKey(data.key)
+					local savedUid = tostring(data.uid or "")
+					local savedBoot = tonumber(data.bootApprox) or 0
+					-- Cùng tài khoản và cùng phiên mở Roblox (chênh lệch thời điểm khởi động <= 15s)
+					if savedKey ~= "" and savedUid == uid and math.abs(bootApprox - savedBoot) <= 15 then
+						_ENV.SessionVerifiedKey = savedKey
+						return savedKey
+					end
+				end
+			end
+		end
+		return nil
+	end
+
 	local function isInDungeonArea()
 		local lp = Players.LocalPlayer
 		local pg = lp and lp:FindFirstChild("PlayerGui")
@@ -280,6 +343,7 @@ local okBoot, bootErr = pcall(function()
 						or txt:find("dungeon active", 1, true)
 						or txt:find("hầm ngục", 1, true)
 						or txt:find("mô phỏng", 1, true)
+						or txt:find("tải tầng", 1, true)
 					then
 						return true
 					end
@@ -390,6 +454,7 @@ local okBoot, bootErr = pcall(function()
 								or t:find("Đánh", 1, true)
 								or t:find("Dungeon active", 1, true)
 								or t:find("Trùm Hầm Ngục", 1, true)
+								or t:find("Đã Tải Tầng", 1, true)
 							then
 								if not t:find("DuyAh", 1, true) then
 									detectedAction = t
@@ -480,7 +545,7 @@ local okBoot, bootErr = pcall(function()
 		return { Value = valLbl, Sub = subLbl }
 	end
 
-	-- Chỉ tạo 1 icon avatar nhân vật để bấm mở/đóng bảng dashboard dạng thẻ (không có thanh ngang dài ở trên)
+	-- Icon avatar nhân vật để bấm mở/đóng bảng dashboard dạng thẻ nhiều ô
 	local function createAvatarCardHud(avatarUri)
 		local parentContainer = getPrimaryUiParent()
 		if not parentContainer then return nil end
@@ -500,7 +565,6 @@ local okBoot, bootErr = pcall(function()
 
 		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 
-		-- Nút icon avatar nhân vật nhỏ gọn để bấm mở/đóng bảng
 		local avtBtn = Instance.new("ImageButton")
 		avtBtn.Name = "AvatarToggleButton"
 		avtBtn.Size = UDim2.new(0, 44, 0, 44)
@@ -519,7 +583,6 @@ local okBoot, bootErr = pcall(function()
 		avtStroke.Color = Config.Theme.PrimaryAccent
 		avtStroke.Parent = avtBtn
 
-		-- Bảng dashboard dạng thẻ nhiều ô
 		local cardW = isMobile and 350 or 540
 		local cardH = isMobile and 286 or 272
 
@@ -558,7 +621,6 @@ local okBoot, bootErr = pcall(function()
 			end
 		end)
 
-		-- Header thẻ trên cùng
 		local headBar = Instance.new("Frame")
 		headBar.Size = UDim2.new(1, -24, 0, 44)
 		headBar.Position = UDim2.new(0, 12, 0, 10)
@@ -633,7 +695,6 @@ local okBoot, bootErr = pcall(function()
 		closeCardBtn.Parent = headBar
 		Instance.new("UICorner", closeCardBtn).CornerRadius = UDim.new(0, 6)
 
-		-- Các ô thẻ thông tin bên trong bảng
 		local gridArea = Instance.new("Frame")
 		gridArea.Size = UDim2.new(1, -24, 1, -64)
 		gridArea.Position = UDim2.new(0, 12, 0, 58)
@@ -717,15 +778,11 @@ local okBoot, bootErr = pcall(function()
 			Config.Theme.TextMain
 		)
 
-		local function setCardVisible(vis)
-			dashCard.Visible = vis
-		end
-
 		avtBtn.MouseButton1Click:Connect(function()
-			setCardVisible(not dashCard.Visible)
+			dashCard.Visible = not dashCard.Visible
 		end)
 		closeCardBtn.MouseButton1Click:Connect(function()
-			setCardVisible(false)
+			dashCard.Visible = false
 		end)
 
 		task.spawn(function()
@@ -753,23 +810,32 @@ local okBoot, bootErr = pcall(function()
 		return hudGui
 	end
 
+	-- Tự khôi phục icon avatar & bảng dashboard khi đổi map, chuyển tầng hoặc mất UI
 	local function startPersistentAvatarGuard(avatarUri)
 		if _ENV.DuyAhAvatarGuardStarted then return end
 		_ENV.DuyAhAvatarGuardStarted = true
 
+		local function ensureHudExists()
+			for _, c in ipairs(getExecutorContainers()) do
+				if c:FindFirstChild("DuyAhAvatarCardGui") then
+					return
+				end
+			end
+			createAvatarCardHud(avatarUri)
+		end
+
+		local lp = Players.LocalPlayer
+		if lp then
+			lp.CharacterAdded:Connect(function()
+				task.wait(1.5)
+				ensureHudExists()
+			end)
+		end
+
 		task.spawn(function()
 			while true do
-				local found = false
-				for _, c in ipairs(getExecutorContainers()) do
-					if c:FindFirstChild("DuyAhAvatarCardGui") then
-						found = true
-						break
-					end
-				end
-				if not found then
-					createAvatarCardHud(avatarUri)
-				end
-				task.wait(2.5)
+				ensureHudExists()
+				task.wait(2)
 			end
 		end)
 	end
@@ -810,6 +876,31 @@ local okBoot, bootErr = pcall(function()
 		return true
 	end
 
+	local function setupAutoLoadOnTeleport()
+		local qtp = queue_on_teleport or (syn and syn.queue_on_teleport)
+		if not Config.AutoLoadOnTeleport or _ENV.FirebaseKeyLoader_Queued or type(qtp) ~= "function" then
+			return
+		end
+		if Config.LoaderUrl == "" then return end
+
+		local sessKey = getActiveVerifiedSessionKey() or ""
+		local presetPrefix = ""
+		if sessKey ~= "" then
+			presetPrefix = ([[
+				getgenv().SessionVerifiedKey = %q
+				getgenv().UserFirebaseKey = %q
+			]]):format(sessKey, sessKey)
+		end
+
+		_ENV.FirebaseKeyLoader_Queued = true
+		pcall(qtp, ([[
+			repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")
+			task.wait(1)
+			%s
+			loadstring(game:HttpGet("%s", true))()
+		]]):format(presetPrefix, Config.LoaderUrl))
+	end
+
 	local function startKaitunFlow()
 		if _ENV.DuyAhKaitunFlowStarted then return end
 		_ENV.DuyAhKaitunFlowStarted = true
@@ -818,6 +909,7 @@ local okBoot, bootErr = pcall(function()
 		local avatarUri = resolvePlayerAvatarAsset()
 		createAvatarCardHud(avatarUri)
 		startPersistentAvatarGuard(avatarUri)
+		setupAutoLoadOnTeleport()
 
 		task.spawn(function()
 			waitForGameAndPlayerGui(25)
@@ -939,8 +1031,8 @@ local okBoot, bootErr = pcall(function()
 
 	local function clearSavedKey()
 		_ENV.SavedFirebaseKey = nil
-		_ENV.ActiveVerifiedKey = nil
 		_ENV.UserFirebaseKey = nil
+		clearSessionVerified()
 		if type(isfile) == "function" and type(delfile) == "function" then
 			pcall(function()
 				if isfile(Config.SaveFileName) then delfile(Config.SaveFileName) end
@@ -1073,6 +1165,7 @@ local okBoot, bootErr = pcall(function()
 
 	activateVerifiedSession = function(uiParent, cleanedKey, screenGui)
 		saveKeyToDevice(cleanedKey)
+		markSessionVerified(cleanedKey)
 		registerDeviceToFirebase(cleanedKey)
 		startBackgroundKeySync(uiParent, cleanedKey)
 		if screenGui and screenGui.Parent then screenGui:Destroy() end
@@ -1298,6 +1391,15 @@ local okBoot, bootErr = pcall(function()
 			return
 		end
 
+		-- Nếu đã xác minh key trong cùng phiên mở Roblox (đổi map / vào lại map) -> tự load thẳng luôn
+		local activeSessionKey = getActiveVerifiedSessionKey()
+		if activeSessionKey and activeSessionKey ~= "" then
+			startBackgroundKeySync(uiParent, activeSessionKey)
+			startKaitunFlow()
+			return
+		end
+
+		-- Lần đầu mở game / thoát hẳn game vào lại -> luôn yêu cầu bấm TIẾP TỤC để check key
 		local presetKey = getPresetKey()
 		local savedKey = loadKeyFromDevice()
 		local initialKey = presetKey or savedKey or ""

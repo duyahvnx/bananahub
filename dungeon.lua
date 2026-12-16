@@ -1,5 +1,5 @@
 -- ============================================================================
--- DUYAH VNX • KAITUN DUNGEON (SESSION KEY + AUTO MAP RECOVERY + AVATAR CARD)
+-- DUYAH VNX • KAITUN DUNGEON (SINGLE-RUN ONCE + RGB LONG-PILL MENU + AVATAR CARD)
 -- ============================================================================
 local okBoot, bootErr = pcall(function()
 	local Players = game:GetService("Players")
@@ -30,24 +30,24 @@ local okBoot, bootErr = pcall(function()
 
 	local Config = {
 		BrandName = "DuyAh VNX",
-		BrandSub = "Kaitun Dungeon • Live Monitor",
+		BrandSub = "Kaitun Dungeon • RGB Live Hub",
 		FallbackLogoUrl = "https://i.ibb.co/vvqb2ZNJ/images-1.jpg",
 
 		DungeonUrl = "https://raw.githubusercontent.com/tawaix/TrashHub/refs/heads/main/Dungeon.lua",
 		LoaderUrl = "https://raw.githubusercontent.com/duyahvnx/bananahub/main/dungeon.lua",
 
 		PresetKey = "",
-		-- Lần đầu mở game luôn yêu cầu bấm TIẾP TỤC; sau đó chuyển map / vào lại map tự load luôn
-		RequireContinueOnFreshLaunch = true,
-
-		-- Tải menu ngay trong 20 giây kể từ lúc chọn phe / bắt đầu (nếu chưa ở Dungeon)
 		DungeonLoadDelaySeconds = 20,
 
+		-- Chỉ chạy script chính (Dungeon.lua) 1 lần đầu tiên cho mỗi lần mở game / phiên chạy
+		RunDungeonScriptOnlyOnce = true,
+		DungeonOnceFlagKey = "DuyAhVNX_DungeonExecuted_Once_v1",
+
 		Theme = {
-			CardBg = Color3.fromRGB(11, 15, 26),
-			TileBg = Color3.fromRGB(16, 22, 38),
-			PanelBg = Color3.fromRGB(20, 27, 46),
-			InputBg = Color3.fromRGB(15, 21, 36),
+			CardBg = Color3.fromRGB(10, 13, 24),
+			TileBg = Color3.fromRGB(16, 21, 38),
+			PanelBg = Color3.fromRGB(21, 27, 48),
+			InputBg = Color3.fromRGB(14, 19, 34),
 			PrimaryAccent = Color3.fromRGB(56, 189, 248),
 			SecondaryAccent = Color3.fromRGB(244, 114, 182),
 			GoldAccent = Color3.fromRGB(250, 204, 21),
@@ -130,6 +130,37 @@ local okBoot, bootErr = pcall(function()
 		if not ok then
 			guiObj.Font = fallbackEnum or Enum.Font.SourceSansBold
 		end
+	end
+
+	local function attachRgbBorder(targetGui, thickness, speedStep)
+		if not targetGui then return nil end
+		local stroke = Instance.new("UIStroke")
+		stroke.Thickness = thickness or 2
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Color = Color3.fromRGB(255, 255, 255)
+		stroke.Parent = targetGui
+
+		local grad = Instance.new("UIGradient")
+		grad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 59, 107)),
+			ColorSequenceKeypoint.new(0.25, Color3.fromRGB(250, 204, 21)),
+			ColorSequenceKeypoint.new(0.50, Color3.fromRGB(52, 211, 153)),
+			ColorSequenceKeypoint.new(0.75, Color3.fromRGB(56, 189, 248)),
+			ColorSequenceKeypoint.new(1.00, Color3.fromRGB(192, 132, 252))
+		})
+		grad.Parent = stroke
+
+		local step = speedStep or 3
+		task.spawn(function()
+			local rot = 0
+			while targetGui and targetGui.Parent and stroke and stroke.Parent do
+				rot = (rot + step) % 360
+				grad.Rotation = rot
+				task.wait(0.04)
+			end
+		end)
+
+		return stroke
 	end
 
 	local function getExecutorContainers()
@@ -269,13 +300,16 @@ local okBoot, bootErr = pcall(function()
 		end)
 	end
 
-	-- Nhận diện phiên Roblox hiện tại (giữ trạng thái khi đổi map / vào lại map, reset khi thoát hẳn game)
 	local function getCurrentClientBootToken()
-		-- Thời điểm Roblox client khởi động gần đúng từ os.time() - time()
 		local bootApprox = math.floor(os.time() - time())
 		local lp = Players.LocalPlayer
 		local uid = lp and tostring(lp.UserId) or "0"
 		return uid, bootApprox
+	end
+
+	local function isSameClientBoot(savedUid, savedBoot)
+		local uid, bootApprox = getCurrentClientBootToken()
+		return tostring(savedUid or "") == uid and math.abs(bootApprox - (tonumber(savedBoot) or 0)) <= 15
 	end
 
 	local function markSessionVerified(cleanedKey)
@@ -283,11 +317,13 @@ local okBoot, bootErr = pcall(function()
 		_ENV.ActiveVerifiedKey = cleanedKey
 		if type(writefile) == "function" then
 			local uid, bootApprox = getCurrentClientBootToken()
+			local alreadyRan = (_ENV[Config.DungeonOnceFlagKey] == true)
 			pcall(function()
 				writefile(Config.SessionFileName, HttpService:JSONEncode({
 					key = cleanedKey,
 					uid = uid,
 					bootApprox = bootApprox,
+					dungeonRanOnce = alreadyRan,
 					updatedAt = os.time()
 				}))
 			end)
@@ -317,12 +353,8 @@ local okBoot, bootErr = pcall(function()
 			if okRead and type(raw) == "string" and #raw > 0 then
 				local okDec, data = pcall(function() return HttpService:JSONDecode(raw) end)
 				if okDec and type(data) == "table" and type(data.key) == "string" then
-					local uid, bootApprox = getCurrentClientBootToken()
 					local savedKey = trimKey(data.key)
-					local savedUid = tostring(data.uid or "")
-					local savedBoot = tonumber(data.bootApprox) or 0
-					-- Cùng tài khoản và cùng phiên mở Roblox (chênh lệch thời điểm khởi động <= 15s)
-					if savedKey ~= "" and savedUid == uid and math.abs(bootApprox - savedBoot) <= 15 then
+					if savedKey ~= "" and isSameClientBoot(data.uid, data.bootApprox) then
 						_ENV.SessionVerifiedKey = savedKey
 						return savedKey
 					end
@@ -330,6 +362,45 @@ local okBoot, bootErr = pcall(function()
 			end
 		end
 		return nil
+	end
+
+	local function hasDungeonAlreadyExecutedInSession()
+		if not Config.RunDungeonScriptOnlyOnce then
+			return false
+		end
+		if _ENV[Config.DungeonOnceFlagKey] == true then
+			return true
+		end
+		if type(isfile) == "function" and type(readfile) == "function" then
+			local okRead, raw = pcall(function()
+				return isfile(Config.SessionFileName) and readfile(Config.SessionFileName) or nil
+			end)
+			if okRead and type(raw) == "string" and #raw > 0 then
+				local okDec, data = pcall(function() return HttpService:JSONDecode(raw) end)
+				if okDec and type(data) == "table" and data.dungeonRanOnce == true and isSameClientBoot(data.uid, data.bootApprox) then
+					_ENV[Config.DungeonOnceFlagKey] = true
+					return true
+				end
+			end
+		end
+		return false
+	end
+
+	local function markDungeonExecutedInSession()
+		_ENV[Config.DungeonOnceFlagKey] = true
+		if type(writefile) == "function" then
+			local uid, bootApprox = getCurrentClientBootToken()
+			local existingKey = getActiveVerifiedSessionKey() or trimKey(_ENV.UserFirebaseKey) or ""
+			pcall(function()
+				writefile(Config.SessionFileName, HttpService:JSONEncode({
+					key = existingKey,
+					uid = uid,
+					bootApprox = bootApprox,
+					dungeonRanOnce = true,
+					updatedAt = os.time()
+				}))
+			end)
+		end
 	end
 
 	local function isInDungeonArea()
@@ -496,13 +567,13 @@ local okBoot, bootErr = pcall(function()
 		tile.Size = size
 		tile.Position = pos
 		tile.BackgroundColor3 = Config.Theme.TileBg
-		tile.BackgroundTransparency = 0.05
+		tile.BackgroundTransparency = 0.04
 		tile.BorderSizePixel = 0
 		tile.Parent = parent
-		Instance.new("UICorner", tile).CornerRadius = UDim.new(0, 10)
+		Instance.new("UICorner", tile).CornerRadius = UDim.new(0, 12)
 
 		local st = Instance.new("UIStroke")
-		st.Thickness = 1.35
+		st.Thickness = 1.4
 		st.Color = borderColor
 		st.Parent = tile
 
@@ -512,19 +583,19 @@ local okBoot, bootErr = pcall(function()
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.TextColor3 = borderColor
 		applySafeFont(titleLbl, "BuilderSans", Enum.Font.SourceSansBold)
-		titleLbl.TextSize = 10
+		titleLbl.TextSize = 10.5
 		titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		titleLbl.Text = titleText
 		titleLbl.Parent = tile
 
 		local valLbl = Instance.new("TextLabel")
-		valLbl.Size = UDim2.new(1, -16, 0, 20)
-		valLbl.Position = UDim2.new(0, 8, 0, 22)
+		valLbl.Size = UDim2.new(1, -16, 0, 22)
+		valLbl.Position = UDim2.new(0, 8, 0, 23)
 		valLbl.BackgroundTransparency = 1
 		valLbl.TextColor3 = valueColor or Config.Theme.TextMain
 		applySafeFont(valLbl, "BuilderSans", Enum.Font.SourceSansBold)
-		valLbl.TextSize = 13
+		valLbl.TextSize = 14
 		valLbl.TextXAlignment = Enum.TextXAlignment.Left
 		valLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		valLbl.Text = valueText
@@ -536,7 +607,7 @@ local okBoot, bootErr = pcall(function()
 		subLbl.BackgroundTransparency = 1
 		subLbl.TextColor3 = Config.Theme.TextSub
 		applySafeFont(subLbl, "RobotoMedium", Enum.Font.SourceSans)
-		subLbl.TextSize = 9
+		subLbl.TextSize = 9.5
 		subLbl.TextXAlignment = Enum.TextXAlignment.Left
 		subLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		subLbl.Text = subText
@@ -545,7 +616,7 @@ local okBoot, bootErr = pcall(function()
 		return { Value = valLbl, Sub = subLbl }
 	end
 
-	-- Icon avatar nhân vật để bấm mở/đóng bảng dashboard dạng thẻ nhiều ô
+	-- Menu dạng thanh dài l lung linh (RGB Long Pill) + Bảng Card to đẹp mắt
 	local function createAvatarCardHud(avatarUri)
 		local parentContainer = getPrimaryUiParent()
 		if not parentContainer then return nil end
@@ -564,75 +635,115 @@ local okBoot, bootErr = pcall(function()
 		hudGui.Parent = parentContainer
 
 		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		local pillW = isMobile and 286 or 356
+		local pillH = isMobile and 46 or 50
 
-		local avtBtn = Instance.new("ImageButton")
-		avtBtn.Name = "AvatarToggleButton"
-		avtBtn.Size = UDim2.new(0, 44, 0, 44)
-		avtBtn.Position = UDim2.new(0, 14, 0.5, -22)
-		avtBtn.BackgroundColor3 = Config.Theme.CardBg
-		avtBtn.BackgroundTransparency = 0.05
-		avtBtn.BorderSizePixel = 0
-		avtBtn.Active = true
-		avtBtn.Draggable = true
-		avtBtn.Image = avatarUri or ""
-		avtBtn.Parent = hudGui
-		Instance.new("UICorner", avtBtn).CornerRadius = UDim.new(1, 0)
+		local menuPillBtn = Instance.new("TextButton")
+		menuPillBtn.Name = "RgbLongMenuPill"
+		menuPillBtn.Size = UDim2.new(0, pillW, 0, pillH)
+		menuPillBtn.Position = UDim2.new(0.5, -math.floor(pillW / 2), 0, 12)
+		menuPillBtn.BackgroundColor3 = Color3.fromRGB(10, 13, 25)
+		menuPillBtn.BackgroundTransparency = 0.04
+		menuPillBtn.BorderSizePixel = 0
+		menuPillBtn.AutoButtonColor = false
+		menuPillBtn.Text = ""
+		menuPillBtn.Active = true
+		menuPillBtn.Draggable = true
+		menuPillBtn.Parent = hudGui
+		Instance.new("UICorner", menuPillBtn).CornerRadius = UDim.new(1, 0)
+		attachRgbBorder(menuPillBtn, 2.2, 3)
 
-		local avtStroke = Instance.new("UIStroke")
-		avtStroke.Thickness = 2
-		avtStroke.Color = Config.Theme.PrimaryAccent
-		avtStroke.Parent = avtBtn
+		local pillGradBg = Instance.new("UIGradient")
+		pillGradBg.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0.00, Color3.fromRGB(22, 14, 42)),
+			ColorSequenceKeypoint.new(0.50, Color3.fromRGB(10, 18, 36)),
+			ColorSequenceKeypoint.new(1.00, Color3.fromRGB(28, 12, 38))
+		})
+		pillGradBg.Parent = menuPillBtn
 
-		local cardW = isMobile and 350 or 540
-		local cardH = isMobile and 286 or 272
+		local avtRing = Instance.new("Frame")
+		avtRing.Size = UDim2.new(0, pillH - 12, 0, pillH - 12)
+		avtRing.Position = UDim2.new(0, 6, 0.5, -math.floor((pillH - 12) / 2))
+		avtRing.BackgroundColor3 = Config.Theme.PanelBg
+		avtRing.BorderSizePixel = 0
+		avtRing.Parent = menuPillBtn
+		Instance.new("UICorner", avtRing).CornerRadius = UDim.new(1, 0)
+		attachRgbBorder(avtRing, 1.6, 5)
+
+		if avatarUri then
+			local avtImg = Instance.new("ImageLabel")
+			avtImg.Size = UDim2.new(1, -2, 1, -2)
+			avtImg.Position = UDim2.new(0, 1, 0, 1)
+			avtImg.BackgroundTransparency = 1
+			avtImg.Image = avatarUri
+			avtImg.Parent = avtRing
+			Instance.new("UICorner", avtImg).CornerRadius = UDim.new(1, 0)
+		end
+
+		local pillMainLbl = Instance.new("TextLabel")
+		pillMainLbl.Size = UDim2.new(1, -(pillH + 74), 0, 20)
+		pillMainLbl.Position = UDim2.new(0, pillH + 4, 0, 6)
+		pillMainLbl.BackgroundTransparency = 1
+		pillMainLbl.TextColor3 = Config.Theme.TextMain
+		applySafeFont(pillMainLbl, "BuilderSans", Enum.Font.SourceSansBold)
+		pillMainLbl.TextSize = isMobile and 12 or 13.5
+		pillMainLbl.TextXAlignment = Enum.TextXAlignment.Left
+		pillMainLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		pillMainLbl.Text = "✦ " .. Config.BrandName .. " • DUNGEON HUB"
+		pillMainLbl.Parent = menuPillBtn
+
+		local pillSubLbl = Instance.new("TextLabel")
+		pillSubLbl.Size = UDim2.new(1, -(pillH + 74), 0, 15)
+		pillSubLbl.Position = UDim2.new(0, pillH + 4, 0, 26)
+		pillSubLbl.BackgroundTransparency = 1
+		pillSubLbl.TextColor3 = Config.Theme.PrimaryAccent
+		applySafeFont(pillSubLbl, "RobotoMedium", Enum.Font.SourceSansBold)
+		pillSubLbl.TextSize = isMobile and 10 or 11
+		pillSubLbl.TextXAlignment = Enum.TextXAlignment.Left
+		pillSubLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		pillSubLbl.Text = "Chạm mở Card • Chạy 1 lần/phiên"
+		pillSubLbl.Parent = menuPillBtn
+
+		local pillTagBtn = Instance.new("TextLabel")
+		pillTagBtn.Size = UDim2.new(0, 62, 0, 26)
+		pillTagBtn.Position = UDim2.new(1, -70, 0.5, -13)
+		pillTagBtn.BackgroundColor3 = Color3.fromRGB(24, 32, 56)
+		pillTagBtn.TextColor3 = Config.Theme.GoldAccent
+		applySafeFont(pillTagBtn, "BuilderSans", Enum.Font.SourceSansBold)
+		pillTagBtn.TextSize = 11
+		pillTagBtn.Text = "CARD ▾"
+		pillTagBtn.Parent = menuPillBtn
+		Instance.new("UICorner", pillTagBtn).CornerRadius = UDim.new(1, 0)
+
+		local cardW = isMobile and 366 or 600
+		local cardH = isMobile and 316 or 304
 
 		local dashCard = Instance.new("Frame")
 		dashCard.Name = "KaitunDashboardCard"
 		dashCard.Size = UDim2.new(0, cardW, 0, cardH)
 		dashCard.Position = UDim2.new(0.5, -math.floor(cardW / 2), 0.5, -math.floor(cardH / 2))
 		dashCard.BackgroundColor3 = Config.Theme.CardBg
-		dashCard.BackgroundTransparency = 0.03
+		dashCard.BackgroundTransparency = 0.02
 		dashCard.BorderSizePixel = 0
 		dashCard.Visible = false
 		dashCard.Active = true
 		dashCard.Draggable = true
 		dashCard.Parent = hudGui
-		Instance.new("UICorner", dashCard).CornerRadius = UDim.new(0, 16)
-
-		local mainStroke = Instance.new("UIStroke")
-		mainStroke.Thickness = 1.8
-		mainStroke.Color = Color3.fromRGB(255, 255, 255)
-		mainStroke.Parent = dashCard
-
-		local rainbowGrad = Instance.new("UIGradient")
-		rainbowGrad.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Config.Theme.SecondaryAccent),
-			ColorSequenceKeypoint.new(0.5, Config.Theme.PrimaryAccent),
-			ColorSequenceKeypoint.new(1, Config.Theme.GoldAccent)
-		})
-		rainbowGrad.Parent = mainStroke
-
-		task.spawn(function()
-			local rot = 0
-			while hudGui and hudGui.Parent do
-				rot = (rot + 2) % 360
-				rainbowGrad.Rotation = rot
-				task.wait(0.05)
-			end
-		end)
+		Instance.new("UICorner", dashCard).CornerRadius = UDim.new(0, 18)
+		attachRgbBorder(dashCard, 2.2, 3)
 
 		local headBar = Instance.new("Frame")
-		headBar.Size = UDim2.new(1, -24, 0, 44)
+		headBar.Size = UDim2.new(1, -24, 0, 48)
 		headBar.Position = UDim2.new(0, 12, 0, 10)
 		headBar.BackgroundColor3 = Config.Theme.TileBg
-		headBar.BackgroundTransparency = 0.2
+		headBar.BackgroundTransparency = 0.15
 		headBar.BorderSizePixel = 0
 		headBar.Parent = dashCard
-		Instance.new("UICorner", headBar).CornerRadius = UDim.new(0, 11)
+		Instance.new("UICorner", headBar).CornerRadius = UDim.new(0, 12)
 
 		local headAvtFrame = Instance.new("Frame")
-		headAvtFrame.Size = UDim2.new(0, 32, 0, 32)
-		headAvtFrame.Position = UDim2.new(0, 6, 0.5, -16)
+		headAvtFrame.Size = UDim2.new(0, 36, 0, 36)
+		headAvtFrame.Position = UDim2.new(0, 6, 0.5, -18)
 		headAvtFrame.BackgroundColor3 = Config.Theme.PanelBg
 		headAvtFrame.BorderSizePixel = 0
 		headAvtFrame.Parent = headBar
@@ -649,144 +760,83 @@ local okBoot, bootErr = pcall(function()
 		end
 
 		local accLbl = Instance.new("TextLabel")
-		accLbl.Size = UDim2.new(0.55, -46, 0, 18)
-		accLbl.Position = UDim2.new(0, 44, 0, 4)
+		accLbl.Size = UDim2.new(0.56, -48, 0, 20)
+		accLbl.Position = UDim2.new(0, 48, 0, 5)
 		accLbl.BackgroundTransparency = 1
 		accLbl.TextColor3 = Config.Theme.TextMain
 		applySafeFont(accLbl, "BuilderSans", Enum.Font.SourceSansBold)
-		accLbl.TextSize = 12
+		accLbl.TextSize = 13
 		accLbl.TextXAlignment = Enum.TextXAlignment.Left
 		accLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		accLbl.Text = "Player"
 		accLbl.Parent = headBar
 
 		local subLbl = Instance.new("TextLabel")
-		subLbl.Size = UDim2.new(0.55, -46, 0, 14)
-		subLbl.Position = UDim2.new(0, 44, 0, 22)
+		subLbl.Size = UDim2.new(0.56, -48, 0, 15)
+		subLbl.Position = UDim2.new(0, 48, 0, 25)
 		subLbl.BackgroundTransparency = 1
 		subLbl.TextColor3 = Config.Theme.PrimaryAccent
 		applySafeFont(subLbl, "RobotoMedium", Enum.Font.SourceSansBold)
-		subLbl.TextSize = 10
+		subLbl.TextSize = 10.5
 		subLbl.TextXAlignment = Enum.TextXAlignment.Left
 		subLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		subLbl.Text = Config.BrandName .. " • " .. Config.BrandSub
 		subLbl.Parent = headBar
 
 		local timeLbl = Instance.new("TextLabel")
-		timeLbl.Size = UDim2.new(0.45, -42, 1, 0)
-		timeLbl.Position = UDim2.new(0.55, 0, 0, 0)
+		timeLbl.Size = UDim2.new(0.44, -44, 1, 0)
+		timeLbl.Position = UDim2.new(0.56, 0, 0, 0)
 		timeLbl.BackgroundTransparency = 1
 		timeLbl.TextColor3 = Config.Theme.GoldAccent
 		applySafeFont(timeLbl, "RobotoMedium", Enum.Font.SourceSansBold)
-		timeLbl.TextSize = 10
+		timeLbl.TextSize = 10.5
 		timeLbl.TextXAlignment = Enum.TextXAlignment.Right
 		timeLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		timeLbl.Text = "0day, 0hrs, 0min, 0sec"
 		timeLbl.Parent = headBar
 
 		local closeCardBtn = Instance.new("TextButton")
-		closeCardBtn.Size = UDim2.new(0, 24, 0, 24)
-		closeCardBtn.Position = UDim2.new(1, -30, 0.5, -12)
+		closeCardBtn.Size = UDim2.new(0, 26, 0, 26)
+		closeCardBtn.Position = UDim2.new(1, -32, 0.5, -13)
 		closeCardBtn.BackgroundColor3 = Config.Theme.PanelBg
 		closeCardBtn.TextColor3 = Config.Theme.TextMain
 		applySafeFont(closeCardBtn, "BuilderSans", Enum.Font.SourceSansBold)
-		closeCardBtn.TextSize = 12
+		closeCardBtn.TextSize = 13
 		closeCardBtn.Text = "✕"
 		closeCardBtn.Parent = headBar
-		Instance.new("UICorner", closeCardBtn).CornerRadius = UDim.new(0, 6)
+		Instance.new("UICorner", closeCardBtn).CornerRadius = UDim.new(0, 8)
 
 		local gridArea = Instance.new("Frame")
-		gridArea.Size = UDim2.new(1, -24, 1, -64)
-		gridArea.Position = UDim2.new(0, 12, 0, 58)
+		gridArea.Size = UDim2.new(1, -24, 1, -68)
+		gridArea.Position = UDim2.new(0, 12, 0, 62)
 		gridArea.BackgroundTransparency = 1
 		gridArea.Parent = dashCard
 
-		local tAction = createInfoTile(
-			gridArea,
-			UDim2.new(0, 0, 0, 0),
-			UDim2.new(0.58, -5, 0.36, -4),
-			Config.Theme.SecondaryAccent,
-			"ĐANG LÀM GÌ",
-			"Đang khởi tạo...",
-			"Trạng thái hoạt động",
-			Config.Theme.TextMain
-		)
+		local tAction = createInfoTile(gridArea, UDim2.new(0, 0, 0, 0), UDim2.new(0.58, -5, 0.36, -4), Config.Theme.SecondaryAccent, "ĐANG LÀM GÌ", "Đang khởi tạo...", "Trạng thái hoạt động", Config.Theme.TextMain)
+		local tMode = createInfoTile(gridArea, UDim2.new(0.58, 5, 0, 0), UDim2.new(0.42, -5, 0.36, -4), Config.Theme.PrimaryAccent, "CHẾ ĐỘ DUNGEON", "Easy", "Vũ khí: Melee", Config.Theme.PrimaryAccent)
+		local tFloor = createInfoTile(gridArea, UDim2.new(0, 0, 0.36, 4), UDim2.new(0.50, -5, 0.30, -4), Config.Theme.GoldAccent, "MÀN / TẦNG", "Phòng chờ / Dừng 20", "Giới hạn tầng cấu hình", Config.Theme.GoldAccent)
+		local tHp = createInfoTile(gridArea, UDim2.new(0.50, 5, 0.36, 4), UDim2.new(0.50, -5, 0.30, -4), Config.Theme.HpColor, "MÁU NHÂN VẬT", "0 / 0 HP", "Phe: ---", Config.Theme.HpColor)
+		local tBeli = createInfoTile(gridArea, UDim2.new(0, 0, 0.66, 4), UDim2.new(0.34, -5, 0.34, -4), Config.Theme.BeliColor, "BELI", "$ ---", "Tiền trong game", Config.Theme.BeliColor)
+		local tFrag = createInfoTile(gridArea, UDim2.new(0.34, 3, 0.66, 4), UDim2.new(0.33, -5, 0.34, -4), Config.Theme.FragColor, "FRAGMENTS", "---", "Điểm nâng cấp", Config.Theme.FragColor)
+		local tBounty = createInfoTile(gridArea, UDim2.new(0.67, 3, 0.66, 4), UDim2.new(0.33, -3, 0.34, -4), Config.Theme.GoldAccent, "BOUNTY / HONOR", "---", "Thẻ chọn: Melee", Config.Theme.TextMain)
 
-		local tMode = createInfoTile(
-			gridArea,
-			UDim2.new(0.58, 5, 0, 0),
-			UDim2.new(0.42, -5, 0.36, -4),
-			Config.Theme.PrimaryAccent,
-			"CHẾ ĐỘ DUNGEON",
-			"Easy",
-			"Vũ khí: Melee",
-			Config.Theme.PrimaryAccent
-		)
+		local function syncCardOpenState(isOpen)
+			dashCard.Visible = isOpen
+			pillTagBtn.Text = isOpen and "ẨN ▴" or "CARD ▾"
+		end
 
-		local tFloor = createInfoTile(
-			gridArea,
-			UDim2.new(0, 0, 0.36, 4),
-			UDim2.new(0.50, -5, 0.30, -4),
-			Config.Theme.GoldAccent,
-			"MÀN / TẦNG",
-			"Phòng chờ / Dừng 20",
-			"Giới hạn tầng cấu hình",
-			Config.Theme.GoldAccent
-		)
-
-		local tHp = createInfoTile(
-			gridArea,
-			UDim2.new(0.50, 5, 0.36, 4),
-			UDim2.new(0.50, -5, 0.30, -4),
-			Config.Theme.HpColor,
-			"MÁU NHÂN VẬT",
-			"0 / 0 HP",
-			"Phe: ---",
-			Config.Theme.HpColor
-		)
-
-		local tBeli = createInfoTile(
-			gridArea,
-			UDim2.new(0, 0, 0.66, 4),
-			UDim2.new(0.34, -5, 0.34, -4),
-			Config.Theme.BeliColor,
-			"BELI",
-			"$ ---",
-			"Tiền trong game",
-			Config.Theme.BeliColor
-		)
-
-		local tFrag = createInfoTile(
-			gridArea,
-			UDim2.new(0.34, 3, 0.66, 4),
-			UDim2.new(0.33, -5, 0.34, -4),
-			Config.Theme.FragColor,
-			"FRAGMENTS",
-			"---",
-			"Điểm nâng cấp",
-			Config.Theme.FragColor
-		)
-
-		local tBounty = createInfoTile(
-			gridArea,
-			UDim2.new(0.67, 3, 0.66, 4),
-			UDim2.new(0.33, -3, 0.34, -4),
-			Config.Theme.GoldAccent,
-			"BOUNTY / HONOR",
-			"---",
-			"Thẻ chọn: Melee",
-			Config.Theme.TextMain
-		)
-
-		avtBtn.MouseButton1Click:Connect(function()
-			dashCard.Visible = not dashCard.Visible
+		menuPillBtn.MouseButton1Click:Connect(function()
+			syncCardOpenState(not dashCard.Visible)
 		end)
 		closeCardBtn.MouseButton1Click:Connect(function()
-			dashCard.Visible = false
+			syncCardOpenState(false)
 		end)
 
 		task.spawn(function()
+			local pRot = 0
 			while hudGui and hudGui.Parent do
+				pRot = (pRot + 3) % 360
+				pillGradBg.Rotation = pRot
 				local info = readLiveKaitunInfo()
 				accLbl.Text = info.playerTitle
 				timeLbl.Text = "Session: " .. info.sessionStr
@@ -803,14 +853,15 @@ local okBoot, bootErr = pcall(function()
 				tFrag.Value.Text = info.fragments
 				tBounty.Value.Text = info.bounty
 				tBounty.Sub.Text = "PickCard: " .. info.pickCard
-				task.wait(0.5)
+				pillMainLbl.Text = "✦ " .. Config.BrandName .. " • " .. info.mode
+				pillSubLbl.Text = actFull
+				task.wait(0.45)
 			end
 		end)
 
 		return hudGui
 	end
 
-	-- Tự khôi phục icon avatar & bảng dashboard khi đổi map, chuyển tầng hoặc mất UI
 	local function startPersistentAvatarGuard(avatarUri)
 		if _ENV.DuyAhAvatarGuardStarted then return end
 		_ENV.DuyAhAvatarGuardStarted = true
@@ -840,9 +891,14 @@ local okBoot, bootErr = pcall(function()
 		end)
 	end
 
+	-- Chỉ thực thi script chính Dungeon.lua đúng 1 lần đầu tiên trong phiên
 	local function runDungeonOnceSafely()
-		if _ENV.DuyAhDungeonExecutedOnce then return true end
-		_ENV.DuyAhDungeonExecutedOnce = true
+		if hasDungeonAlreadyExecutedInSession() then
+			setActionState("Đang chạy Kaitun Dungeon (Đã chạy 1 lần)", "")
+			return true
+		end
+
+		markDungeonExecutedInSession()
 
 		local cfg = getDungeonCfg()
 		_ENV.Config = cfg
@@ -851,7 +907,7 @@ local okBoot, bootErr = pcall(function()
 			return game:HttpGet(Config.DungeonUrl, true)
 		end)
 		if not okFetch or type(rawCode) ~= "string" or #rawCode == 0 then
-			_ENV.DuyAhDungeonExecutedOnce = false
+			_ENV[Config.DungeonOnceFlagKey] = false
 			setActionState("Lỗi tải Dungeon.lua", "")
 			warn("[DuyAh VNX] Không tải được Dungeon.lua:", rawCode)
 			return false
@@ -859,7 +915,7 @@ local okBoot, bootErr = pcall(function()
 
 		local fn, compErr = loadstring(rawCode)
 		if type(fn) ~= "function" then
-			_ENV.DuyAhDungeonExecutedOnce = false
+			_ENV[Config.DungeonOnceFlagKey] = false
 			setActionState("Lỗi biên dịch Dungeon.lua", "")
 			warn("[DuyAh VNX] Lỗi biên dịch Dungeon.lua:", compErr)
 			return false
@@ -876,6 +932,7 @@ local okBoot, bootErr = pcall(function()
 		return true
 	end
 
+	-- Khi chuyển map / vào lại map: chỉ chạy lại Loading + Menu/Card (không chạy lại Dungeon.lua lần 2)
 	local function setupAutoLoadOnTeleport()
 		local qtp = queue_on_teleport or (syn and syn.queue_on_teleport)
 		if not Config.AutoLoadOnTeleport or _ENV.FirebaseKeyLoader_Queued or type(qtp) ~= "function" then
@@ -896,9 +953,10 @@ local okBoot, bootErr = pcall(function()
 		pcall(qtp, ([[
 			repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")
 			task.wait(1)
+			getgenv().%s = true
 			%s
 			loadstring(game:HttpGet("%s", true))()
-		]]):format(presetPrefix, Config.LoaderUrl))
+		]]):format(Config.DungeonOnceFlagKey, presetPrefix, Config.LoaderUrl))
 	end
 
 	local function startKaitunFlow()
@@ -913,18 +971,21 @@ local okBoot, bootErr = pcall(function()
 
 		task.spawn(function()
 			waitForGameAndPlayerGui(25)
-			local inDungeon = isInDungeonArea()
 
+			if hasDungeonAlreadyExecutedInSession() then
+				setActionState("Đang chạy Kaitun Dungeon", "")
+				return
+			end
+
+			local inDungeon = isInDungeonArea()
 			if not inDungeon then
 				setActionState("Đang tự chọn băng Hải Quân...", "")
 				selectMarinesTeam()
 
 				local waitSec = tonumber(Config.DungeonLoadDelaySeconds) or 20
+				task.spawn(runDungeonOnceSafely)
 				for rem = waitSec, 1, -1 do
 					setActionState("Đang load menu Dungeon", tostring(rem) .. "s")
-					if rem == waitSec then
-						task.spawn(runDungeonOnceSafely)
-					end
 					task.wait(1)
 				end
 			else
@@ -1146,7 +1207,7 @@ local okBoot, bootErr = pcall(function()
 				if not stillValid then
 					clearSavedKey()
 					_ENV.DuyAhKaitunFlowStarted = false
-					_ENV.DuyAhDungeonExecutedOnce = false
+					_ENV[Config.DungeonOnceFlagKey] = false
 					_ENV.KeySyncLoopStarted = false
 					createKeyUI(uiParent, "Key bị thu hồi: " .. reason, "", true)
 					break
@@ -1192,25 +1253,20 @@ local okBoot, bootErr = pcall(function()
 		dimBg.Parent = screenGui
 
 		local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
-		local cardW, cardH = isMobile and 340 or 405, isMobile and 250 or 260
+		local cardW, cardH = isMobile and 356 or 430, isMobile and 262 or 272
 
 		local mainFrame = Instance.new("Frame")
 		mainFrame.Name = "MainCard"
 		mainFrame.Size = UDim2.new(0, cardW, 0, cardH)
 		mainFrame.Position = UDim2.new(0.5, -math.floor(cardW / 2), 0.5, -math.floor(cardH / 2))
 		mainFrame.BackgroundColor3 = Config.Theme.CardBg
-		mainFrame.BackgroundTransparency = 0.03
+		mainFrame.BackgroundTransparency = 0.02
 		mainFrame.BorderSizePixel = 0
 		mainFrame.Active = true
 		mainFrame.Draggable = true
 		mainFrame.Parent = screenGui
-		Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 15)
-
-		local cardStroke = Instance.new("UIStroke")
-		cardStroke.Thickness = 1.7
-		cardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		cardStroke.Color = Config.Theme.PrimaryAccent
-		cardStroke.Parent = mainFrame
+		Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 18)
+		attachRgbBorder(mainFrame, 2.2, 3)
 
 		local titleLabel = Instance.new("TextLabel")
 		titleLabel.Size = UDim2.new(1, -60, 0, 24)
@@ -1218,7 +1274,7 @@ local okBoot, bootErr = pcall(function()
 		titleLabel.BackgroundTransparency = 1
 		titleLabel.TextColor3 = Config.Theme.TextMain
 		applySafeFont(titleLabel, "BuilderSans", Enum.Font.SourceSansBold)
-		titleLabel.TextSize = 17
+		titleLabel.TextSize = 18
 		titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 		titleLabel.Text = Config.BrandName
 		titleLabel.Parent = mainFrame
@@ -1229,7 +1285,7 @@ local okBoot, bootErr = pcall(function()
 		subTitle.BackgroundTransparency = 1
 		subTitle.TextColor3 = Config.Theme.SecondaryAccent
 		applySafeFont(subTitle, "RobotoMedium", Enum.Font.SourceSans)
-		subTitle.TextSize = 11
+		subTitle.TextSize = 11.5
 		subTitle.TextXAlignment = Enum.TextXAlignment.Left
 		subTitle.Text = Config.BrandSub
 		subTitle.Parent = mainFrame
@@ -1391,7 +1447,6 @@ local okBoot, bootErr = pcall(function()
 			return
 		end
 
-		-- Nếu đã xác minh key trong cùng phiên mở Roblox (đổi map / vào lại map) -> tự load thẳng luôn
 		local activeSessionKey = getActiveVerifiedSessionKey()
 		if activeSessionKey and activeSessionKey ~= "" then
 			startBackgroundKeySync(uiParent, activeSessionKey)
@@ -1399,7 +1454,6 @@ local okBoot, bootErr = pcall(function()
 			return
 		end
 
-		-- Lần đầu mở game / thoát hẳn game vào lại -> luôn yêu cầu bấm TIẾP TỤC để check key
 		local presetKey = getPresetKey()
 		local savedKey = loadKeyFromDevice()
 		local initialKey = presetKey or savedKey or ""

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title id="pageDocumentTitle">DuyAh VNX • VIP Script & APK Store</title>
+    <title id="pageDocumentTitle">DuyAh VNX • Script & APK Store</title>
     <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://i.ibb.co/vvqb2ZNJ/images-1.jpg">
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
@@ -230,8 +230,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        
-        
         .update-history-list {
             display: grid;
             gap: 8px;
@@ -717,6 +715,124 @@
         .toast.success { border-color: var(--neon-mint); border-left-color: var(--neon-mint); }
         .toast.error { border-color: var(--danger); border-left-color: var(--danger); }
 
+        .pagination-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 9px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 0.76rem;
+            color: var(--text-sub);
+        }
+
+        /* Welcome Cyber Preloader */
+        .welcome-loader-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99998;
+            background: radial-gradient(circle at 25% 20%, rgba(249, 83, 198, 0.28), transparent 46%),
+                        radial-gradient(circle at 78% 80%, rgba(0, 242, 254, 0.26), transparent 48%),
+                        #05020f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        .welcome-loader-screen.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .welcome-loader-card {
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            background: rgba(16, 11, 34, 0.78);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(0, 242, 254, 0.45);
+            border-radius: 28px;
+            padding: 30px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 36px rgba(249, 83, 198, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-loader-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--grad-rgb);
+            background-size: 300% 300%;
+            animation: rgbFlow 4s linear infinite;
+        }
+        .loader-avatar-ring {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 16px;
+            border-radius: 24px;
+            padding: 3px;
+            background: var(--grad-rgb);
+            background-size: 300% 300%;
+            animation: rgbFlow 3.5s linear infinite, loaderFloat 2.4s ease-in-out infinite;
+            box-shadow: 0 0 28px rgba(0, 242, 254, 0.48);
+        }
+        .loader-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 21px;
+            display: block;
+        }
+        @keyframes loaderFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .loader-welcome-sub {
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--cyber-cyan);
+            margin-bottom: 6px;
+        }
+        .loader-welcome-title {
+            font-size: 1.32rem;
+            font-weight: 900;
+            line-height: 1.35;
+            background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #f9a8d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .loader-welcome-desc {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+        }
+        .loader-progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .loader-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--grad-rgb);
+            background-size: 250% 250%;
+            animation: rgbFlow 3s linear infinite;
+            transition: width 0.2s ease;
+        }
+
         .site-dark-footer { margin-top: 22px; background: var(--bg-card); backdrop-filter: blur(var(--glass-blur)); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--card-radius); padding: 20px; }
         .footer-top-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .footer-heading { font-size: 0.9rem; font-weight: 900; color: var(--text-main); margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
@@ -745,6 +861,21 @@
     </style>
 </head>
 <body>
+    <div class="welcome-loader-screen" id="welcomeLoaderScreen">
+        <div class="welcome-loader-card">
+            <div class="loader-avatar-ring">
+                <img id="loaderBrandAvatarImg" src="https://i.ibb.co/vvqb2ZNJ/images-1.jpg" referrerpolicy="no-referrer" alt="DuyAh VNX">
+            </div>
+            <div class="loader-welcome-sub" id="loaderWelcomeSubText">✨ VIP SCRIPT &amp; AUTO KEY HUB</div>
+            <div class="loader-welcome-title" id="loaderWelcomeHeading">Chào mừng đến với Kho Script DuyAh VNX</div>
+            <div class="loader-welcome-desc" id="loaderStatusCaption">Đang kết nối máy chủ &amp; tải dữ liệu mới nhất...</div>
+            <div class="loader-progress-track">
+                <div class="loader-progress-fill" id="loaderProgressFill"></div>
+            </div>
+            <div class="mono" id="loaderPercentText" style="font-size:0.74rem; color:var(--neon-mint); margin-top:8px; font-weight:800;">0%</div>
+        </div>
+    </div>
+
     <div class="global-media-bg" id="globalMediaBg"></div>
     <div class="global-media-overlay" id="globalMediaOverlay"></div>
     <div class="bg-aurora" id="defaultAuroraBg"></div>
@@ -836,7 +967,7 @@
             </button>
         </div>
 
-                <div class="quick-guide-card" id="quickGuideCard">
+        <div class="quick-guide-card" id="quickGuideCard">
             <div class="quick-guide-header" onclick="toggleQuickGuideBox()">
                 <div style="display:flex; align-items:center; gap:8px;">
                     <span style="color:var(--sunset-gold); font-size:0.95rem;"><i class="fas fa-book-open"></i></span>
@@ -855,8 +986,8 @@
                 <div class="guide-step-item">
                     <div class="guide-step-num">2</div>
                     <div>
-                        <div style="font-size:0.8rem; font-weight:800; color:var(--cyber-cyan);">Chọn Script & Tự Gắn Key</div>
-                        <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px; line-height:1.45;">Mở <b>Kho Script</b>, chọn bản muốn chạy — hệ thống tự điền sẵn Key vừa lấy vào code, chỉ cần bấm <b>COPY CODE</b>.</div>
+                        <div style="font-size:0.8rem; font-weight:800; color:var(--cyber-cyan);">Chọn Script (Có Key Hoặc No-Key)</div>
+                        <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px; line-height:1.45;">Mở <b>Kho Script</b>: chọn bản <b>Có Key</b> (tự điền sẵn Key vừa lấy) hoặc bản <b>No-Key (K-Key)</b> chạy thẳng miễn phí.</div>
                     </div>
                 </div>
                 <div class="guide-step-item">
@@ -875,11 +1006,11 @@
                     <div>
                         <h1 class="section-heading">⚔️ Kho Script VIP Tuyển Chọn</h1>
                         <p class="section-desc" style="margin-bottom:0;">
-                            Bấm vào từng Script để mở <b>Tab Chi Tiết</b>, ghép sẵn Key vào code chạy, xem video hướng dẫn hoặc báo lỗi nhanh.
+                            Hiển thị cả <b>Script Có Key</b> và <b>Script No-Key (K-Key)</b> ngay tại Trang Chủ. Bấm vào từng Script để mở <b>Tab Chi Tiết</b> và copy code chạy.
                         </p>
                     </div>
                     <div style="display:flex; gap:8px; flex:1 1 300px; max-width:420px;">
-                        <input type="text" class="input-field" id="publicScriptSearch" placeholder="🔍 Tìm tên script, game..." oninput="renderPublicScriptsStore()">
+                        <input type="text" class="input-field" id="publicScriptSearch" placeholder="🔍 Tìm tên script, no key, game..." oninput="renderPublicScriptsStore()">
                         <select class="select-field" id="publicScriptSort" style="width:auto; flex-shrink:0;" onchange="renderPublicScriptsStore()">
                             <option value="newest">Mới nhất</option>
                             <option value="popular">Hot nhất</option>
@@ -910,6 +1041,7 @@
                 <div class="apk-toolbar">
                     <div class="apk-cats" id="publicScriptCatBar">
                         <button class="cat-chip active" data-cat="ALL" onclick="setPublicScriptCategory('ALL')">🔥 Tất Cả</button>
+                        <button class="cat-chip" data-cat="NO_KEY" onclick="setPublicScriptCategory('NO_KEY')">⚡ No-Key (K-Key)</button>
                         <button class="cat-chip" data-cat="Blox Fruits" onclick="setPublicScriptCategory('Blox Fruits')">🏴‍☠️ Blox Fruits</button>
                         <button class="cat-chip" data-cat="Kaitun" onclick="setPublicScriptCategory('Kaitun')">🤖 Kaitun</button>
                         <button class="cat-chip" data-cat="Other Game" onclick="setPublicScriptCategory('Other Game')">🎮 Game Khác</button>
@@ -1053,7 +1185,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
                     <div>
                         <h2 class="section-heading" style="margin-bottom:2px;">👑 Bảng Điều Khiển Admin</h2>
-                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key (Tạo / Gia Hạn / Reset Máy / Ban / Giới Hạn Lượt), Script, APK, Giao Diện, Update & Discord Log</div>
+                        <div style="font-size:0.78rem; color:var(--text-sub);">Quản lý Key (Tạo / Gia Hạn / Reset Máy / Ban / Giới Hạn Lượt), Script, Script No-Key, APK, Giao Diện, Update & Discord Log</div>
                     </div>
                     <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</button>
                 </div>
@@ -1064,12 +1196,14 @@
                     <div class="stat-tile"><span>Chưa Dùng</span><strong id="statUnused">0</strong></div>
                     <div class="stat-tile"><span>Ban/Hết Hạn</span><strong id="statBad">0</strong></div>
                     <div class="stat-tile"><span>Script</span><strong id="statTotalScripts">0</strong></div>
+                    <div class="stat-tile"><span>Script No-Key</span><strong id="statTotalNoKey">0</strong></div>
                     <div class="stat-tile"><span>File APK</span><strong id="statTotalApks">0</strong></div>
                 </div>
 
                 <div class="admin-subtabs">
                     <button class="btn btn-grad btn-sm" id="subBtnKeys" onclick="switchAdminSubTab('keys')"><i class="fas fa-key"></i> Quản Lý Key</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnScripts" onclick="switchAdminSubTab('scripts')"><i class="fas fa-code"></i> Script (<span id="subTabScriptCount">0</span>)</button>
+                    <button class="btn btn-ghost btn-sm" id="subBtnNoKey" onclick="switchAdminSubTab('nokey')"><i class="fas fa-bolt"></i> Script No-Key (<span id="subTabNoKeyCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnApks" onclick="switchAdminSubTab('apks')"><i class="fab fa-android"></i> Kho APK (<span id="subTabApkCount">0</span>)</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnAppearance" onclick="switchAdminSubTab('appearance')"><i class="fas fa-palette"></i> Giao Diện, Update & Thanh Chạy</button>
                     <button class="btn btn-ghost btn-sm" id="subBtnMenuStyle" onclick="switchAdminSubTab('menustyle')"><i class="fas fa-window-restore"></i> Giao Diện Menu Script</button>
@@ -1122,8 +1256,8 @@
 
                     <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
                         <div style="display:flex; gap:8px; flex:1; flex-wrap:wrap;">
-                            <input type="text" class="input-field" id="adminSearchKey" style="max-width:260px;" placeholder="🔍 Tìm mã key, ghi chú..." oninput="renderAdminKeysTable()">
-                            <select class="select-field" id="adminFilterKeyStatus" style="width:auto;" onchange="renderAdminKeysTable()">
+                            <input type="text" class="input-field" id="adminSearchKey" style="max-width:260px;" placeholder="🔍 Tìm mã key, ghi chú..." oninput="currentKeyPage=1; renderAdminKeysTable()">
+                            <select class="select-field" id="adminFilterKeyStatus" style="width:auto;" onchange="currentKeyPage=1; renderAdminKeysTable()">
                                 <option value="ALL">Tất cả trạng thái</option>
                                 <option value="unused">Chưa dùng</option>
                                 <option value="used">Đã dùng</option>
@@ -1138,6 +1272,110 @@
                             <thead><tr><th>#</th><th>Key</th><th>Hạn</th><th>Còn Lại</th><th>Lượt</th><th>Trạng Thái</th><th>Ngày Tạo</th><th>Hành Động</th></tr></thead>
                             <tbody id="adminKeysBody"></tbody>
                         </table>
+                    </div>
+                    <div class="pagination-bar" id="adminKeysPaginationBar"></div>
+                </div>
+
+                <div id="adminSubNoKey" style="display:none;">
+                    <div class="admin-apk-layout">
+                        <div style="background:var(--bg-input); border:1px solid rgba(0,245,160,0.34); border-radius:18px; padding:16px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint);" id="noKeyFormHeading">⚡ Đăng Script No-Key Mới</div>
+                                <button class="btn btn-ghost btn-sm" id="cancelEditNoKeyBtn" style="display:none;" onclick="resetNoKeyAdminForm()">Hủy Sửa</button>
+                            </div>
+
+                            <input type="hidden" id="editNoKeyFirebaseId">
+
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">Tên Script No-Key *</label>
+                                <input type="text" class="input-field" id="noKeyTitleInput" placeholder="VD: Redz Hub No-Key / Speed Hub">
+                            </div>
+
+                            <div class="cfg-grid-3">
+                                <div>
+                                    <label class="cfg-label">Danh Mục</label>
+                                    <select class="select-field" id="noKeyCategoryInput">
+                                        <option value="Blox Fruits">Blox Fruits</option>
+                                        <option value="Kaitun">Kaitun</option>
+                                        <option value="Other Game">Other Game</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="cfg-label">Phiên Bản</label>
+                                    <input type="text" class="input-field" id="noKeyVersionInput" placeholder="v1.0">
+                                </div>
+                                <div>
+                                    <label class="cfg-label">Trạng Thái</label>
+                                    <select class="select-field" id="noKeyStatusInput">
+                                        <option value="active">🟢 Hoạt Động</option>
+                                        <option value="new">✨ Mới Update</option>
+                                        <option value="maint">🔴 Dừng Hoạt Động</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">🖼️ Link Ảnh Bìa</label>
+                                <input type="text" class="input-field" id="noKeyThumbInput" placeholder="https://i.ibb.co/..." oninput="updateAdminImgPreview('noKeyThumbInput', 'noKeyThumbPreviewBox')">
+                                <div class="img-preview-box" id="noKeyThumbPreviewBox">Xem trước ảnh bìa Script No-Key</div>
+                            </div>
+
+                            <div style="margin-bottom:10px;">
+                                <label class="cfg-label">Dán Đoạn Code Lua (No-Key) *</label>
+                                <textarea class="textarea-field mono" id="noKeyRawUrlInput" style="min-height:110px; white-space:pre;" placeholder='loadstring(game:HttpGet("https://...", true))()'></textarea>
+                            </div>
+
+                            <div style="background:rgba(255,190,11,0.08); border:1px solid rgba(255,190,11,0.28); border-radius:14px; padding:12px; margin-bottom:12px;">
+                                <div class="switch-row" style="background:transparent; border:none; padding:0;">
+                                    <div>
+                                        <div style="font-size:0.84rem; font-weight:800; color:var(--sunset-gold);">Bật Vượt Link (Link4M / Rút Gọn) Trước Khi Lấy?</div>
+                                        <div style="font-size:0.72rem; color:var(--text-sub);">Tắt = Lấy thẳng miễn phí | Bật = Vượt Link4M hoặc đếm ngược</div>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="noKeyRequireBypassInput" onchange="toggleNoKeyBypassFields()">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div id="noKeyBypassConfigFields" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.12);">
+                                    <div class="cfg-grid-2" style="margin-bottom:8px;">
+                                        <div>
+                                            <label class="cfg-label">Kiểu Vượt Link</label>
+                                            <select class="select-field" id="noKeyBypassModeInput" onchange="toggleNoKeyBypassFields()">
+                                                <option value="shortlink">Link4M / Link Rút Gọn</option>
+                                                <option value="countdown">Đếm ngược trên Web</option>
+                                            </select>
+                                        </div>
+                                        <div id="noKeyBypassWaitWrap" style="display:none;">
+                                            <label class="cfg-label">Giây Đếm Ngược</label>
+                                            <input type="number" class="input-field" id="noKeyBypassSecondsInput" value="15" min="5" max="180">
+                                        </div>
+                                    </div>
+                                    <div id="noKeyShortlinkUrlWrap">
+                                        <label class="cfg-label">Link Rút Gọn (Link4M)</label>
+                                        <input type="text" class="input-field" id="noKeyShortlinkUrlInput" placeholder="https://link4m.com/...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom:12px;">
+                                <label class="cfg-label">🎬 Link Video Review / Hướng Dẫn</label>
+                                <input type="text" class="input-field" id="noKeyVideoUrlInput" placeholder="https://youtube.com/... hoặc https://tiktok.com/...">
+                            </div>
+
+                            <div style="margin-bottom:14px;">
+                                <label class="cfg-label">Mô Tả Chi Tiết</label>
+                                <textarea class="textarea-field" id="noKeyDescInput" placeholder="• Chạy không cần nhập Key..."></textarea>
+                            </div>
+
+                            <button class="btn btn-mint" style="width:100%; padding:14px;" onclick="saveNoKeyScriptToFirebase()">
+                                <i class="fas fa-cloud-upload-alt"></i> <span id="noKeySaveBtnText">ĐĂNG SCRIPT NO-KEY</span>
+                            </button>
+                        </div>
+
+                        <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:16px;">
+                            <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint); margin-bottom:12px;">⚡ Danh Sách Script No-Key Đã Đăng</div>
+                            <div id="adminNoKeyListContainer" style="max-height:680px; overflow-y:auto;"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -1280,7 +1518,7 @@
                                             <input type="number" class="input-field" id="apkBypassSecondsInput" value="20" min="5" max="180">
                                         </div>
                                     </div>
-                                    <div id="apkShortlinkUrlWrap"><label class="cfg-label">Link Rút Gọn (Link4M, Yeumoney...)</label><input type="text" class="input-field" id="apkShortlinkUrlInput" placeholder="https://link4m.com/..."></div>
+                                    <div id="apkShortlinkUrlWrap"><label class="cfg-label">Link Rút Gọn (Link4M)</label><input type="text" class="input-field" id="apkShortlinkUrlInput" placeholder="https://link4m.com/..."></div>
                                 </div>
                             </div>
 
@@ -1299,7 +1537,7 @@
                     <div style="background:var(--bg-input); border:1px solid rgba(0,242,254,0.45); border-radius:18px; padding:16px; margin-bottom:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
                             <div style="font-size:0.95rem; font-weight:800; color:var(--cyber-cyan);">
-                                🔔 Thông Báo Update / Cập Nhật Mới (Hiển Thị Cho Khách)
+                                🔔 Thông Báo Update / Cập Nhật Mới (Tự Xóa Bản Cũ Khi Lưu Mới)
                             </div>
                             <button type="button" class="btn btn-cyan btn-sm" onclick="openUpdateChangelogModal(true)">
                                 <i class="fas fa-eye"></i> Xem Thử Bảng Update
@@ -1326,16 +1564,6 @@
                                     <span class="slider"></span>
                                 </label>
                             </div>
-                            <div class="switch-row" style="grid-column:1 / -1;">
-                                <div>
-                                    <div style="font-size:0.84rem; font-weight:800;">Lưu Thêm Vào Lịch Sử Các Lần Cập Nhật</div>
-                                    <div style="font-size:0.71rem; color:var(--text-sub);">Mỗi lần lưu sẽ cộng thêm một mục cập nhật vào bảng lịch sử cho khách xem lại</div>
-                                </div>
-                                <label class="switch">
-                                    <input type="checkbox" id="cfgUpdateAppendHistory" checked>
-                                    <span class="slider"></span>
-                                </label>
-                            </div>
                         </div>
                         <div class="cfg-grid-3">
                             <div>
@@ -1357,53 +1585,43 @@
                         </div>
                     </div>
 
-                    <div style="background:var(--bg-input); border:1px solid rgba(29,155,240,0.4); border-radius:18px; padding:16px; margin-bottom:16px;">
-                        <div style="font-size:0.95rem; font-weight:800; color:#7dd3fc; margin-bottom:12px;">
-                            🏷️ Tên Web, Các Loại Tick Xác Minh, Avatar Web & Logo Link Web (Favicon)
+                    <div style="background:var(--bg-input); border:1px solid rgba(0,245,160,0.4); border-radius:18px; padding:16px; margin-bottom:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                            <div style="font-size:0.95rem; font-weight:800; color:var(--neon-mint);">
+                                ✨ Màn Hình Loading Chào Mừng Khi Vào Web
+                            </div>
+                            <button type="button" class="btn btn-cyan btn-sm" onclick="previewWelcomeLoaderFromAdmin()">
+                                <i class="fas fa-play"></i> Xem Thử Loading Chào Mừng
+                            </button>
+                        </div>
+                        <div class="switch-row" style="margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:0.84rem; font-weight:800;">Bật Màn Hình Loading Chào Mừng</div>
+                                <div style="font-size:0.71rem; color:var(--text-sub);">Hiển thị hiệu ứng chào mừng khi khách vừa mở trang web</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="cfgWelcomeLoaderEnabled" checked>
+                                <span class="slider"></span>
+                            </label>
                         </div>
                         <div class="cfg-grid-2">
                             <div>
-                                <label class="cfg-label">Tên Web Hiển Thị</label>
-                                <input type="text" class="input-field" id="cfgSiteNameInput" placeholder="DuyAh VNX">
+                                <label class="cfg-label">Dòng Nhãn Phụ Trên Cùng</label>
+                                <input type="text" class="input-field" id="cfgWelcomeSubInput" placeholder="✨ VIP SCRIPT & AUTO KEY HUB">
                             </div>
                             <div>
-                                <label class="cfg-label">Dòng Phụ Dưới Tên Web</label>
-                                <input type="text" class="input-field" id="cfgSiteSubInput" placeholder="Script Hub • Auto Key • APK Store">
+                                <label class="cfg-label">🖼️ Link Avatar Màn Hình Chào (Để trống = dùng Avatar Web)</label>
+                                <input type="text" class="input-field mono" id="cfgWelcomeAvatarUrlInput" placeholder="https://i.ibb.co/...">
                             </div>
                         </div>
-                        <div class="cfg-grid-2">
+                        <div class="cfg-grid-2" style="margin-bottom:0;">
                             <div>
-                                <label class="cfg-label">🖼️ Link Logo Avatar Web (Header)</label>
-                                <input type="text" class="input-field mono" id="cfgSiteAvatarUrlInput" placeholder="https://i.ibb.co/...">
+                                <label class="cfg-label">Tiêu Đề Lời Chào Mừng Chính</label>
+                                <input type="text" class="input-field" id="cfgWelcomeTitleInput" placeholder="Chào mừng đến với Kho Script DuyAh VNX">
                             </div>
                             <div>
-                                <label class="cfg-label">🔗 Link Logo Trên Tab / Link Web (Favicon)</label>
-                                <input type="text" class="input-field mono" id="cfgSiteFaviconUrlInput" placeholder="Để trống = dùng chung Logo Avatar Web">
-                            </div>
-                        </div>
-                        <div class="cfg-grid-2" style="margin-bottom:10px;">
-                            <div>
-                                <label class="cfg-label">🏅 Chọn Kiểu Tick Xanh / Tick Vàng / Huy Hiệu</label>
-                                <select class="select-field" id="cfgVerifiedBadgeStyle" onchange="previewBadgeStyleLive()">
-                                    <option value="blue_star">🔵 Tick Xanh Sao 12 Cánh (Chuẩn)</option>
-                                    <option value="gold_star">🟡 Tick Vàng Sao 12 Cánh (VIP Gold)</option>
-                                    <option value="gold_crown">👑 Vương Miện Vàng (Creator / Admin)</option>
-                                    <option value="cyan_shield">🛡️ Khiên Xanh Cyan (Verified Hub)</option>
-                                    <option value="purple_vip">💜 Huy Hiệu Tím VIP (Exclusive)</option>
-                                    <option value="mint_check">💚 Tick Tròn Xanh Mint (Official)</option>
-                                </select>
-                            </div>
-                            <div style="display:flex; align-items:flex-end;">
-                                <div class="switch-row" style="width:100%;">
-                                    <div>
-                                        <div style="font-size:0.84rem; font-weight:800;">Bật Huy Hiệu Cạnh Tên Web</div>
-                                        <div style="font-size:0.71rem; color:var(--text-sub);">Ẩn/hiện tick xanh, tick vàng hoặc vương miện</div>
-                                    </div>
-                                    <label class="switch">
-                                        <input type="checkbox" id="cfgShowVerifiedTick" checked onchange="previewBadgeStyleLive()">
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
+                                <label class="cfg-label">Dòng Mô Tả Đang Tải</label>
+                                <input type="text" class="input-field" id="cfgWelcomeDescInput" placeholder="Đang kết nối máy chủ & tải dữ liệu mới nhất...">
                             </div>
                         </div>
                     </div>
@@ -1799,17 +2017,17 @@
 
                     <div style="background:var(--bg-input); border:1px solid rgba(255,255,255,0.14); border-radius:16px; padding:16px; margin-bottom:16px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                            <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold);">➕ Thêm Nhiệm Vụ Lấy Key (Hỗ trợ Link4M, Yeumoney, TikTok, YouTube, Web khác...)</div>
+                            <div style="font-size:0.86rem; font-weight:800; color:var(--sunset-gold);">➕ Thêm Nhiệm Vụ Lấy Key (Hỗ trợ Link4M, TikTok, YouTube, Web khác...)</div>
                             <button type="button" class="btn btn-gold btn-sm" onclick="fillLink4mTaskPreset()"><i class="fas fa-link"></i> Điền Mẫu Link4M</button>
                         </div>
                         <div style="font-size:0.74rem; color:var(--text-sub); margin-bottom:10px; line-height:1.5;">
-                            💡 <b>Cách gắn vượt Link4M:</b> Tạo link rút gọn trên Link4M (trỏ đích về chính trang web này hoặc trang cảm ơn), chọn loại <b>🔗 Vượt Link (Link4M / Rút gọn)</b> rồi bấm <b>Thêm</b> và <b>Lưu Cấu Hình</b>. Hệ thống sẽ tự kiểm tra tối thiểu <b>12 giây</b> khi khách vượt Link4M.
+                            💡 <b>Cách gắn vượt Link4M:</b> Tạo link rút gọn trên Link4M trỏ đích về chính trang web này kèm đuôi <code>?l4m_done=1</code>, chọn loại <b>🔗 Vượt Link (Link4M)</b> rồi bấm <b>Thêm</b> và <b>Lưu Cấu Hình</b>.
                         </div>
                         <div class="task-add-grid" style="display:grid; grid-template-columns: 1.1fr 1.3fr 185px auto; gap:8px;">
                             <input type="text" class="input-field" id="newTaskTitleInput" placeholder="VD: Vượt Link4M lấy Key">
                             <input type="text" class="input-field" id="newTaskUrlInput" placeholder="https://link4m.com/... hoặc https://...">
                             <select class="select-field" id="newTaskIconInput">
-                                <option value="link4m">🔗 Vượt Link (Link4M / Rút gọn)</option>
+                                <option value="link4m">🔗 Vượt Link (Link4M)</option>
                                 <option value="globe">🌐 Truy Cập Web / Link Khác</option>
                                 <option value="tiktok">🎵 Follow TikTok</option>
                                 <option value="heart">❤️ Thả Tim Video</option>
@@ -1940,12 +2158,6 @@
             <div class="update-changelog-body" id="modalUpdateContentBody">• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 • Cập nhật Script Auto Farm & Kaitun mới nhất
 • Tối ưu tốc độ tải web và sửa lỗi hiển thị</div>
-            <div id="modalUpdateHistorySection" style="margin-bottom:12px; display:none;">
-                <div style="font-size:0.76rem; font-weight:800; color:var(--cyber-cyan); margin-bottom:6px;">
-                    <i class="fas fa-clock-rotate-left"></i> Lịch Sử Các Lần Cập Nhật
-                </div>
-                <div class="update-history-list" id="modalUpdateHistoryList"></div>
-            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                 <button class="btn btn-gold" onclick="closeUpdateChangelogModal(); switchPublicTab('getkey');"><i class="fas fa-key"></i> Lấy Key Ngay</button>
                 <button class="btn btn-mint" onclick="closeUpdateChangelogModal()"><i class="fas fa-check"></i> Đã Hiểu</button>
@@ -2011,6 +2223,7 @@
         const SHORT_KEY_PREFIX = "DUYAH-VNX-";
         const SHORT_KEY_RANDOM_LEN = 29;
         const SHORT_KEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const ADMIN_PAGE_SIZE = 5;
         const DEFAULT_LUA_TEMPLATE = 'repeat task.wait() until game:IsLoaded() and game:GetService("Players") and game.Players.LocalPlayer and game.Players.LocalPlayer:FindFirstChild("PlayerGui")\ngetgenv().Key = ""\ngetgenv().AutoLaunchWithKey = true\nloadstring(game:HttpGet("https://raw.githubusercontent.com/duyahvnx/bananahub/main/loader.lua", true))()';
 
         const DEFAULT_SCRIPTS_SEED = [
@@ -2063,6 +2276,11 @@
             updateDate: "08/12/2026",
             updateTitle: "Cập Nhật Hệ Thống Mới Nhất",
             updateContent: "• Nâng cấp mã Key chuẩn DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n• Cập nhật Script Auto Farm & Kaitun mới nhất\n• Tối ưu tốc độ tải web và sửa lỗi hiển thị",
+            welcomeLoaderEnabled: true,
+            welcomeSub: "✨ VIP SCRIPT & AUTO KEY HUB",
+            welcomeTitle: "Chào mừng đến với Kho Script DuyAh VNX",
+            welcomeDesc: "Đang kết nối máy chủ & tải dữ liệu mới nhất...",
+            welcomeAvatarUrl: "",
             siteName: "DuyAh VNX", siteSub: "Script Hub • Auto Key • APK Store",
             siteAvatarUrl: DEFAULT_THUMB, siteFaviconUrl: "", showVerifiedTick: true, verifiedBadgeStyle: "blue_star",
             announcement: "⚡ DuyAh VNX • VIP Store: Kho Script tổng hợp, Hệ thống Get Key DUYAH-VNX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX tự động & Kho File APK Mod mới nhất!",
@@ -2078,15 +2296,60 @@
             menuVideoShade: 44, menuBlendTrans: 24, menuEnableBlend: true,
             keyPrefix: "DUYAH-VNX-",
             keyRandomLen: 29,
-            updateAppendHistory: true,
-            updateHistory: [],
             contacts: DEFAULT_CONTACTS.slice(), contactInfo: "", partnerInfo: ""
         };
 
-        let isAdminLogged = false, allKeys = [], allApks = [], allScripts = [];
+        let isAdminLogged = false, allKeys = [], allApks = [], allScripts = [], allNoKeyScripts = [];
         let draftTasks = [], draftContacts = [], taskProgress = {}, timerInterval = null, timerStarted = false;
         let latestRewardKeyObj = null, activeBillKeyObj = null, currentApkCatFilter = "ALL", currentScriptCatFilter = "ALL";
         let detailCountdownTimer = null, previousPublicTab = "scripts", activeMusicUrlLoaded = "";
+        let currentKeyPage = 1;
+
+        function startWelcomePreloader() {
+            const screen = document.getElementById("welcomeLoaderScreen");
+            const fill = document.getElementById("loaderProgressFill");
+            const pct = document.getElementById("loaderPercentText");
+            const avt = document.getElementById("loaderBrandAvatarImg");
+            const subEl = document.getElementById("loaderWelcomeSubText");
+            const titleEl = document.getElementById("loaderWelcomeHeading");
+            const descEl = document.getElementById("loaderStatusCaption");
+            if (!screen) return;
+            if (taskConfig.welcomeLoaderEnabled === false) {
+                screen.classList.add("is-hidden");
+                return;
+            }
+            if (avt) avt.src = normalizeImgUrl(taskConfig.welcomeAvatarUrl) || normalizeImgUrl(taskConfig.siteAvatarUrl) || DEFAULT_THUMB;
+            if (subEl) subEl.textContent = taskConfig.welcomeSub || "✨ VIP SCRIPT & AUTO KEY HUB";
+            if (titleEl) titleEl.textContent = taskConfig.welcomeTitle || `Chào mừng đến với Kho Script ${taskConfig.siteName || "DuyAh VNX"}`;
+            if (descEl) descEl.textContent = taskConfig.welcomeDesc || "Đang kết nối máy chủ & tải dữ liệu mới nhất...";
+
+            let progress = 0;
+            const iv = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 14;
+                if (progress >= 100) {
+                    progress = 100;
+                    if (fill) fill.style.width = "100%";
+                    if (pct) pct.textContent = "100%";
+                    clearInterval(iv);
+                    setTimeout(() => screen.classList.add("is-hidden"), 260);
+                } else {
+                    if (fill) fill.style.width = progress + "%";
+                    if (pct) pct.textContent = progress + "%";
+                }
+            }, 130);
+        }
+
+        function previewWelcomeLoaderFromAdmin() {
+            const screen = document.getElementById("welcomeLoaderScreen");
+            if (!screen) return;
+            taskConfig.welcomeLoaderEnabled = true;
+            taskConfig.welcomeSub = (getValSafe("cfgWelcomeSubInput", taskConfig.welcomeSub) || "✨ VIP SCRIPT & AUTO KEY HUB").trim();
+            taskConfig.welcomeTitle = (getValSafe("cfgWelcomeTitleInput", taskConfig.welcomeTitle) || "Chào mừng đến với Kho Script DuyAh VNX").trim();
+            taskConfig.welcomeDesc = (getValSafe("cfgWelcomeDescInput", taskConfig.welcomeDesc) || "Đang kết nối máy chủ...").trim();
+            taskConfig.welcomeAvatarUrl = getValSafe("cfgWelcomeAvatarUrlInput", "").trim();
+            screen.classList.remove("is-hidden");
+            startWelcomePreloader();
+        }
 
         function applyUpdateNoticeUI() {
             const banner = document.getElementById("publicUpdateBanner");
@@ -2119,27 +2382,6 @@
             if (mdText) mdText.textContent = dt;
             if (mtText) mtText.textContent = "🔔 " + title;
             if (mcBody) mcBody.textContent = content;
-
-            const histSec = document.getElementById("modalUpdateHistorySection");
-            const histListEl = document.getElementById("modalUpdateHistoryList");
-            const histArr = Array.isArray(taskConfig.updateHistory) ? taskConfig.updateHistory : [];
-            if (histSec && histListEl) {
-                if (histArr.length > 0) {
-                    histSec.style.display = "block";
-                    histListEl.innerHTML = histArr.slice(0, 12).map(h => `
-                        <div class="update-history-item">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                                <strong style="font-size:0.8rem; color:var(--cyber-cyan);">🔔 ${h.title || "Cập Nhật"} (${h.version || ""})</strong>
-                                <span style="font-size:0.69rem; color:var(--text-sub);">${h.date || ""}</span>
-                            </div>
-                            <div style="font-size:0.75rem; color:var(--text-sub); margin-top:4px; white-space:pre-line; line-height:1.45;">${h.content || ""}</div>
-                        </div>
-                    `).join("");
-                } else {
-                    histSec.style.display = "none";
-                    histListEl.innerHTML = "";
-                }
-            }
 
             if (enabled && taskConfig.updateAutoPopup !== false && !isAdminLogged) {
                 const seenKey = "duyah_seen_update_" + ver + "_" + title;
@@ -2916,17 +3158,37 @@
             if (!grid) return;
             const kw = ((document.getElementById("publicScriptSearch") || {}).value || "").trim().toLowerCase();
             const sortMode = (document.getElementById("publicScriptSort") || {}).value || "newest";
-            const list = allScripts.length > 0 ? allScripts.slice() : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x));
 
-            document.getElementById("navScriptCount").textContent = list.length;
-            document.getElementById("bnavScriptCount").textContent = list.length;
-            document.getElementById("heroScriptTotalVal").textContent = list.length + " Bản";
+            const keyScripts = (allScripts.length > 0
+                ? allScripts.slice()
+                : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x))
+            ).map(item => Object.assign({}, item, { _itemType: "script", _isNoKey: false }));
+
+            const noKeyList = (allNoKeyScripts || []).map(item =>
+                Object.assign({}, item, { _itemType: "nokey", _isNoKey: true })
+            );
+
+            const combinedList = [...keyScripts, ...noKeyList];
+            combinedList.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+            document.getElementById("navScriptCount").textContent = combinedList.length;
+            document.getElementById("bnavScriptCount").textContent = combinedList.length;
+            document.getElementById("heroScriptTotalVal").textContent = combinedList.length + " Bản";
             document.getElementById("statTotalScripts").textContent = allScripts.length;
             document.getElementById("subTabScriptCount").textContent = allScripts.length;
+            if (document.getElementById("statTotalNoKey")) document.getElementById("statTotalNoKey").textContent = noKeyList.length;
+            if (document.getElementById("subTabNoKeyCount")) document.getElementById("subTabNoKeyCount").textContent = noKeyList.length;
 
-            let filtered = list.filter(sc => {
-                const matchCat = currentScriptCatFilter === "ALL" || sc.category === currentScriptCatFilter;
-                const matchKw = !kw || (sc.title || "").toLowerCase().includes(kw) || (sc.desc || "").toLowerCase().includes(kw);
+            let filtered = combinedList.filter(sc => {
+                const matchCat =
+                    currentScriptCatFilter === "ALL" ||
+                    (currentScriptCatFilter === "NO_KEY" && sc._isNoKey) ||
+                    (currentScriptCatFilter !== "NO_KEY" && sc.category === currentScriptCatFilter);
+                const matchKw =
+                    !kw ||
+                    (sc.title || "").toLowerCase().includes(kw) ||
+                    (sc.desc || "").toLowerCase().includes(kw) ||
+                    (sc._isNoKey && (kw.includes("no key") || kw.includes("nokey") || kw.includes("k key")));
                 const matchActive = sortMode !== "active_only" || sc.status !== "maint";
                 return matchCat && matchKw && matchActive;
             });
@@ -2940,12 +3202,19 @@
             grid.innerHTML = filtered.map(sc => {
                 const videoInfo = parseVideoLinkInfo(sc.video_url);
                 const isMaint = sc.status === "maint";
+                const needsBypass = !!sc.require_bypass;
+                const itemType = sc._itemType;
                 const stBadge = isMaint ? `<span class="apk-pill pill-maint">🔴 Dừng Hoạt Động</span>`
-                    : (sc.status === "new" ? `<span class="apk-pill pill-bypass">✨ Mới Update</span>` : `<span class="apk-pill pill-direct">🟢 Hoạt Động</span>`);
+                    : (sc._isNoKey ? (needsBypass ? `<span class="apk-pill pill-bypass">⚡ NO-KEY • Vượt Link4M</span>` : `<span class="apk-pill pill-direct" style="background:rgba(0,245,160,0.32);">⚡ NO-KEY (K-Key)</span>`)
+                    : (sc.status === "new" ? `<span class="apk-pill pill-bypass">✨ Mới Update</span>` : `<span class="apk-pill pill-direct">🟢 Hoạt Động</span>`));
+                const catLabel = sc._isNoKey
+                    ? `⚡ NO-KEY • ${sc.category || 'Blox Fruits'}`
+                    : `${sc.category || 'Blox Fruits'}`;
+                const btnLabel = needsBypass ? 'VƯỢT LINK4M LẤY' : (sc._isNoKey ? 'LẤY NO-KEY' : 'LẤY SCRIPT');
                 return `
                     <div class="apk-card ${isMaint ? 'is-maint' : ''}">
                         <div>
-                            <div class="apk-thumb-wrap" onclick="openItemDetailTab('script', '${sc.id}')">
+                            <div class="apk-thumb-wrap" onclick="openItemDetailTab('${itemType}', '${sc.id}')">
                                 ${renderSmartThumbHtml(sc.thumbnail, sc.title)}
                                 <div class="apk-thumb-overlay"></div>
                                 <div class="apk-badges-top">
@@ -2956,15 +3225,15 @@
                             </div>
                             <div class="apk-body">
                                 <div>
-                                    <div class="apk-cat-tag">${sc.category || 'Blox Fruits'}</div>
-                                    <div class="apk-title" onclick="openItemDetailTab('script', '${sc.id}')">${sc.title}</div>
-                                    <div class="apk-desc-short">${sc.desc || 'Bấm xem chi tiết để lấy code Lua.'}</div>
+                                    <div class="apk-cat-tag">${catLabel}</div>
+                                    <div class="apk-title" onclick="openItemDetailTab('${itemType}', '${sc.id}')">${sc.title}</div>
+                                    <div class="apk-desc-short">${sc.desc || (sc._isNoKey ? 'Chạy trực tiếp không cần nhập Key.' : 'Bấm xem chi tiết để lấy code Lua.')}</div>
                                 </div>
                                 <div class="apk-actions">
-                                    <button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>
+                                    <button class="btn btn-ghost btn-sm" onclick="openItemDetailTab('${itemType}', '${sc.id}')"><i class="fas fa-eye" style="color:var(--cyber-cyan);"></i> Chi Tiết</button>
                                     ${isMaint
                                         ? `<button class="btn btn-danger btn-sm" disabled><i class="fas fa-ban"></i> ĐÃ DỪNG HĐ</button>`
-                                        : `<button class="btn btn-mint btn-sm" onclick="openItemDetailTab('script', '${sc.id}')"><i class="fas fa-terminal"></i> LẤY SCRIPT</button>`
+                                        : `<button class="btn ${needsBypass ? 'btn-gold' : 'btn-mint'} btn-sm" onclick="openItemDetailTab('${itemType}', '${sc.id}')"><i class="fas fa-terminal"></i> ${btnLabel}</button>`
                                     }
                                 </div>
                             </div>
@@ -3023,6 +3292,30 @@
             sendDiscordKeyLog("📋 Copy Script", `Script: **${sc ? sc.title : id}**${kVal ? `\nKey gắn: \`${kVal}\`` : ""}`, 0xa855f7);
         }
 
+        function copyNoKeyScriptDirect(id, encCode) {
+            const code = decodeURIComponent(encCode);
+            const sc = allNoKeyScripts.find(s => s.id === id);
+            if (sc) db.ref("nokey_scripts/" + id).update({ copies: (parseInt(sc.copies) || 0) + 1 });
+            copyTextSafe(code, "Đã copy Script No-Key!");
+            sendDiscordKeyLog("⚡ Copy Script No-Key", `Script: **${sc ? sc.title : id}**`, 0x00f5a0);
+        }
+
+        function startNoKeyLink4mBypass(scriptId) {
+            const sc = allNoKeyScripts.find(s => s.id === scriptId);
+            if (!sc) return;
+            const shortUrl = (sc.shortlink_url || "").trim();
+            if (!shortUrl) {
+                showToast("Script No-Key này chưa gắn link Link4M!", "error");
+                return;
+            }
+            localStorage.setItem("duyah_nokey_bypass_pending", JSON.stringify({
+                scriptId: scriptId,
+                openedAt: Date.now()
+            }));
+            window.open(shortUrl, "_blank");
+            showToast("Đang mở Link4M! Vượt xong quay về trang đích có ?l4m_done=1 sẽ tự mở code.", "info");
+        }
+
         function reportItemIssueToAdmin(itemType, itemTitle) {
             const reason = prompt(`Báo lỗi / cập nhật cho "${itemTitle}":`, "Link lỗi hoặc cần cập nhật bản mới");
             if (!reason || !reason.trim()) return;
@@ -3044,11 +3337,16 @@
 
         function openItemDetailTab(type, id) {
             if (detailCountdownTimer) { clearInterval(detailCountdownTimer); detailCountdownTimer = null; }
-            if (type === "script") {
-                const list = allScripts.length > 0 ? allScripts : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x));
+            if (type === "script" || type === "nokey") {
+                const isNoKey = type === "nokey";
+                const list = isNoKey
+                    ? allNoKeyScripts
+                    : (allScripts.length > 0 ? allScripts : DEFAULT_SCRIPTS_SEED.map((x, i) => Object.assign({ id: "seed_" + i }, x)));
                 const sc = list.find(s => s.id === id);
                 if (!sc) return;
                 const isMaint = sc.status === "maint";
+                const needsBypass = isNoKey && !!sc.require_bypass;
+                const isBypassUnlocked = !needsBypass || sessionStorage.getItem("duyah_nokey_bypass_ok_" + sc.id) === "1";
                 const rawVal = String(sc.raw_url || DEFAULT_LUA_TEMPLATE).replace(/\r\n/g, "\n").trim();
                 const finalCode = rawVal;
 
@@ -3056,9 +3354,9 @@
                 try { const arr = JSON.parse(localStorage.getItem("duyah_my_keys") || "[]"); if (arr[0] && arr[0].license_key) savedPresetKey = arr[0].license_key; } catch (e) {}
 
                 document.getElementById("detailBackBtn").innerHTML = `<i class="fas fa-arrow-left"></i> Quay Lại Kho Script`;
-                document.getElementById("detailTopBadges").innerHTML = `<span class="apk-pill ${isMaint ? 'pill-maint' : 'pill-direct'}">${isMaint ? '🔴 Đã Dừng Hoạt Động' : '⚡ Code Lua Trực Tiếp'}</span><span class="badge badge-unused">${sc.category || 'Script'}</span>`;
+                document.getElementById("detailTopBadges").innerHTML = `<span class="apk-pill ${isMaint ? 'pill-maint' : (needsBypass && !isBypassUnlocked ? 'pill-bypass' : 'pill-direct')}">${isMaint ? '🔴 Đã Dừng Hoạt Động' : (needsBypass && !isBypassUnlocked ? '🔗 Cần Vượt Link4M' : (isNoKey ? '⚡ No-Key Miễn Phí' : '⚡ Code Lua Trực Tiếp'))}</span><span class="badge badge-unused">${sc.category || 'Script'}</span>`;
                 document.getElementById("detailBannerBox").innerHTML = renderSmartThumbHtml(sc.thumbnail, sc.title);
-                document.getElementById("detailCategoryTag").textContent = "SCRIPT HUB • " + (sc.category || "BLOX FRUITS");
+                document.getElementById("detailCategoryTag").textContent = (isNoKey ? "SCRIPT NO-KEY • " : "SCRIPT HUB • ") + (sc.category || "BLOX FRUITS");
                 document.getElementById("detailTitle").textContent = sc.title;
                 document.getElementById("detailMetaLine").textContent = `Phiên bản: ${sc.version || 'v1.0'} • Lượt sử dụng: ${sc.copies || 0} • Hỗ trợ: Android / iOS / PC`;
                 document.getElementById("detailDescText").textContent = sc.desc || "Bấm nút bên dưới để nhận Script.";
@@ -3066,7 +3364,46 @@
 
                 const actionZone = document.getElementById("detailActionZone");
                 if (isMaint) {
-                    actionZone.innerHTML = `<div class="maint-lock-banner"><div style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"><i class="fas fa-lock"></i> SCRIPT ĐANG TẠM DỪNG HOẠT ĐỘNG</div>Admin đã khóa tính năng lấy mã/link của Script này.</div><button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="reportItemIssueToAdmin('script', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Cho Admin</button>`;
+                    actionZone.innerHTML = `<div class="maint-lock-banner"><div style="font-size:1.05rem; font-weight:900; margin-bottom:4px;"><i class="fas fa-lock"></i> SCRIPT ĐANG TẠM DỪNG HOẠT ĐỘNG</div>Admin đã khóa tính năng lấy mã/link của Script này.</div><button class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px;" onclick="reportItemIssueToAdmin('${type}', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Cho Admin</button>`;
+                } else if (isNoKey && !isBypassUnlocked) {
+                    const encCode = encodeURIComponent(finalCode);
+                    if (sc.bypass_mode === "countdown") {
+                        const waitSec = parseInt(sc.bypass_seconds) || 15;
+                        actionZone.innerHTML = `<div style="text-align:center;"><div style="font-size:0.84rem; color:var(--sunset-gold); font-weight:800; margin-bottom:6px;">⏳ Đợi ${waitSec}s để mở khóa Script No-Key</div><div class="timer-ring" id="noKeyCountdownRing" style="width:64px; height:64px; font-size:1.25rem;">${waitSec}</div><div id="noKeyUnlockedBox"></div></div>`;
+                        let left = waitSec;
+                        detailCountdownTimer = setInterval(() => {
+                            left--;
+                            const r = document.getElementById("noKeyCountdownRing");
+                            if (r) r.textContent = Math.max(0, left);
+                            if (left <= 0) {
+                                clearInterval(detailCountdownTimer); detailCountdownTimer = null;
+                                sessionStorage.setItem("duyah_nokey_bypass_ok_" + sc.id, "1");
+                                document.getElementById("noKeyUnlockedBox").innerHTML = `
+                                    <div class="script-quick-box"><span class="script-code-text" id="detailScriptPreviewCode">${finalCode.replace(/</g, "&lt;")}</span></div>
+                                    <button class="btn btn-mint" style="width:100%;" onclick="copyNoKeyScriptDirect('${sc.id}', '${encCode}')"><i class="fas fa-copy"></i> COPY CODE NO-KEY</button>
+                                `;
+                            }
+                        }, 1000);
+                    } else {
+                        actionZone.innerHTML = `
+                            <div class="maint-lock-banner" style="background:rgba(255,190,11,0.1); border-color:rgba(255,190,11,0.45); color:var(--sunset-gold); margin-bottom:10px;">
+                                <i class="fas fa-link"></i> Script No-Key này yêu cầu vượt Link4M để mở khóa code!
+                            </div>
+                            <button class="btn btn-gold" style="width:100%; padding:14px; margin-bottom:8px;" onclick="startNoKeyLink4mBypass('${sc.id}')"><i class="fas fa-external-link-alt"></i> VƯỢT LINK4M ĐỂ LẤY SCRIPT</button>
+                            <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('nokey', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script</button>
+                        `;
+                    }
+                } else if (isNoKey) {
+                    const encCode = encodeURIComponent(finalCode);
+                    actionZone.innerHTML = `
+                        <div class="script-quick-box">
+                            <span class="script-code-text" id="detailScriptPreviewCode">${finalCode.replace(/</g, "&lt;")}</span>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:8px;">
+                            <button class="btn btn-mint" onclick="copyNoKeyScriptDirect('${sc.id}', '${encCode}')"><i class="fas fa-copy"></i> COPY CODE NO-KEY</button>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="reportItemIssueToAdmin('nokey', '${sc.title.replace(/'/g, "\\'")}')"><i class="fas fa-flag"></i> Báo Lỗi Script</button>
+                    `;
                 } else {
                     const encCode = encodeURIComponent(finalCode);
                     const initialPreview = buildScriptWithKey(finalCode, savedPresetKey);
@@ -3154,7 +3491,7 @@
             return map[iconKey] || '<i class="fas fa-link" style="color:var(--sunset-gold);"></i>';
         }
         function getTaskTypeLabel(iconKey) {
-            const map = { link4m: "🔗 Vượt Link", globe: "🌐 Truy Cập Web", tiktok: "🎵 TikTok", heart: "❤️ Thả Tim", comment: "💬 Comment", youtube: "▶️ YouTube", users: "👥 Nhóm", discord: "💬 Discord" };
+            const map = { link4m: "🔗 Vượt Link4M", globe: "🌐 Truy Cập Web", tiktok: "🎵 TikTok", heart: "❤️ Thả Tim", comment: "💬 Comment", youtube: "▶️ YouTube", users: "👥 Nhóm", discord: "💬 Discord" };
             return map[iconKey] || "🔗 Liên Kết";
         }
 
@@ -3188,7 +3525,7 @@
         function isBypassOrLink4mTask(item) {
             if (!item) return false;
             const combined = `${item.icon || ""} ${item.url || ""} ${item.title || ""}`;
-            return item.icon === "link4m" || /link4m|yeumoney|laymangay|traffic|bypass|shortlink/i.test(combined);
+            return item.icon === "link4m" || /link4m|laymangay|traffic|bypass|shortlink/i.test(combined);
         }
 
         function getTaskSignature() {
@@ -3250,12 +3587,6 @@
                 });
             } catch (e) {}
         }
-
-        document.addEventListener("visibilitychange", () => {
-            if (!document.hidden) {
-                handleBypassReturnVerification();
-            }
-        });
 
         function resetSavedGetKeyProgress(notify) {
             Object.values(activeCheckTimeouts).forEach(tid => clearTimeout(tid));
@@ -3516,8 +3847,8 @@
         }
 
         function switchAdminSubTab(sub) {
-            const map = { keys: "adminSubKeys", scripts: "adminSubScripts", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", contacts: "adminSubContacts" };
-            const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", contacts: "subBtnContacts" };
+            const map = { keys: "adminSubKeys", scripts: "adminSubScripts", nokey: "adminSubNoKey", apks: "adminSubApks", appearance: "adminSubAppearance", menustyle: "adminSubMenuStyle", tasks: "adminSubTasks", contacts: "adminSubContacts" };
+            const btn = { keys: "subBtnKeys", scripts: "subBtnScripts", nokey: "subBtnNoKey", apks: "subBtnApks", appearance: "subBtnAppearance", menustyle: "subBtnMenuStyle", tasks: "subBtnTasks", contacts: "subBtnContacts" };
             Object.keys(map).forEach(t => {
                 document.getElementById(map[t]).style.display = sub === t ? "block" : "none";
                 document.getElementById(btn[t]).className = sub === t ? "btn btn-grad btn-sm" : "btn btn-ghost btn-sm";
@@ -3526,6 +3857,11 @@
                 renderAdminScriptsList();
                 updateAdminImgPreview("scriptThumbInput", "scriptThumbPreviewBox");
             }
+            if (sub === "nokey") {
+                toggleNoKeyBypassFields();
+                renderAdminNoKeyList();
+                updateAdminImgPreview("noKeyThumbInput", "noKeyThumbPreviewBox");
+            }
             if (sub === "apks") {
                 renderAdminApksList();
                 updateAdminImgPreview("apkThumbInput", "apkThumbPreviewBox");
@@ -3533,11 +3869,16 @@
             if (sub === "appearance") {
                 document.getElementById("cfgUpdateEnabled").checked = taskConfig.updateEnabled !== false;
                 document.getElementById("cfgUpdateAutoPopup").checked = taskConfig.updateAutoPopup !== false;
-                if (document.getElementById("cfgUpdateAppendHistory")) document.getElementById("cfgUpdateAppendHistory").checked = taskConfig.updateAppendHistory !== false;
                 document.getElementById("cfgUpdateVersion").value = taskConfig.updateVersion || "v3.5";
                 document.getElementById("cfgUpdateDate").value = taskConfig.updateDate || "08/12/2026";
                 document.getElementById("cfgUpdateTitle").value = taskConfig.updateTitle || "Cập Nhật Hệ Thống Mới Nhất";
                 document.getElementById("cfgUpdateContent").value = taskConfig.updateContent || "";
+
+                if (document.getElementById("cfgWelcomeLoaderEnabled")) document.getElementById("cfgWelcomeLoaderEnabled").checked = taskConfig.welcomeLoaderEnabled !== false;
+                if (document.getElementById("cfgWelcomeSubInput")) document.getElementById("cfgWelcomeSubInput").value = taskConfig.welcomeSub || "✨ VIP SCRIPT & AUTO KEY HUB";
+                if (document.getElementById("cfgWelcomeTitleInput")) document.getElementById("cfgWelcomeTitleInput").value = taskConfig.welcomeTitle || "Chào mừng đến với Kho Script DuyAh VNX";
+                if (document.getElementById("cfgWelcomeDescInput")) document.getElementById("cfgWelcomeDescInput").value = taskConfig.welcomeDesc || "Đang kết nối máy chủ & tải dữ liệu mới nhất...";
+                if (document.getElementById("cfgWelcomeAvatarUrlInput")) document.getElementById("cfgWelcomeAvatarUrlInput").value = taskConfig.welcomeAvatarUrl || "";
 
                 document.getElementById("cfgSiteNameInput").value = taskConfig.siteName || "DuyAh VNX";
                 document.getElementById("cfgSiteSubInput").value = taskConfig.siteSub || "Script Hub • Auto Key • APK Store";
@@ -3645,7 +3986,12 @@
                 updateDate: (getValSafe("cfgUpdateDate", taskConfig.updateDate) || "").trim(),
                 updateTitle: (getValSafe("cfgUpdateTitle", taskConfig.updateTitle) || "Cập Nhật Hệ Thống Mới Nhất").trim(),
                 updateContent: (getValSafe("cfgUpdateContent", taskConfig.updateContent) || "").trim(),
-                updateAppendHistory: getBoolSafe("cfgUpdateAppendHistory", taskConfig.updateAppendHistory !== false),
+                updateHistory: null,
+                welcomeLoaderEnabled: getBoolSafe("cfgWelcomeLoaderEnabled", taskConfig.welcomeLoaderEnabled !== false),
+                welcomeSub: (getValSafe("cfgWelcomeSubInput", taskConfig.welcomeSub) || "✨ VIP SCRIPT & AUTO KEY HUB").trim(),
+                welcomeTitle: (getValSafe("cfgWelcomeTitleInput", taskConfig.welcomeTitle) || "Chào mừng đến với Kho Script DuyAh VNX").trim(),
+                welcomeDesc: (getValSafe("cfgWelcomeDescInput", taskConfig.welcomeDesc) || "Đang kết nối máy chủ & tải dữ liệu mới nhất...").trim(),
+                welcomeAvatarUrl: getValSafe("cfgWelcomeAvatarUrlInput", taskConfig.welcomeAvatarUrl).trim(),
                 siteName: (getValSafe("cfgSiteNameInput", taskConfig.siteName) || "DuyAh VNX").trim(),
                 siteSub: (getValSafe("cfgSiteSubInput", taskConfig.siteSub) || "Script Hub • Auto Key • APK Store").trim(),
                 siteAvatarUrl: (getValSafe("cfgSiteAvatarUrlInput", taskConfig.siteAvatarUrl) || DEFAULT_THUMB).trim(),
@@ -3682,29 +4028,11 @@
                 maintenanceEnabled: getBoolSafe("cfgMaintenanceEnabled", !!taskConfig.maintenanceEnabled),
                 maintenanceMessage: (getValSafe("cfgMaintenanceMsgInput", taskConfig.maintenanceMessage) || "Hệ thống đang được cập nhật tính năng mới. Vui lòng quay lại sau!").trim()
             };
-            if (updated.updateAppendHistory) {
-                const prevHist = Array.isArray(taskConfig.updateHistory) ? taskConfig.updateHistory.slice() : [];
-                const entry = {
-                    version: updated.updateVersion || "v3.5",
-                    date: updated.updateDate || new Date().toLocaleDateString("vi-VN"),
-                    title: updated.updateTitle || "Cập Nhật Hệ Thống",
-                    content: updated.updateContent || "",
-                    savedAt: new Date().toISOString()
-                };
-                const topItem = prevHist[0];
-                const isSameAsTop = topItem && topItem.version === entry.version && topItem.title === entry.title && topItem.content === entry.content;
-                if (!isSameAsTop) {
-                    prevHist.unshift(entry);
-                }
-                updated.updateHistory = prevHist.slice(0, 20);
-            } else {
-                updated.updateHistory = Array.isArray(taskConfig.updateHistory) ? taskConfig.updateHistory : [];
-            }
             taskConfig = Object.assign(taskConfig, updated);
             applyGlobalAppearance();
             showToast("Đang lưu cấu hình giao diện & Update...", "info");
             db.ref("settings/getkey").update(updated)
-                .then(() => showToast("Đã lưu & đồng bộ giao diện, Update cho tất cả mọi người!", "success"))
+                .then(() => showToast("Đã lưu & thay thế thông báo Update mới nhất (đã xóa bản cũ)!", "success"))
                 .catch(err => showToast("Lỗi lưu Firebase: " + (err && err.message ? err.message : "Kiểm tra kết nối"), "error"));
         }
 
@@ -3791,10 +4119,28 @@
             const kw = ((document.getElementById("adminSearchKey") || {}).value || "").trim().toLowerCase();
             const stFilter = (document.getElementById("adminFilterKeyStatus") || {}).value || "ALL";
             const list = allKeys.filter(k => (!kw || (k.license_key || "").toLowerCase().includes(kw) || (k.note || "").toLowerCase().includes(kw)) && (stFilter === "ALL" || k.status === stFilter));
-            document.getElementById("adminKeysBody").innerHTML = list.map((k, i) => {
+
+            const total = list.length;
+            const totalPages = Math.max(1, Math.ceil(total / ADMIN_PAGE_SIZE));
+            if (currentKeyPage > totalPages) currentKeyPage = totalPages;
+            const startIdx = (currentKeyPage - 1) * ADMIN_PAGE_SIZE;
+            const pageList = list.slice(startIdx, startIdx + ADMIN_PAGE_SIZE);
+
+            document.getElementById("adminKeysBody").innerHTML = pageList.map((k, i) => {
                 const st = getKeyStatusObj(k), isBanned = k.status === "banned";
-                return `<tr><td>${i + 1}</td><td><div class="mono-key">${k.license_key}</div>${k.note ? `<div style="font-size:0.68rem; color:var(--text-sub);">${k.note}</div>` : ''}${(k.status === 'banned' && k.ban_reason) ? `<div style="font-size:0.68rem; color:#ff9ab3;">Lý do: ${k.ban_reason}</div>` : ''}</td><td>${getDurationLabel(k.duration)}</td><td>${getRemainingText(k.expires_at)}</td><td>${getUsesText(k)}</td><td><span class="badge ${st.cls}">${st.text}</span></td><td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td><td><div style="display:flex; gap:4px; flex-wrap:nowrap;"><button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button><button class="btn btn-ghost btn-sm" onclick="extendKeyByDays('${k.id}', 7)">+7d</button><button class="btn btn-ghost btn-sm" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button><button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">${isBanned ? 'Mở Ban' : 'Ban'}</button><button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button></div></td></tr>`;
+                return `<tr><td>${startIdx + i + 1}</td><td><div class="mono-key">${k.license_key}</div>${k.note ? `<div style="font-size:0.68rem; color:var(--text-sub);">${k.note}</div>` : ''}${(k.status === 'banned' && k.ban_reason) ? `<div style="font-size:0.68rem; color:#ff9ab3;">Lý do: ${k.ban_reason}</div>` : ''}</td><td>${getDurationLabel(k.duration)}</td><td>${getRemainingText(k.expires_at)}</td><td>${getUsesText(k)}</td><td><span class="badge ${st.cls}">${st.text}</span></td><td style="font-size:0.74rem;">${formatDateTimeVN(k.created_at)}</td><td><div style="display:flex; gap:4px; flex-wrap:nowrap;"><button class="btn btn-cyan btn-sm" onclick="openBillByKeyId('${k.id}')">Bill</button><button class="btn btn-ghost btn-sm" onclick="extendKeyByDays('${k.id}', 7)">+7d</button><button class="btn btn-ghost btn-sm" onclick="resetKeyDevicesAndUses('${k.id}')">Reset</button><button class="btn ${isBanned ? 'btn-mint' : 'btn-gold'} btn-sm" onclick="toggleBanKey('${k.id}')">${isBanned ? 'Mở Ban' : 'Ban'}</button><button class="btn btn-danger btn-sm" onclick="deleteKeyById('${k.id}')">Xóa</button></div></td></tr>`;
             }).join("") || `<tr><td colspan="8" style="text-align:center; padding:20px;">Không có key nào phù hợp</td></tr>`;
+
+            const pagBar = document.getElementById("adminKeysPaginationBar");
+            if (pagBar) {
+                pagBar.innerHTML = `
+                    <span>Trang <b>${currentKeyPage}</b> / <b>${totalPages}</b> (5 Key/trang • Tổng ${total} key)</span>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn btn-ghost btn-sm" ${currentKeyPage <= 1 ? 'disabled' : ''} onclick="currentKeyPage--; renderAdminKeysTable()">◀ Trước</button>
+                        <button class="btn btn-ghost btn-sm" ${currentKeyPage >= totalPages ? 'disabled' : ''} onclick="currentKeyPage++; renderAdminKeysTable()">Sau ▶</button>
+                    </div>
+                `;
+            }
         }
 
         function adminCreateKey() {
@@ -3828,7 +4174,7 @@
         }
 
         function exportSystemBackupJson() {
-            const blob = new Blob([JSON.stringify({ settings: taskConfig, keys: allKeys, scripts: allScripts, apks: allApks }, null, 2)], { type: "application/json" });
+            const blob = new Blob([JSON.stringify({ settings: taskConfig, keys: allKeys, scripts: allScripts, nokey_scripts: allNoKeyScripts, apks: allApks }, null, 2)], { type: "application/json" });
             const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `DuyAhVNX_Backup_${Date.now()}.json`; a.click();
         }
         function importSystemBackupJson(e) {
@@ -3839,6 +4185,7 @@
                     const p = JSON.parse(ev.target.result);
                     if (p.settings) await db.ref("settings/getkey").set(p.settings);
                     if (Array.isArray(p.scripts)) for (const s of p.scripts) { const c = Object.assign({}, s); delete c.id; await db.ref("scripts").push(c); }
+                    if (Array.isArray(p.nokey_scripts)) for (const nk of p.nokey_scripts) { const c = Object.assign({}, nk); delete c.id; await db.ref("nokey_scripts").push(c); }
                     if (Array.isArray(p.apks)) for (const a of p.apks) { const c = Object.assign({}, a); delete c.id; await db.ref("apks").push(c); }
                     showToast("Đã khôi phục JSON!", "success");
                 } catch (err) { showToast("File JSON lỗi!", "error"); }
@@ -3915,6 +4262,135 @@
             const box = document.getElementById("adminScriptsListContainer"); if (!box) return;
             if (!allScripts.length) { box.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:24px;">Danh sách trống.</div>`; return; }
             box.innerHTML = allScripts.map(sc => `<div class="device-row"><div><b>${sc.title}</b> (${sc.version || 'v1.0'})</div><div style="display:flex; gap:6px;"><button class="btn btn-gold btn-sm" onclick="toggleQuickScriptMaint('${sc.id}')">${sc.status === 'maint' ? 'Mở Lại' : 'Dừng HĐ'}</button><button class="btn btn-cyan btn-sm" onclick="editScriptItem('${sc.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteScriptItem('${sc.id}')">Xóa</button></div></div>`).join("");
+        }
+
+        function toggleNoKeyBypassFields() {
+            const reqEl = document.getElementById("noKeyRequireBypassInput");
+            const modeEl = document.getElementById("noKeyBypassModeInput");
+            const cfgBox = document.getElementById("noKeyBypassConfigFields");
+            const shortBox = document.getElementById("noKeyShortlinkUrlWrap");
+            const waitBox = document.getElementById("noKeyBypassWaitWrap");
+            if (!reqEl || !cfgBox) return;
+            const req = !!reqEl.checked;
+            const mode = modeEl ? modeEl.value : "shortlink";
+            cfgBox.style.display = req ? "block" : "none";
+            if (shortBox) shortBox.style.display = (req && mode === "shortlink") ? "block" : "none";
+            if (waitBox) waitBox.style.display = (req && mode === "countdown") ? "block" : "none";
+        }
+
+        function saveNoKeyScriptToFirebase() {
+            if (!isAdminLogged) return;
+            const editId = document.getElementById("editNoKeyFirebaseId").value.trim();
+            const title = document.getElementById("noKeyTitleInput").value.trim();
+            const category = document.getElementById("noKeyCategoryInput").value;
+            const version = document.getElementById("noKeyVersionInput").value.trim() || "v1.0";
+            const status = document.getElementById("noKeyStatusInput").value;
+            const thumbnail = normalizeImgUrl(document.getElementById("noKeyThumbInput").value);
+            const rawCode = String(document.getElementById("noKeyRawUrlInput").value || "").replace(/\r\n/g, "\n").trim();
+            const videoUrl = document.getElementById("noKeyVideoUrlInput").value.trim();
+            const desc = document.getElementById("noKeyDescInput").value.trim();
+            const requireBypass = !!(document.getElementById("noKeyRequireBypassInput") && document.getElementById("noKeyRequireBypassInput").checked);
+            const bypassMode = (document.getElementById("noKeyBypassModeInput") && document.getElementById("noKeyBypassModeInput").value) || "shortlink";
+            const shortlinkUrl = (document.getElementById("noKeyShortlinkUrlInput") && document.getElementById("noKeyShortlinkUrlInput").value.trim()) || "";
+            const bypassSeconds = parseInt((document.getElementById("noKeyBypassSecondsInput") && document.getElementById("noKeyBypassSecondsInput").value) || "15", 10) || 15;
+            if (!title || !rawCode) return showToast("Nhập Tên Script No-Key và Đoạn Code Lua!", "error");
+
+            const existing = editId ? allNoKeyScripts.find(s => s.id === editId) : null;
+            const payload = {
+                title, category, version, status, thumbnail,
+                raw_url: rawCode,
+                video_url: videoUrl,
+                require_bypass: requireBypass,
+                bypass_mode: bypassMode,
+                shortlink_url: shortlinkUrl,
+                bypass_seconds: bypassSeconds,
+                desc,
+                copies: existing ? (existing.copies || 0) : 0,
+                created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString()
+            };
+            (editId ? db.ref("nokey_scripts/" + editId).update(payload) : db.ref("nokey_scripts").push(payload)).then(() => {
+                resetNoKeyAdminForm();
+                showToast("Đã lưu Script No-Key!", "success");
+            });
+        }
+        function editNoKeyScriptItem(id) {
+            const sc = allNoKeyScripts.find(s => s.id === id); if (!sc) return;
+            document.getElementById("editNoKeyFirebaseId").value = sc.id;
+            document.getElementById("noKeyTitleInput").value = sc.title || "";
+            document.getElementById("noKeyCategoryInput").value = sc.category || "Blox Fruits";
+            document.getElementById("noKeyVersionInput").value = sc.version || "";
+            document.getElementById("noKeyStatusInput").value = sc.status || "active";
+            document.getElementById("noKeyThumbInput").value = sc.thumbnail || "";
+            updateAdminImgPreview("noKeyThumbInput", "noKeyThumbPreviewBox");
+            document.getElementById("noKeyRawUrlInput").value = sc.raw_url || "";
+            if (document.getElementById("noKeyRequireBypassInput")) document.getElementById("noKeyRequireBypassInput").checked = !!sc.require_bypass;
+            if (document.getElementById("noKeyBypassModeInput")) document.getElementById("noKeyBypassModeInput").value = sc.bypass_mode || "shortlink";
+            if (document.getElementById("noKeyShortlinkUrlInput")) document.getElementById("noKeyShortlinkUrlInput").value = sc.shortlink_url || "";
+            if (document.getElementById("noKeyBypassSecondsInput")) document.getElementById("noKeyBypassSecondsInput").value = sc.bypass_seconds || 15;
+            toggleNoKeyBypassFields();
+            document.getElementById("noKeyVideoUrlInput").value = sc.video_url || "";
+            document.getElementById("noKeyDescInput").value = sc.desc || "";
+            document.getElementById("noKeyFormHeading").textContent = "✏️ Đang Sửa: " + sc.title;
+            document.getElementById("noKeySaveBtnText").textContent = "LƯU THAY ĐỔI NO-KEY";
+            document.getElementById("cancelEditNoKeyBtn").style.display = "inline-flex";
+        }
+        function resetNoKeyAdminForm() {
+            document.getElementById("editNoKeyFirebaseId").value = "";
+            ["noKeyTitleInput", "noKeyVersionInput", "noKeyThumbInput", "noKeyRawUrlInput", "noKeyVideoUrlInput", "noKeyDescInput", "noKeyShortlinkUrlInput"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            if (document.getElementById("noKeyRequireBypassInput")) document.getElementById("noKeyRequireBypassInput").checked = false;
+            if (document.getElementById("noKeyBypassModeInput")) document.getElementById("noKeyBypassModeInput").value = "shortlink";
+            if (document.getElementById("noKeyBypassSecondsInput")) document.getElementById("noKeyBypassSecondsInput").value = "15";
+            toggleNoKeyBypassFields();
+            updateAdminImgPreview("noKeyThumbInput", "noKeyThumbPreviewBox");
+            document.getElementById("noKeyFormHeading").textContent = "⚡ Đăng Script No-Key Mới";
+            document.getElementById("noKeySaveBtnText").textContent = "ĐĂNG SCRIPT NO-KEY";
+            document.getElementById("cancelEditNoKeyBtn").style.display = "none";
+        }
+        function deleteNoKeyScriptItem(id) {
+            if (confirm("Xóa Script No-Key này?")) db.ref("nokey_scripts/" + id).remove().then(() => showToast("Đã xóa Script No-Key!", "info"));
+        }
+        function renderAdminNoKeyList() {
+            const box = document.getElementById("adminNoKeyListContainer"); if (!box) return;
+            if (!allNoKeyScripts.length) { box.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:24px;">Chưa có Script No-Key nào.</div>`; return; }
+            box.innerHTML = allNoKeyScripts.map(sc => `<div class="device-row"><div><b>${sc.title}</b> (${sc.version || 'v1.0'}) ${sc.require_bypass ? '<span class="badge badge-unused">Link4M</span>' : '<span class="badge badge-used">No-Key</span>'}</div><div style="display:flex; gap:6px;"><button class="btn btn-cyan btn-sm" onclick="editNoKeyScriptItem('${sc.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteNoKeyScriptItem('${sc.id}')">Xóa</button></div></div>`).join("");
+        }
+        function editNoKeyScriptItem(id) {
+            const sc = allNoKeyScripts.find(s => s.id === id); if (!sc) return;
+            document.getElementById("editNoKeyFirebaseId").value = sc.id;
+            document.getElementById("noKeyTitleInput").value = sc.title || "";
+            document.getElementById("noKeyCategoryInput").value = sc.category || "Blox Fruits";
+            document.getElementById("noKeyVersionInput").value = sc.version || "";
+            document.getElementById("noKeyStatusInput").value = sc.status || "active";
+            document.getElementById("noKeyThumbInput").value = sc.thumbnail || "";
+            updateAdminImgPreview("noKeyThumbInput", "noKeyThumbPreviewBox");
+            document.getElementById("noKeyRawUrlInput").value = sc.raw_url || "";
+            document.getElementById("noKeyVideoUrlInput").value = sc.video_url || "";
+            document.getElementById("noKeyDescInput").value = sc.desc || "";
+            document.getElementById("noKeyFormHeading").textContent = "✏️ Đang Sửa: " + sc.title;
+            document.getElementById("noKeySaveBtnText").textContent = "LƯU THAY ĐỔI NO-KEY";
+            document.getElementById("cancelEditNoKeyBtn").style.display = "inline-flex";
+        }
+        function resetNoKeyAdminForm() {
+            document.getElementById("editNoKeyFirebaseId").value = "";
+            ["noKeyTitleInput", "noKeyVersionInput", "noKeyThumbInput", "noKeyRawUrlInput", "noKeyVideoUrlInput", "noKeyDescInput"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            updateAdminImgPreview("noKeyThumbInput", "noKeyThumbPreviewBox");
+            document.getElementById("noKeyFormHeading").textContent = "⚡ Đăng Script No-Key Mới";
+            document.getElementById("noKeySaveBtnText").textContent = "ĐĂNG SCRIPT NO-KEY";
+            document.getElementById("cancelEditNoKeyBtn").style.display = "none";
+        }
+        function deleteNoKeyScriptItem(id) {
+            if (confirm("Xóa Script No-Key này?")) db.ref("nokey_scripts/" + id).remove().then(() => showToast("Đã xóa Script No-Key!", "info"));
+        }
+        function renderAdminNoKeyList() {
+            const box = document.getElementById("adminNoKeyListContainer"); if (!box) return;
+            if (!allNoKeyScripts.length) { box.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:24px;">Chưa có Script No-Key nào.</div>`; return; }
+            box.innerHTML = allNoKeyScripts.map(sc => `<div class="device-row"><div><b>${sc.title}</b> (${sc.version || 'v1.0'}) <span class="badge badge-used">No-Key</span></div><div style="display:flex; gap:6px;"><button class="btn btn-cyan btn-sm" onclick="editNoKeyScriptItem('${sc.id}')">Sửa</button><button class="btn btn-danger btn-sm" onclick="deleteNoKeyScriptItem('${sc.id}')">Xóa</button></div></div>`).join("");
         }
 
         function toggleApkBypassFields() {
@@ -4035,6 +4511,24 @@
                 const params = new URLSearchParams(window.location.search || "");
                 const isDoneParam = params.get("l4m_done") === "1" || params.get("bypass_ok") === "1";
                 if (!isDoneParam) return false;
+
+                // 1. Kiểm tra nếu người dùng vừa vượt Link4M cho Script No-Key
+                const rawNoKeyPending = localStorage.getItem("duyah_nokey_bypass_pending");
+                if (rawNoKeyPending) {
+                    const nk = JSON.parse(rawNoKeyPending);
+                    localStorage.removeItem("duyah_nokey_bypass_pending");
+                    if (nk && nk.scriptId) {
+                        sessionStorage.setItem("duyah_nokey_bypass_ok_" + nk.scriptId, "1");
+                        if (window.history && window.history.replaceState) {
+                            window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+                        }
+                        showToast("✅ Đã xác nhận vượt Link4M! Code Script No-Key đã mở khóa.", "success");
+                        setTimeout(() => openItemDetailTab("nokey", nk.scriptId), 200);
+                        return true;
+                    }
+                }
+
+                // 2. Kiểm tra nếu người dùng vừa vượt Link4M cho nhiệm vụ Get Key
                 const tasks = taskConfig.tasks || DEFAULT_TASKS;
                 let completedAny = false;
                 tasks.forEach((t, idx) => {
@@ -4046,7 +4540,11 @@
                 pendingBypassTaskIdx = null;
                 pendingBypassLeftAt = 0;
                 saveGetKeyProgressState();
-                if (completedAny) renderPublicTaskWall();
+                if (completedAny) {
+                    switchPublicTab("getkey");
+                    renderPublicTaskWall();
+                    showToast("✅ Đã xác nhận vượt Link4M thành công!", "success");
+                }
                 return completedAny;
             } catch (e) {
                 return false;
@@ -4095,6 +4593,14 @@
             if (isAdminLogged) renderAdminScriptsList();
         });
 
+        db.ref("nokey_scripts").on("value", snap => {
+            allNoKeyScripts = [];
+            snap.forEach(c => { const v = c.val(); v.id = c.key; allNoKeyScripts.push(v); });
+            allNoKeyScripts.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+            renderPublicScriptsStore();
+            if (isAdminLogged) renderAdminNoKeyList();
+        });
+
         db.ref("apks").on("value", snap => {
             allApks = [];
             snap.forEach(c => { const v = c.val(); v.id = c.key; allApks.push(v); });
@@ -4108,6 +4614,7 @@
         });
 
         window.addEventListener("load", () => {
+            startWelcomePreloader();
             if (localStorage.getItem("duyah_guide_collapsed") === "1") {
                 const gGrid = document.getElementById("quickGuideStepsGrid");
                 const gLbl = document.getElementById("quickGuideToggleLabel");
